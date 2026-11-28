@@ -283,7 +283,7 @@
   P.drawNoOnCar = function (c, car, sx, sy) {
     const ai = Math.max(-24, Math.min(24, Math.round(car.ang * 180 / Math.PI))); const an = ai * Math.PI / 180, ca = Math.cos(an), sa = Math.sin(an);
     const dx = NODECK[0] - PIV[0], dy = NODECK[1] - PIV[1]; const bump = car.bump > 0 ? 1 : 0;
-    P.person(c, sprOf('no', 0), Math.round(sx + ca * dx - sa * dy), Math.round(sy + sa * dx + ca * dy - bump) + 1, 300, noHop(), false);
+    P.person(c, sprOf('no', 0), Math.round(sx + ca * dx - sa * dy), Math.round(sy + sa * dx + ca * dy - bump) + 1, 300, noHop(), true);   // 필드 인물 그림이 왼쪽을 보므로 광차 위에선 뒤집어 앞(오른쪽)을 봄
   };
   /** 노진수 앉은 자세(대합실 벤치): 윗몸(0~21줄)은 앉는 판 위, 정강이(28~35줄)는 바닥에 */
   P.drawNoSitting = function (c, x, seatY, floorY, who) {

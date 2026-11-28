@@ -105,3 +105,13 @@ G. 진행 상황은 SendUserMessage로 짧게(아침에 볼 수 있게).
 - 15:5x 조사 살리기(BAZE Neon 조각): ch3_adult 53줄 · ch4_kid 45줄 · ch4_adult 46줄(마지막 조각 c6 제외) 반영 → *_v?_p.md, 키 같음. 이어 BAZE 402(이번 달 크레딧 소진) → 중단.
   남은 조사: ch4_adult c6(1158행~), ch5_kid 전부, ch5_adult 전부 → 집 PC agy Neon(prompts/neon_particle_ch5_pair.md 등) 또는 다음 달 BAZE.
 - 남은 일: 조사 마무리 → 대사 동기화(모든 *_p.md + story_depth + conflict_peak → 본편·연출 문자열) → 재발행. GitHub: 제작자가 빈 저장소 만들어 주면 업로드.
+- 11/28 14:4x GitHub 업로드: jodaehyeon4-debug/Select_ main 0516f03 (shots*·wav 제외 86MB, 루트 index.html=게임, director.html=시범, README). Pages는 제작자가 Settings→Pages에서 켜기.
+- 11/28 20:4x 제작자: 'neon한테 대본검수 맡겨. 최악으로 쓰인 부분 많아.' → prompts/neon_script_review_rule.md + neon_review_ch1~5·extra 작성·PC 반영(집 PC, agy Neon 있음). agy 두 자리를 다른 세션 '화풍 시안'이 쓰는 중 → 자리 나면 순서대로 시작(예약 확인).
+- 20:54 대본 검수 시작: 1장 job 20261128-205400-5503, 2장 -9c0d (Neon high, 90분). 다음 ch3→ch4→ch5→extra.
+- 21:16 검수 1장(현실 36·1장 76 / 어른 29·55줄)·2장(어린이 284·어른 245줄) 완료, 키 모두 같음 → 로컬 *_r.md. 3장 job 5436·4장 a6e4 시작. PC판 ch3_adult_v3_p·ch4_kid_v2_p(11/22 Neon 전체판)로 로컬 교체(BAZE판은 *_baze.md). 확인할 점: 1장 real.pro.1 재민 사정 '사촌 배웅'→'전학 가는 사촌이랑 노느라'로 바뀜(설정 결정과 어긋남 → 동기화 때 '배웅' 쪽으로 되돌릴지 확인).
+- 21:20 제작자 결정: 재민 사정 '배웅'으로 되돌림 → ch1_real_kid_r.md 10행 '전학 가는 사촌 배웅하느라 못 그렸어.'
+- 21:38 검수 3장·4장 완료(키 같음) → 로컬 ch3/ch4_*_r.md. 5장 job 48a0·사정+고조 job 15ff 시작.
+- 21:46 제작자 지적: '발에 유리 찔려→유리 조심하고' 같은 입말, 아이→어른 사과 '미안해요→죄송해요'. → prompts/neon_review2_rule.md + neon_review2_ch1~5·extra(1차 *_r.md → *_r2.md) PC 반영. 1차 끝나는 대로 2차 시작.
+- 21:5x 제작자: 그림체 안 맞는 캐릭터 점검·다시 그리기 + "얘(노진수 필드 그림) 생긴 게 제일 문제" + "기관사처럼 자세 안정적으로, 현실 인물 허리 굽고 걸을 때 구부정".
+  → tools/npc_from_dir.py: 필드 인물(노진수·오춘자·서윤·시우·소은)을 컷신 시트에서 옮겨 다시 만듦(왼쪽 보기, 옛 그림 side/_old_npc/). 광차 위 노진수는 뒤집어 앞 보기, 서 있는 노진수 flip 지움(flow.js·side45.js).
+  → tools/posture_fix.py: 컷신 인물 18시트 서 있는 칸의 상체를 1~3칸 앞으로(가슴이 엉덩이 위로) — 원본 assets_src/dir/_preposture/.

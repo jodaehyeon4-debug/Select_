@@ -238,7 +238,7 @@
     st.noPos = { x: X0 - 54, y: YM - 9 }; st.stopX = X0 - 64 - P.CARHALF;
     // c5-6: 위 갈래 끝 = 등불 든 노진수, 아래 갈래 끝 = 여행 가방 손님 다섯(데리러 가는 쪽)
     ['up', 'mid', 'down'].forEach(sd => { const t = tr[sd]; if (t && t.n) st.groups[sd] = P.makeGroup(D, null, t.n, ex + 6, st.ys[sd], { prop: t.prop || 'coat', max: t.n }); if (t && t.who === 'no') { st.noEnd = { x: ex - 4, y: st.ys[sd] - 9, side: sd }; } });
-    if (st.noEnd) st.noPos = { x: st.noEnd.x, y: st.noEnd.y, flip: true };
+    if (st.noEnd) st.noPos = { x: st.noEnd.x, y: st.noEnd.y };
     st.fitBoxes = [{ x0: st.box.x - 28, x1: st.box.x + 12, top: st.box.y - 36, bot: st.box.y + 5 }, { x0: st.me.x - 8, x1: st.me.x + 8, top: st.me.y - 30, bot: st.me.y + 2 }].concat(Object.keys(st.fogs).map(sd => { const f = st.fogs[sd]; return { x0: f.x - 30, x1: f.x + 30, top: f.y - 16, bot: f.y + 6 }; }));
     st.drawX = function (c, st2, pv) { drawRails(c, st2, pv, st2.X0); };
     st.itemsX = function (items, st2, pv, cx) {

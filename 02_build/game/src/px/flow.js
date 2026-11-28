@@ -423,10 +423,10 @@
     if (directed) setScr(sideScr);
     else if (fromReal) { G.state = 'transit'; await enterGame(() => setScr(sideScr)); } else setScr(sideScr);
     P.REAL.frameOn = true; AU.play('field_ch1'); G.state = 'open';
-    if (n === 3) { SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9, flip: true }; SV.granny = { x: SV.car.x + P.CARHALF + 36, y: P.YM - 9 }; } // 3장: 다리 앞쪽 끝에 노진수와 오춘자 할머니
-    if (n === 4) { SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9, flip: true }; SV.granny = { x: SV.car.x + P.CARHALF + 34, y: P.YM - 9 }; } // 4장 동촌역: 노진수가 광차 앞, 시우가 뒤 칸 곁
-    if (n === 5) SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9, flip: true };
-    if (n === 2) { SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9, flip: true }; SV.soeun = { x: SV.car.x + P.CARHALF + 52, y: P.YM + 16 }; } // 2장 승강장: 노진수는 선로 턱 옆, 소은이는 버튼판 앞
+    if (n === 3) { SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9 }; SV.granny = { x: SV.car.x + P.CARHALF + 36, y: P.YM - 9 }; } // 3장: 다리 앞쪽 끝에 노진수와 오춘자 할머니
+    if (n === 4) { SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9 }; SV.granny = { x: SV.car.x + P.CARHALF + 34, y: P.YM - 9 }; } // 4장 동촌역: 노진수가 광차 앞, 시우가 뒤 칸 곁
+    if (n === 5) SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9 };
+    if (n === 2) { SV.dalbi = { x: SV.car.x + P.CARHALF + 18, y: P.YM - 9 }; SV.soeun = { x: SV.car.x + P.CARHALF + 52, y: P.YM + 16 }; } // 2장 승강장: 노진수는 선로 턱 옆, 소은이는 버튼판 앞
     const chT = (E.chapterOf(G.D, n) || {}).title; const title = String((chT && (chT[G.rec.mode] || chT.kid)) || (n + '장')).replace(/\s*—.*$/, '');
     G.overlayUi = c => { const t = P.t, u = P.u, s = P.s; const k = t * 2; const w = P.measure(title, true) * k + 24 * u, h = 12 * k + 20 * u; const x = P.ox + Math.floor((P.W * s - w) / 2), y = P.oy + Math.floor((Math.max(0, P.BY) + 40) * s); P.board(c, x, y, w, h, u); P.text(c, title, x + 12 * u, y + 10 * u, k, C.cream, true, { outline: C.n2, shadow: C.l1 }); };
     if (P.fade) await P.fadeTo(0, 700, 'diamond');
