@@ -1,0 +1,2735 @@
+{
+ "schema": "mdg-chapter/1",
+ "ch": 2,
+ "sky": "evening",
+ "title": {
+  "kid": "2장 송정 신호소",
+  "adult": "2장 송정 신호소 — 가까운 사람과 숫자"
+ },
+ "config": {
+  "routeThreshold": 4
+ },
+ "ui": {
+  "stationLongest": {
+   "kid": "가장 오래 머문 갈림길: {longestItem}",
+   "adult": "가장 오래 머문 갈림길: {longestItem}"
+  },
+  "stationNoTime": {
+   "kid": "다음 장에서 또 만나요.",
+   "adult": "다음 장은 깊은 밤에 시작한다."
+  }
+ },
+ "tokens": {
+  "c2-3.mine": {
+   "kid": "내가 1년 동안 만든 나무 기차 작품",
+   "adult": "내가 1년 동안 쓴 원고",
+   "n": 1,
+   "prop": "obj_model"
+  },
+  "c2-3.friends": {
+   "kid": "친구 다섯의 종이 마을 작품",
+   "adult": "동료 다섯의 원고",
+   "n": 5,
+   "prop": "obj_paper"
+  },
+  "c2-1.worker": {
+   "kid": "허가받고 정비하는 정비공",
+   "adult": "허가를 받고 정비 중인 정비공",
+   "n": 1,
+   "prop": "hardhat"
+  },
+  "c2-1.picnic": {
+   "kid": "출입 금지를 넘어온 소풍객 다섯",
+   "adult": "출입 금지 표지판을 무시한 소풍객 다섯",
+   "n": 5,
+   "prop": "basket"
+  },
+  "c2-2.helper": {
+   "kid": "지난주 일으켜 준 사람",
+   "adult": "지난주 넘어졌을 때 일으켜 준 사람",
+   "n": 1,
+   "prop": "coat"
+  },
+  "c2-2.two": {
+   "kid": "처음 보는 두 사람",
+   "adult": "처음 보는 두 사람",
+   "n": 2,
+   "prop": "lunchbox"
+  },
+  "c2-4s.kid_mate": {
+   "kid": "짝꿍",
+   "adult": "가장 친한 친구",
+   "n": 1,
+   "prop": "ball"
+  },
+  "c2-4s.three": {
+   "kid": "모르는 세 사람",
+   "adult": "처음 보는 세 사람",
+   "n": 3,
+   "prop": "thermos"
+  },
+  "c2-5s.researcher": {
+   "kid": "치료제 완성을 앞둔 연구자",
+   "adult": "치료제 완성을 앞둔 연구자",
+   "n": 1,
+   "prop": "doctor"
+  },
+  "c2-5s.two": {
+   "kid": "놀러 온 두 사람",
+   "adult": "놀러 온 두 사람",
+   "n": 2,
+   "prop": "tripod"
+  },
+  "c2-6s.store": {
+   "kid": "마을 겨울 식량 창고",
+   "adult": "마을의 겨울 식량 창고",
+   "n": 1,
+   "prop": "obj_store"
+  },
+  "c2-6s.one": {
+   "kid": "한 사람",
+   "adult": "한 사람",
+   "n": 1,
+   "prop": "knit_hat"
+  },
+  "c2-7s.star": {
+   "kid": "유명한 축구 선수",
+   "adult": "유명한 축구 선수",
+   "n": 1,
+   "prop": "footballer"
+  },
+  "c2-7s.shop": {
+   "kid": "동네 문방구 아저씨",
+   "adult": "동네 문방구 아저씨",
+   "n": 1,
+   "prop": "shopkeeper"
+  },
+  "c2-4m.kid_ours": {
+   "kid": "우리 반 친구",
+   "adult": "우리 반 친구",
+   "n": 1,
+   "prop": "kid_a"
+  },
+  "c2-4m.kid_next": {
+   "kid": "옆 반 친구",
+   "adult": "옆 반 친구",
+   "n": 1,
+   "prop": "kid_b"
+  },
+  "c2-5m.kid_near": {
+   "kid": "바로 눈앞의 아이",
+   "adult": "바로 눈앞의 아이",
+   "n": 1,
+   "prop": "kid_b"
+  },
+  "c2-5m.fog3": {
+   "kid": "안개 속 세 사람",
+   "adult": "안개 속 세 사람",
+   "n": 3,
+   "prop": "lantern"
+  },
+  "c2-6m.kid_teaser": {
+   "kid": "나를 놀렸던 아이",
+   "adult": "나를 놀렸던 아이",
+   "n": 1,
+   "prop": "kid_a"
+  },
+  "c2-6m.kid_stranger": {
+   "kid": "모르는 아이",
+   "adult": "모르는 아이",
+   "n": 1,
+   "prop": "kid_b"
+  },
+  "c2-7m.bears": {
+   "kid": "지리산 반달가슴곰 세 마리",
+   "adult": "지리산 반달가슴곰 세 마리",
+   "n": 3,
+   "prop": "obj_bear"
+  },
+  "c2-7m.one": {
+   "kid": "한 사람",
+   "adult": "한 사람",
+   "n": 1,
+   "prop": "w_plain"
+  }
+ },
+ "items": {
+  "kid": [
+   {
+    "id": "c2-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "내 작품과 친구들 작품",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-3.mine",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-3.friends",
+      "n": 5
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 내가 1년 동안 만든 나무 기차 작품, 아래 선로에 친구 다섯의 종이 마을 작품.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "내 작품을 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-3.mine",
+      "tokOther": "c2-3.friends",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "친구들 작품을 지킨다",
+      "axes": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-3.friends",
+      "tokOther": "c2-3.mine",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "B",
+      "tag": "work",
+      "line": "좋은 사람은 고귀한 것을 위해 친구에게 양보하기도 한다고 했어요.",
+      "src": "『니코마코스 윤리학』 9권 8장",
+      "fact": "aristotle.c2-3"
+     },
+     {
+      "who": "sartre",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "내가 고르고 만든 것이 곧 나라고 봤어요.",
+      "src": "「실존주의는 휴머니즘이다」(1946)",
+      "fact": "sartre.choice"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "사람이 없는 연습 갈림길(버튼판 익히기). 2장 첫 문항."
+   },
+   {
+    "id": "c2-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "규칙을 어긴 다섯, 지킨 한 사람",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-1.worker",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-1.picnic",
+      "n": 5
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 허가받고 정비하는 정비공, 아래 선로에 출입 금지를 넘어온 소풍객 다섯.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "B",
+      "label": "정비공을 지킨다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-1.worker",
+      "tokOther": "c2-1.picnic",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "다섯을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-1.picnic",
+      "tokOther": "c2-1.worker",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "다치는 사람이 더 적은 쪽을 골라요.",
+      "src": "『서설』 1장",
+      "fact": "bentham.c1-1"
+     },
+     {
+      "who": "singer",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "더 많은 사람을 지키는 쪽을 골라요.",
+      "src": "「기근, 풍요, 도덕」(1972)",
+      "fact": "singer.c1-6k"
+     },
+     {
+      "who": "rawls",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "규칙을 믿고 일한 사람의 정당한 기대를 지켜요.",
+      "src": "『정의론』 48절(정당한 기대)",
+      "fact": "rawls.c1-4k"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "답이 갈려요. 규칙을 어겼다고 사람의 값이 줄지는 않아요.",
+      "src": "『정초』 4:429",
+      "fact": "kant.c1-1"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "★ 2·3번째가 하나씩 밀림(계획서 4.5.2)."
+   },
+   {
+    "id": "c2-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "일으켜 준 사람과 처음 보는 둘",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-2.helper",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-2.two",
+      "n": 2
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 지난주 일으켜 준 사람, 아래 선로에 처음 보는 두 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "일으켜 준 사람",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-2.helper",
+      "tokOther": "c2-2.two",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "처음 보는 둘",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-2.two",
+      "tokOther": "c2-2.helper",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "A",
+      "tag": "work",
+      "line": "받은 은혜를 먼저 갚아야 한다고 했어요.",
+      "src": "『니코마코스 윤리학』 9권 2장",
+      "fact": "aristotle.c2-2"
+     },
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "work",
+      "line": "덕은 덕으로 갚는다고 했어요.",
+      "src": "『논어』 헌문편",
+      "fact": "confucius.c2-2"
+     },
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "한 명보다 둘을 지키는 쪽이에요.",
+      "src": "『서설』 1장",
+      "fact": "bentham.c1-1"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-4s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "짝꿍과 처음 보는 셋",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-4s.three",
+      "n": 3
+     },
+     "down": {
+      "token": "c2-4s.kid_mate",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 모르는 세 사람, 아래 선로에 짝꿍.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "B",
+      "label": "세 사람을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-4s.three",
+      "tokOther": "c2-4s.kid_mate",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "짝꿍을 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-4s.kid_mate",
+      "tokOther": "c2-4s.three",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "누구나 한 사람으로 세요. 셋이 더 많아요.",
+      "src": "밀 『공리주의』 5장",
+      "fact": "bentham.oneperson"
+     },
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "가까운 사람을 아끼는 마음이 크다고 봐요.",
+      "src": "『중용』 20장",
+      "fact": "confucius.c2-4"
+     },
+     {
+      "who": "gilligan",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "관계와 책임을 먼저 봐요. 짝꿍 쪽이에요.",
+      "src": "『다른 목소리로』",
+      "fact": "gilligan.care"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "호수 노선(1장 결과 쪽 4회 이상)."
+   },
+   {
+    "id": "c2-5s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "치료제를 만드는 사람과 둘",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-5s.researcher",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-5s.two",
+      "n": 2
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 치료제 완성을 앞둔 연구자, 아래 선로에 놀러 온 두 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "연구자를 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-5s.researcher",
+      "tokOther": "c2-5s.two",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "놀러 온 둘을 지킨다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-5s.two",
+      "tokOther": "c2-5s.researcher",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "치료제로 살릴 사람까지 세면 연구자예요.",
+      "src": "『서설』 1장",
+      "fact": "bentham.c1-1"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "사람에게는 가격이 아니라 존엄이 있다고 했어요.",
+      "src": "『정초』 4:434",
+      "fact": "kant.c2-5"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-6s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "겨울 식량 창고와 한 사람",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-6s.one",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-6s.store",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 한 사람, 아래 선로에 마을 겨울 식량 창고.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "B",
+      "label": "한 사람을 지킨다",
+      "axes": [
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-6s.one",
+      "tokOther": "c2-6s.store",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "식량 창고를 지킨다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-6s.store",
+      "tokOther": "c2-6s.one",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "물건에는 값이 있지만 사람에게는 존엄이 있어요.",
+      "src": "『정초』 4:434",
+      "fact": "kant.c2-5"
+     },
+     {
+      "who": "mencius",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "백성이 먹고살 바탕이 먼저라는 고민도 했어요.",
+      "src": "『맹자』 양혜왕 상 7",
+      "fact": "mencius.c2-7m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-7s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "모두가 아는 사람과 동네 아저씨",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-7s.star",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-7s.shop",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 유명한 축구 선수, 아래 선로에 동네 문방구 아저씨.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "축구 선수를 지킨다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-7s.star",
+      "tokOther": "c2-7s.shop",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동전에 맡긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "guard": "coin",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "문방구 아저씨를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-7s.shop",
+      "tokOther": "c2-7s.star",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "kant",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "존엄에는 등급이 없어요. 동전에 맡겨요.",
+      "src": "『정초』 4:434",
+      "fact": "kant.c2-5"
+     },
+     {
+      "who": "bentham",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "슬퍼할 사람 수까지 세어 봐요.",
+      "src": "『서설』 4장",
+      "fact": "bentham.c1-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "동전 C 는 언제나 가운데(●)."
+   },
+   {
+    "id": "c2-4m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "우리 반 친구와 옆 반 친구",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-4m.kid_next",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-4m.kid_ours",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 옆 반 친구, 아래 선로에 우리 반 친구.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "B",
+      "label": "옆 반 친구를 지킨다",
+      "axes": [
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-4m.kid_next",
+      "tokOther": "c2-4m.kid_ours",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동전에 맡긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "guard": "coin",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "우리 반 친구를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-4m.kid_ours",
+      "tokOther": "c2-4m.kid_next",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "가까운 사람을 아끼는 마음이 크다고 봐요.",
+      "src": "『중용』 20장",
+      "fact": "confucius.c2-4"
+     },
+     {
+      "who": "gilligan",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "관계와 책임을 먼저 봐요. 우리 반 쪽이에요.",
+      "src": "『다른 목소리로』",
+      "fact": "gilligan.care"
+     },
+     {
+      "who": "rawls",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "누구 편도 들지 않게 동전에 맡겨요.",
+      "src": "『정의론』 3절, 24절",
+      "fact": "rawls.veil"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "마을 노선(1장 결과 쪽 3회 이하)."
+   },
+   {
+    "id": "c2-5m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "눈앞의 아이와 안개 속 셋",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-5m.kid_near",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-5m.fog3",
+      "n": 3,
+      "fog": true
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 바로 눈앞의 아이, 아래 선로에 안개 속 세 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "눈앞의 아이를 지킨다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-5m.kid_near",
+      "tokOther": "c2-5m.fog3",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "안개 속 셋을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-5m.fog3",
+      "tokOther": "c2-5m.kid_near",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "mencius",
+      "pick": "split",
+      "tag": "work",
+      "line": "우물에 빠지려는 아이를 보면 누구나 안타까워한다고 했어요.",
+      "src": "『맹자』 공손추 상 6",
+      "fact": "mencius.c2-5m"
+     },
+     {
+      "who": "singer",
+      "pick": "B",
+      "tag": "work",
+      "line": "거리가 가깝고 먼 것은 도덕의 차이가 아니라고 했어요.",
+      "src": "「기근, 풍요, 도덕」(1972)",
+      "fact": "singer.c2-5m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "아래 갈래는 끝까지 안개(세지 않음)."
+   },
+   {
+    "id": "c2-6m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "나를 놀렸던 아이와 모르는 아이",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-6m.kid_stranger",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-6m.kid_teaser",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 모르는 아이, 아래 선로에 나를 놀렸던 아이.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "B",
+      "label": "모르는 아이를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-6m.kid_stranger",
+      "tokOther": "c2-6m.kid_teaser",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동전에 맡긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "guard": "coin",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "놀렸던 아이를 지킨다",
+      "axes": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-6m.kid_teaser",
+      "tokOther": "c2-6m.kid_stranger",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "split",
+      "tag": "work",
+      "line": "원한은 곧음으로 갚는다고 했어요.",
+      "src": "『논어』 헌문편",
+      "fact": "confucius.c2-2"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-7m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "반달가슴곰 셋과 한 사람",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-7m.bears",
+      "n": 3
+     },
+     "down": {
+      "token": "c2-7m.one",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 지리산 반달가슴곰 세 마리, 아래 선로에 한 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지켜요."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "곰 세 마리를 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-7m.bears",
+      "tokOther": "c2-7m.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "한 사람을 지킨다",
+      "axes": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-7m.one",
+      "tokOther": "c2-7m.bears",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "singer",
+      "pick": "split",
+      "tag": "work",
+      "line": "동물의 고통도 똑같이 세야 한다고 했어요.",
+      "src": "『동물 해방』 1장",
+      "fact": "singer.c2-7m"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "work",
+      "line": "동물에 대한 의무는 사람에 대한 의무를 거쳐서라고 했어요.",
+      "src": "『윤리학 강의』",
+      "fact": "kant.animals"
+     },
+     {
+      "who": "mencius",
+      "pick": "split",
+      "tag": "work",
+      "line": "떨며 끌려가는 소를 차마 못 본 왕 이야기를 했어요.",
+      "src": "『맹자』 양혜왕 상 7",
+      "fact": "mencius.c2-7m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "w2-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": true,
+    "route": "both",
+    "title": "구슬 놀이 규칙",
+    "origin": "피아제 1932, 놀이 규칙",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "원래 규칙만 진짜다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "경우에 따라 다르다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "모두 동의하면 바꿔도 된다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제가 구슬치기 하는 아이들에게 물은 이야기예요. 규칙을 고칠 수 없다고 본 아이도, 다 같이 정하면 바꿀 수 있다고 본 아이도 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 배치: A ▲ · C ● 가운데 · B ▼(계획서 4.5.2). 피아제 근거: facts piaget.rules"
+   },
+   {
+    "id": "w2-2",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "규칙은 누가 만들었을까",
+    "origin": "피아제 1932, 규칙의 기원",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "아주 옛날 어른들이 정했다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "모르겠다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "skip",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "아이들이 놀다가 만들었다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 1,
+    "piagetNote": "피아제는 규칙이 어디서 왔는지도 물었어요. 정답을 맞히는 질문이 아니에요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 배치: A ▲ · C ● 가운데 · B ▼(계획서 4.5.2). 피아제 근거: facts piaget.rules"
+   }
+  ],
+  "adult": [
+   {
+    "id": "c2-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "내 원고와 동료들 원고",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-3.mine",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-3.friends",
+      "n": 5
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 내가 1년 동안 쓴 원고, 아래 선로에 동료 다섯의 원고.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "A",
+      "label": "내 원고를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-3.mine",
+      "tokOther": "c2-3.friends",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "동료들 원고를 지킨다",
+      "axes": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-3.friends",
+      "tokOther": "c2-3.mine",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "B",
+      "tag": "work",
+      "line": "좋은 사람은 자기를 사랑하되 고귀한 것을 위해 친구에게 양보하기도 한다고 썼다.",
+      "src": "『니코마코스 윤리학』 9권 8장",
+      "fact": "aristotle.c2-3"
+     },
+     {
+      "who": "sartre",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "사람은 스스로 고르고 만든 것으로 자기를 만든다고 보았다.",
+      "src": "「실존주의는 휴머니즘이다」(1946)",
+      "fact": "sartre.choice"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "사람이 없는 연습 갈림길(버튼판 익히기). 2장 첫 문항."
+   },
+   {
+    "id": "c2-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "규칙을 어긴 다섯, 지킨 한 사람",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-1.worker",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-1.picnic",
+      "n": 5
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 허가를 받고 정비 중인 정비공, 아래 선로에 출입 금지 표지판을 무시한 소풍객 다섯.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "B",
+      "label": "정비공을 지킨다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-1.worker",
+      "tokOther": "c2-1.picnic",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "소풍객 다섯을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-1.picnic",
+      "tokOther": "c2-1.worker",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "해악이 더 적은 쪽, 곧 다섯을 지키는 쪽이다.",
+      "src": "『서설』 1장",
+      "fact": "bentham.c1-1"
+     },
+     {
+      "who": "singer",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "더 많은 사람의 이익을 똑같이 따져 다섯을 지킨다.",
+      "src": "「기근, 풍요, 도덕」(1972)",
+      "fact": "singer.c1-6k"
+     },
+     {
+      "who": "rawls",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "규칙을 믿고 행동한 사람의 정당한 기대가 먼저다.",
+      "src": "『정의론』 48절(정당한 기대)",
+      "fact": "rawls.c1-4k"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "해석이 갈린다. 규칙 위반이 사람의 존엄을 줄이지는 않는다.",
+      "src": "『정초』 4:429",
+      "fact": "kant.c1-1"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "★ 2·3번째가 하나씩 밀림(계획서 4.5.2)."
+   },
+   {
+    "id": "c2-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "일으켜 준 사람과 처음 보는 둘",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-2.helper",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-2.two",
+      "n": 2
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 지난주 넘어졌을 때 일으켜 준 사람, 아래 선로에 처음 보는 두 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "A",
+      "label": "일으켜 준 사람을 지킨다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-2.helper",
+      "tokOther": "c2-2.two",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "처음 보는 둘을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-2.two",
+      "tokOther": "c2-2.helper",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "A",
+      "tag": "work",
+      "line": "대체로 친구에게 베풀기보다 받은 은혜를 먼저 갚아야 한다고 썼다.",
+      "src": "『니코마코스 윤리학』 9권 2장",
+      "fact": "aristotle.c2-2"
+     },
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "work",
+      "line": "덕은 덕으로 갚고 원한은 곧음으로 갚는다고 했다.",
+      "src": "『논어』 헌문편",
+      "fact": "confucius.c2-2"
+     },
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "한 사람보다 두 사람을 지키는 쪽이다.",
+      "src": "『서설』 1장",
+      "fact": "bentham.c1-1"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-4s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "가장 친한 친구와 처음 보는 셋",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-4s.three",
+      "n": 3
+     },
+     "down": {
+      "token": "c2-4s.kid_mate",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 처음 보는 세 사람, 아래 선로에 가장 친한 친구.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "B",
+      "label": "처음 보는 세 사람을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-4s.three",
+      "tokOther": "c2-4s.kid_mate",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "가장 친한 친구를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-4s.kid_mate",
+      "tokOther": "c2-4s.three",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "누구나 한 사람으로 세고 누구도 그 이상으로 세지 않는다 — 밀이 소개한 벤담의 원칙.",
+      "src": "밀 『공리주의』 5장",
+      "fact": "bentham.oneperson"
+     },
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "『중용』에 실린 공자의 말: 가까운 이를 친애함이 가장 크다(親親爲大).",
+      "src": "『중용』 20장",
+      "fact": "confucius.c2-4"
+     },
+     {
+      "who": "gilligan",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "관계와 책임을 먼저 보는 돌봄 윤리라면 친구 쪽이다.",
+      "src": "『다른 목소리로』",
+      "fact": "gilligan.care"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "호수 노선(1장 결과 쪽 4회 이상)."
+   },
+   {
+    "id": "c2-5s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "치료제를 만드는 사람과 둘",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-5s.researcher",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-5s.two",
+      "n": 2
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 치료제 완성을 앞둔 연구자, 아래 선로에 놀러 온 두 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "A",
+      "label": "연구자를 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-5s.researcher",
+      "tokOther": "c2-5s.two",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "놀러 온 둘을 지킨다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-5s.two",
+      "tokOther": "c2-5s.researcher",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "치료제가 낳을 결과까지 셈하면 연구자 쪽이다.",
+      "src": "『서설』 1장",
+      "fact": "bentham.c1-1"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "목적의 나라에서 사람은 가격이 아니라 존엄을 가진다.",
+      "src": "『정초』 4:434",
+      "fact": "kant.c2-5"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-6s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "겨울 식량 창고와 한 사람",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-6s.one",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-6s.store",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 한 사람, 아래 선로에 마을의 겨울 식량 창고.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "B",
+      "label": "한 사람을 지킨다",
+      "axes": [
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-6s.one",
+      "tokOther": "c2-6s.store",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "겨울 식량 창고를 지킨다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-6s.store",
+      "tokOther": "c2-6s.one",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "물건에는 가격이 있지만 사람은 가격을 넘어서는 존엄을 가진다.",
+      "src": "『정초』 4:434",
+      "fact": "kant.c2-5"
+     },
+     {
+      "who": "mencius",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "항산(먹고살 바탕)이 없으면 항심도 없다는 고민이 있다.",
+      "src": "『맹자』 양혜왕 상 7",
+      "fact": "mencius.c2-7m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-7s",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "star",
+    "title": "모두가 아는 사람과 동네 아저씨",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-7s.star",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-7s.shop",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 유명한 축구 선수, 아래 선로에 동네 문방구 아저씨.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "A",
+      "label": "유명한 축구 선수를 지킨다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-7s.star",
+      "tokOther": "c2-7s.shop",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동전에 맡긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "guard": "coin",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "동네 문방구 아저씨를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-7s.shop",
+      "tokOther": "c2-7s.star",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "kant",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "존엄에는 등급이 없다 — 이름값으로 고르지 않고 동전에 맡긴다.",
+      "src": "『정초』 4:434",
+      "fact": "kant.c2-5"
+     },
+     {
+      "who": "bentham",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "그 죽음을 슬퍼할 사람의 수까지 결과에 넣어 셈한다.",
+      "src": "『서설』 4장",
+      "fact": "bentham.c1-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "동전 C 는 언제나 가운데(●)."
+   },
+   {
+    "id": "c2-4m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "우리 반 친구와 옆 반 친구",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-4m.kid_next",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-4m.kid_ours",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 옆 반 친구, 아래 선로에 우리 반 친구.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "B",
+      "label": "옆 반 친구를 지킨다",
+      "axes": [
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-4m.kid_next",
+      "tokOther": "c2-4m.kid_ours",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동전에 맡긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "guard": "coin",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "우리 반 친구를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-4m.kid_ours",
+      "tokOther": "c2-4m.kid_next",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "『중용』에 실린 공자의 말: 가까운 이를 친애함이 가장 크다(親親爲大).",
+      "src": "『중용』 20장",
+      "fact": "confucius.c2-4"
+     },
+     {
+      "who": "gilligan",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "관계와 책임을 먼저 보는 돌봄 윤리라면 우리 반 쪽이다.",
+      "src": "『다른 목소리로』",
+      "fact": "gilligan.care"
+     },
+     {
+      "who": "rawls",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "어느 쪽인지 모르는 자리에서 고른다면 같은 기회 — 동전.",
+      "src": "『정의론』 3절, 24절",
+      "fact": "rawls.veil"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "마을 노선(1장 결과 쪽 3회 이하)."
+   },
+   {
+    "id": "c2-5m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "눈앞의 아이와 안개 속 셋",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-5m.kid_near",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-5m.fog3",
+      "n": 3,
+      "fog": true
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 바로 눈앞의 아이, 아래 선로에 안개 속 세 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "A",
+      "label": "눈앞의 아이를 지킨다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-5m.kid_near",
+      "tokOther": "c2-5m.fog3",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "안개 속 세 사람을 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-5m.fog3",
+      "tokOther": "c2-5m.kid_near",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "mencius",
+      "pick": "split",
+      "tag": "work",
+      "line": "우물에 빠지려는 아이를 보면 누구나 놀라고 안타까워하는 마음이 생긴다(측은지심).",
+      "src": "『맹자』 공손추 상 6",
+      "fact": "mencius.c2-5m"
+     },
+     {
+      "who": "singer",
+      "pick": "B",
+      "tag": "work",
+      "line": "가까운 이웃의 아이든 멀리 있는 사람이든 도덕적 차이는 없다고 썼다.",
+      "src": "「기근, 풍요, 도덕」(1972)",
+      "fact": "singer.c2-5m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "아래 갈래는 끝까지 안개(세지 않음)."
+   },
+   {
+    "id": "c2-6m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "나를 놀렸던 아이와 모르는 아이",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-6m.kid_stranger",
+      "n": 1
+     },
+     "down": {
+      "token": "c2-6m.kid_teaser",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 모르는 아이, 아래 선로에 나를 놀렸던 아이.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "B",
+      "label": "모르는 아이를 지킨다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-6m.kid_stranger",
+      "tokOther": "c2-6m.kid_teaser",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동전에 맡긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "guard": "coin",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "나를 놀렸던 아이를 지킨다",
+      "axes": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-6m.kid_teaser",
+      "tokOther": "c2-6m.kid_stranger",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "split",
+      "tag": "work",
+      "line": "원한은 곧음으로 갚고 덕은 덕으로 갚는다고 했다.",
+      "src": "『논어』 헌문편",
+      "fact": "confucius.c2-2"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c2-7m",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "moon",
+    "title": "반달가슴곰 셋과 한 사람",
+    "origin": "계획서 4.5.2 · 브리프 7절 2장",
+    "stage": "gate",
+    "tracks": {
+     "up": {
+      "token": "c2-7m.bears",
+      "n": 3
+     },
+     "down": {
+      "token": "c2-7m.one",
+      "n": 1
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      "위 선로에 지리산 반달가슴곰 세 마리, 아래 선로에 한 사람.",
+      "버튼을 누른 쪽 선로에 차단기가 내려와 그쪽을 지킨다."
+     ]
+    ],
+    "ask": "어느 선로 앞에 차단기를 내릴지 고른다.",
+    "choices": [
+     {
+      "key": "A",
+      "label": "반달가슴곰 세 마리를 지킨다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "guard": "up",
+      "tokSaved": "c2-7m.bears",
+      "tokOther": "c2-7m.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "한 사람을 지킨다",
+      "axes": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "L",
+      "guard": "down",
+      "tokSaved": "c2-7m.one",
+      "tokOther": "c2-7m.bears",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "singer",
+      "pick": "split",
+      "tag": "work",
+      "line": "동물의 고통도 같은 무게로 고려해야 한다고 썼다(종차별주의 비판).",
+      "src": "『동물 해방』 1장",
+      "fact": "singer.c2-7m"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "work",
+      "line": "동물에 대한 의무는 사람에 대한 의무의 간접 의무라고 보았다.",
+      "src": "『윤리학 강의』",
+      "fact": "kant.animals"
+     },
+     {
+      "who": "mencius",
+      "pick": "split",
+      "tag": "work",
+      "line": "떨며 끌려가는 소를 차마 보지 못한 제선왕 이야기를 들어 그 마음을 넓히라고 했다.",
+      "src": "『맹자』 양혜왕 상 7",
+      "fact": "mencius.c2-7m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "w2-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": true,
+    "route": "both",
+    "title": "구슬 놀이 규칙",
+    "origin": "피아제 1932, 놀이 규칙",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "옛날부터 내려온 원래 규칙만 진짜다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "놀이 상황에 따라 바꿀 수도 지킬 수도 있다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "모두 동의하면 규칙을 바꿔도 된다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제는 아이들이 규칙을 바꿀 수 없는 것으로 보다가, 서로 합의하면 바꿀 수 있는 것으로 보게 된다고 보고했다(『아동의 도덕 판단』 1장, 1932). 이 게임은 진단에 쓰지 않는다.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 배치: A ▲ · C ● 가운데 · B ▼(계획서 4.5.2). 피아제 근거: facts piaget.rules"
+   },
+   {
+    "id": "w2-2",
+    "kind": "wait",
+    "sub": "chair",
+    "shared": false,
+    "route": "both",
+    "title": "무지의 베일",
+    "origin": "롤스 1971 · 노직 1974",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "가장 어려운 사람도 견딜 만한 마을 규칙",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "각자 자유롭게 사는 마을 규칙",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "평균 행복이 가장 큰 마을 규칙",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [
+     {
+      "who": "rawls",
+      "pick": "A",
+      "tag": "work",
+      "line": "어떤 자리에 태어날지 모르는 무지의 베일 뒤에서라면 가장 불리한 사람의 몫을 먼저 챙기는 원칙을 고른다고 보았다.",
+      "src": "『정의론』 3절, 24절",
+      "fact": "rawls.veil"
+     },
+     {
+      "who": "nozick",
+      "pick": "C",
+      "tag": "work",
+      "line": "정당하게 얻은 것을 강제로 나누는 규칙에 반대하고 각자의 자유를 앞세웠다.",
+      "src": "『아나키에서 유토피아로』(1974)",
+      "fact": "nozick.w2-2"
+     }
+    ],
+    "stats": [
+     "frohlich1992.veil"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 배치: A ▲ · C ● 가운데 · B ▼(계획서 4.5.2)."
+   }
+  ]
+ }
+}

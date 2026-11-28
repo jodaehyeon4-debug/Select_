@@ -1,0 +1,37 @@
+{
+ "input": "/home/claude/pipeline/moral-dilemma/02_build/game/tools/../../images/raw/phil/sartre.png",
+ "size": [
+  1024,
+  1024
+ ],
+ "key_color": [
+  248.0,
+  2.0,
+  247.0
+ ],
+ "errors": {},
+ "sizes": {
+  "snapper": [
+   100,
+   101
+  ],
+  "unfake": [
+   101,
+   102
+  ],
+  "ppa": [
+   100,
+   100
+  ],
+  "perfect": [
+   100,
+   100
+  ]
+ },
+ "picked": "ppa",
+ "final_size": [
+  100,
+  100
+ ],
+ "colors_used": 36
+}

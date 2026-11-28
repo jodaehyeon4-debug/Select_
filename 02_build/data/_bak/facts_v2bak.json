@@ -1,0 +1,664 @@
+{
+  "schema": "mdg-facts/1",
+  "statusLegend": {
+    "verified": "이번 작업(2026-11-19)에서 원문 또는 1차 자료로 확인",
+    "standard": "표준 연구서·교재 수준에서 확정적인 사실. 원문 쪽수는 이번에 다시 보지 않음",
+    "uncertain": "확인 못 함 — 화면·Argon 글에 쓰지 않음"
+  },
+  "people": {
+    "bentham": {
+      "name": { "ko": "제러미 벤담", "orig": "Jeremy Bentham" }, "role": "type",
+      "born": 1748, "died": 1832, "datesNote": "",
+      "works": [
+        { "ko": "『도덕과 입법의 원리 서설』", "orig": "An Introduction to the Principles of Morals and Legislation", "year": 1789, "note": "1780년 인쇄, 1789년 출간", "status": "standard" },
+        { "ko": "『판옵티콘』", "orig": "Panopticon; or, The Inspection-House", "year": 1791, "status": "standard" }
+      ],
+      "ideas": [
+        "옳은 행위는 관련된 모든 이의 행복(쾌락)을 늘리고 고통을 줄이는 행위다(공리의 원리).",
+        "쾌락과 고통은 셈할 수 있다. 셈 항목으로 강도, 지속, 확실성, 가까움 등을 꼽았다.",
+        "고통을 느낄 수 있는 존재라면 동물도 셈에 넣어야 한다."
+      ],
+      "citations": [
+        { "id": "bentham.c1-1", "items": ["c1-1","c1-2","c1-3","c1-4k","c1-6a"], "claim": "행위는 그것이 늘리거나 줄이는 행복의 양으로 판단한다(공리의 원리)", "loc": "『서설』 1장 2절", "status": "standard", "note": "[생각대로라면]. 벤담은 트롤리 사례를 다루지 않음" },
+        { "id": "bentham.c1-2", "items": ["c1-2"], "claim": "공리의 원리(같음)", "loc": "『서설』 1장", "status": "standard" },
+        { "id": "bentham.c1-3", "items": ["c1-3"], "claim": "공리의 원리(같음)", "loc": "『서설』 1장", "status": "standard" },
+        { "id": "bentham.c1-4k", "items": ["c1-4"], "claim": "공리의 원리(같음)", "loc": "『서설』 1장", "status": "standard" },
+        { "id": "bentham.c1-4a", "items": ["c1-4"], "claim": "행위의 결과에는 직접 결과뿐 아니라 사회에 미치는 2차 해악(불안, 위험)도 들어간다", "loc": "『서설』 12장(해로운 행위의 결과, 1차·2차 해악)", "status": "standard", "note": "[생각대로라면] 갈림의 근거" },
+        { "id": "bentham.c1-5", "items": ["c1-5"], "claim": "2차 해악(같음)", "loc": "『서설』 12장", "status": "standard" },
+        { "id": "bentham.c1-6a", "items": ["c1-6"], "claim": "공리의 원리: 누구의 행복이든 같은 단위로 셈", "loc": "『서설』 1장·4장", "status": "standard" },
+        { "id": "bentham.c1-7", "items": ["c1-7"], "claim": "쾌락·고통의 값을 재는 항목에 강도, 지속, 확실성 또는 불확실성, 가까움 또는 멂 등이 있다", "loc": "『서설』 4장", "status": "standard" },
+        { "id": "bentham.c2-7m", "items": ["c2-7'"], "claim": "\"문제는 그들이 이성을 쓸 수 있는가, 말할 수 있는가가 아니라, 고통을 느낄 수 있는가이다\"", "loc": "『서설』 17장 1절 각주", "status": "standard" },
+        { "id": "bentham.c5-2a", "items": ["c5-2"], "claim": "한 곳에서 모두를 볼 수 있는 감시 건축 설계(판옵티콘)를 제안", "loc": "『판옵티콘』 1791", "status": "standard" },
+        { "id": "bentham.oneperson", "items": ["c2-4"], "claim": "\"누구나 한 사람으로 세고, 누구도 한 사람 이상으로 세지 않는다\"는 원칙", "loc": "밀 『공리주의』 5장에서 '벤담의 격언'으로 소개", "status": "standard", "note": "벤담 저작 안의 정확한 위치는 미확인 → 화면에는 '밀이 소개한 벤담의 원칙'으로만" }
+      ],
+      "anecdotes": [
+        { "text": "유언에 따라 몸을 보존해 옷을 입힌 '오토 아이콘'이 런던 대학교(UCL)에 있다. 머리는 밀랍으로 만든 것이다.", "status": "standard", "src": "UCL 공식 안내" }
+      ],
+      "avoid": [
+        { "text": "'최대 다수의 최대 행복'을 벤담이 처음 만든 말이라고 쓰기", "why": "벤담이 널리 퍼뜨렸지만 비슷한 표현은 허치슨·프리스틀리 등에 먼저 있다. '벤담이 즐겨 쓴 말' 정도로만" },
+        { "text": "오토 아이콘이 대학 회의에 출석해 '참석, 투표 안 함'으로 기록된다는 이야기", "why": "UCL이 직접 근거가 약하다고 밝힌 전설" }
+      ],
+      "uncertain": []
+    },
+
+    "mill": {
+      "name": { "ko": "존 스튜어트 밀", "orig": "John Stuart Mill" }, "role": "type",
+      "born": 1806, "died": 1873, "datesNote": "",
+      "works": [
+        { "ko": "『자유론』", "orig": "On Liberty", "year": 1859, "status": "standard" },
+        { "ko": "『공리주의』", "orig": "Utilitarianism", "year": 1861, "note": "1861년 잡지 연재, 1863년 단행본", "status": "standard" },
+        { "ko": "『자서전』", "orig": "Autobiography", "year": 1873, "status": "standard" }
+      ],
+      "ideas": [
+        "행복을 늘리는 것이 옳다. 다만 쾌락에는 질의 차이가 있다(\"만족한 바보보다 불만족한 소크라테스가 낫다\").",
+        "남에게 해를 끼치지 않는 한, 개인의 자유에 사회가 끼어들 수 없다(위해 원칙).",
+        "정의는 사람들의 '안전'이라는 가장 절실한 이익을 지키는 규칙들이다."
+      ],
+      "citations": [
+        { "id": "mill.c1-4a", "items": ["c1-4"], "claim": "정의는 안전(security)이라는 모든 이익 가운데 가장 절실한 이익을 지키는 도덕 규칙과 묶여 있다", "loc": "『공리주의』 5장", "status": "standard", "note": "[생각대로라면]" },
+        { "id": "mill.c3-1", "items": ["c3-1"], "claim": "악한에게 정보를 감추거나 위중한 환자에게 나쁜 소식을 숨기는 경우처럼 진실 규칙에도 예외가 있다", "loc": "『공리주의』 2장", "status": "standard" },
+        { "id": "mill.c3-7", "items": ["c3-7"], "claim": "위험한 다리를 건너려는 사람을, 경고할 시간이 없으면 붙잡아도 된다. 위험을 알고도 가겠다면 경고만 하고 막지 않는다", "loc": "『자유론』 5장", "status": "standard" },
+        { "id": "mill.w3-2", "items": ["w3-2"], "claim": "\"만족한 돼지보다 불만족한 인간이, 만족한 바보보다 불만족한 소크라테스가 낫다\"", "loc": "『공리주의』 2장", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "세 살에 그리스어를 배우기 시작했다고 『자서전』에 썼다.", "status": "standard", "src": "Mill, Autobiography 1장" },
+        { "text": "스무 살 무렵 깊은 무기력에 빠졌고, 워즈워스의 시를 읽으며 조금씩 회복했다고 『자서전』에 적었다.", "status": "standard", "src": "Mill, Autobiography 5장" }
+      ],
+      "avoid": [
+        { "text": "\"악이 승리하는 데 필요한 것은 선한 사람들이 아무것도 하지 않는 것뿐이다\"를 밀이나 버크의 말로 쓰기", "why": "이 정확한 문장은 둘 다의 글에서 확인되지 않는다(밀의 1867년 연설에 비슷한 구절이 있을 뿐)" },
+        { "text": "밀이 '쾌락의 양만 중요하다'고 했다고 쓰기", "why": "질적 차이를 강조한 것이 벤담과 갈리는 지점" }
+      ],
+      "uncertain": []
+    },
+
+    "singer": {
+      "name": { "ko": "피터 싱어", "orig": "Peter Singer" }, "role": "type",
+      "born": 1946, "died": null, "alive": true, "datesNote": "",
+      "works": [
+        { "ko": "「기근, 풍요, 도덕」", "orig": "Famine, Affluence, and Morality", "year": 1972, "where": "Philosophy & Public Affairs 1(3)", "status": "standard" },
+        { "ko": "『동물 해방』", "orig": "Animal Liberation", "year": 1975, "status": "standard" },
+        { "ko": "『실천윤리학』", "orig": "Practical Ethics", "year": 1979, "status": "standard" }
+      ],
+      "ideas": [
+        "비슷하게 중요한 것을 희생하지 않고 나쁜 일을 막을 수 있다면, 막아야 한다.",
+        "거리가 멀다는 것은 도울 의무를 줄이는 도덕적 이유가 되지 못한다.",
+        "고통을 느끼는 존재의 이익은 종과 상관없이 똑같이 고려해야 한다(이익 동등 고려)."
+      ],
+      "citations": [
+        { "id": "singer.c1-6k", "items": ["c1-6"], "claim": "\"비슷한 도덕적 중요성을 지닌 것을 희생하지 않고 나쁜 일을 막을 수 있다면, 우리는 그렇게 해야 한다\"", "loc": "「기근, 풍요, 도덕」(1972)", "status": "standard", "note": "[생각대로라면] — 손바닥 까짐 vs 사고" },
+        { "id": "singer.c2-5m", "items": ["c2-5'"], "claim": "가까운 이웃의 아이든 만 마일 떨어진 벵골 사람이든 도덕적 차이는 없다", "loc": "「기근, 풍요, 도덕」", "status": "standard" },
+        { "id": "singer.w4-2", "items": ["w4-2"], "claim": "얕은 연못에 빠진 아이를 옷이 젖더라도 구해야 한다는 예", "loc": "「기근, 풍요, 도덕」", "status": "standard" },
+        { "id": "singer.c2-7m", "items": ["c2-7'","c5-1"], "claim": "종차별주의 비판, 동물 고통의 동등 고려", "loc": "『동물 해방』 1장", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "1972년 글은 1971년 동벵골(지금의 방글라데시) 난민 위기를 보며 썼다. 글이 그 이야기로 시작한다.", "status": "standard", "src": "Singer 1972 첫 문단" }
+      ],
+      "avoid": [
+        { "text": "싱어가 '동물과 사람을 똑같이 대해야 한다'고 했다고 쓰기", "why": "같은 '대우'가 아니라 이익을 동등하게 '고려'하자는 주장" },
+        { "text": "싱어의 기부 비율을 숫자로 쓰기", "why": "시기마다 말한 수치가 달라 확인 불가" }
+      ],
+      "uncertain": ["정확한 기부 비율"]
+    },
+
+    "kant": {
+      "name": { "ko": "이마누엘 칸트", "orig": "Immanuel Kant" }, "role": "type",
+      "born": 1724, "died": 1804, "datesNote": "",
+      "works": [
+        { "ko": "『도덕형이상학 정초』", "orig": "Grundlegung zur Metaphysik der Sitten", "year": 1785, "status": "standard" },
+        { "ko": "『도덕형이상학』(법론·덕론)", "orig": "Die Metaphysik der Sitten", "year": 1797, "status": "standard" },
+        { "ko": "「인류애 때문에 거짓말할 권리가 있다는 그릇된 생각에 관하여」", "orig": "Über ein vermeintes Recht aus Menschenliebe zu lügen", "year": 1797, "status": "standard" },
+        { "ko": "『윤리학 강의』", "orig": "Vorlesungen über Ethik (학생 필기록)", "year": null, "note": "1770~80년대 강의를 학생들이 받아 적은 것", "status": "standard" }
+      ],
+      "ideas": [
+        "네 행동 원칙이 모든 사람의 법칙이 되어도 좋은지 물어라(보편 법칙 정식).",
+        "사람을 결코 수단으로만 대하지 말고 언제나 목적으로도 대하라(인간성 정식).",
+        "행위의 도덕적 가치는 결과가 아니라 의무에서 나온 선의지에 있다."
+      ],
+      "citations": [
+        { "id": "kant.c1-1", "items": ["c1-1","c1-3"], "claim": "인간성 정식: 너 자신과 다른 모든 사람의 인격 안의 인간성을 언제나 목적으로도 대하고 결코 수단으로만 대하지 않도록 행위하라", "loc": "『정초』 4:429(학술원판 쪽수)", "status": "standard", "note": "[생각대로라면] 갈림 — 레버가 '수단으로 씀'인지 해석이 나뉨" },
+        { "id": "kant.c1-2", "items": ["c1-2"], "claim": "인간성 정식(같음)", "loc": "『정초』 4:429", "status": "standard" },
+        { "id": "kant.c1-3", "items": ["c1-3"], "claim": "인간성 정식(같음)", "loc": "『정초』 4:429", "status": "standard" },
+        { "id": "kant.c1-5", "items": ["c1-5"], "claim": "처벌은 범죄를 저질렀기 때문에만 가해져야 하며, 다른 좋은 목적의 수단으로 가해져서는 안 된다", "loc": "『도덕형이상학』 법론, 공법 49절 E", "status": "standard", "note": "어린이 화면에서는 '거짓으로 잘못을 씌우지 않는다' 수준으로만" },
+        { "id": "kant.c1-6a", "items": ["c1-6"], "claim": "타인을 해치는 행위에 나서지 않음(인간성 정식에서 추론)", "loc": "『정초』 4:429", "status": "standard", "note": "[생각대로라면]" },
+        { "id": "kant.c1-7", "items": ["c1-7"], "claim": "도덕적 가치는 결과 계산에 기대지 않는다", "loc": "『정초』 1장(4:394, 4:400)", "status": "standard", "note": "[생각대로라면]" },
+        { "id": "kant.w1-2", "items": ["w1-2"], "claim": "인간성 정식(같음)", "loc": "『정초』 4:429", "status": "standard" },
+        { "id": "kant.c3-1", "items": ["c3-1"], "claim": "살인자에게도 거짓말해서는 안 된다", "loc": "1797 논문", "status": "standard" },
+        { "id": "kant.c3-6", "items": ["c3-6"], "claim": "갚지 못할 줄 알면서 하는 거짓 약속은 보편화하면 약속 자체가 불가능해진다", "loc": "『정초』 4:422", "status": "standard" },
+        { "id": "kant.w4-2", "items": ["w4-2"], "claim": "남을 도울 의무는 불완전 의무다", "loc": "『정초』 4:423", "status": "standard" },
+        { "id": "kant.animals", "items": ["c2-7'","c5-1"], "claim": "동물에 대한 의무는 사람에 대한 의무의 간접 의무다(동물에게 잔인한 사람은 사람에게도 잔인해진다)", "loc": "『윤리학 강의』(콜린스 필기록 등)", "status": "standard" },
+        { "id": "kant.c2-5", "items": ["c2-5","c2-6"], "claim": "목적의 나라에서 모든 것은 가격이나 존엄을 가진다. 가격을 넘어서는 것이 존엄이다", "loc": "『정초』 4:434", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "평생 고향 쾨니히스베르크(지금의 러시아 칼리닌그라드)와 그 근처를 거의 벗어나지 않았다.", "status": "standard", "src": "Kuehn, Kant: A Biography (2001)" }
+      ],
+      "avoid": [
+        { "text": "산책 시간이 너무 정확해서 이웃들이 시계를 맞췄다는 이야기", "why": "후대에 부풀려진 일화(하이네 등). 사실로 쓰지 않음" },
+        { "text": "\"과학은 정리된 지식이고 지혜는 정리된 삶이다\"를 칸트의 말로 쓰기", "why": "칸트 저작에서 확인되지 않는 문장(윌 듀런트 등에서 퍼짐)" },
+        { "text": "칸트가 '결과는 전혀 상관없다'고 했다고 단정하기", "why": "도덕적 '가치'의 근거를 결과에 두지 않았다는 것이지, 결과를 생각하지 말라는 말은 아님" }
+      ],
+      "uncertain": []
+    },
+
+    "aristotle": {
+      "name": { "ko": "아리스토텔레스", "orig": "Aristotelēs" }, "role": "type",
+      "born": -384, "died": -322, "datesNote": "기원전",
+      "works": [
+        { "ko": "『니코마코스 윤리학』", "orig": "Ēthika Nikomacheia", "year": null, "status": "standard" },
+        { "ko": "『정치학』", "orig": "Politika", "year": null, "status": "standard" }
+      ],
+      "ideas": [
+        "덕은 지나침과 모자람 사이의 알맞음(중용)이다. 용기는 무모와 비겁 사이에 있다.",
+        "덕은 습관으로 만들어진다. 정의로운 일을 하면서 정의로운 사람이 된다.",
+        "규칙을 기계적으로 대입하기보다, 그 상황에서 알맞게 판단하는 실천적 지혜(프로네시스)가 필요하다."
+      ],
+      "citations": [
+        { "id": "aristotle.c1-2", "items": ["c1-2"], "claim": "간통, 도둑질, 살인처럼 이름부터 나쁜 행위에는 알맞은 정도(중용)가 없다", "loc": "『니코마코스 윤리학』 2권 6장(1107a9~17)", "status": "standard", "note": "[생각대로라면] → 육교에 적용" },
+        { "id": "aristotle.c1-6k", "items": ["c1-6"], "claim": "용감한 사람은 마땅한 것을, 마땅한 이유로, 마땅한 방식과 때에 두려워하고 견딘다", "loc": "3권 7장", "status": "standard", "note": "아리스토텔레스의 주된 예는 전쟁터. [저작]은 '용기의 정의' 원리 기준" },
+        { "id": "aristotle.c1-7", "items": ["c1-7"], "claim": "실천적 지혜는 개별 상황을 헤아리는 능력이다", "loc": "6권 5장·8장", "status": "standard", "note": "[생각대로라면] 갈림" },
+        { "id": "aristotle.c2-2", "items": ["c2-2"], "claim": "대체로 친구에게 베풀기보다 받은 은혜를 먼저 갚아야 한다", "loc": "9권 2장", "status": "standard" },
+        { "id": "aristotle.c2-3", "items": ["c2-3"], "claim": "좋은 사람은 자기를 사랑하되 고귀한 것을 위해 친구에게 양보하기도 한다", "loc": "9권 8장", "status": "standard" },
+        { "id": "aristotle.c3-3", "items": ["c3-3"], "claim": "덕은 습관(에토스)에서 생긴다", "loc": "2권 1장", "status": "standard" },
+        { "id": "aristotle.c3-5a", "items": ["c3-5"], "claim": "폭군이 가족을 볼모로 나쁜 일을 시키는 경우처럼 강요된 '섞인 행위'", "loc": "3권 1장", "status": "standard" },
+        { "id": "aristotle.c4-3", "items": ["c4-3"], "claim": "분배의 정의는 각자의 몫(가치)에 비례한다", "loc": "5권 3장", "status": "standard" },
+        { "id": "aristotle.c4-5", "items": ["c4-5"], "claim": "아첨과 퉁명 사이의 덕(친애), 허풍과 자기비하 사이의 진실함", "loc": "4권 6~7장", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "알렉산드로스(알렉산더 대왕)가 어렸을 때 그의 스승이었다.", "status": "standard", "src": "표준 전기" },
+        { "text": "아테네에 학교 '뤼케이온'을 세웠다. 걸으며 강의했다고 해서 그 학파를 '소요학파'라고 부른다.", "status": "standard", "src": "표준 전기(이름 유래는 전승)" }
+      ],
+      "avoid": [
+        { "text": "\"우리가 반복해서 하는 것이 곧 우리다. 탁월함은 행위가 아니라 습관이다\"를 아리스토텔레스의 말로 쓰기", "why": "윌 듀런트가 1926년 책에서 아리스토텔레스를 요약한 문장" }
+      ],
+      "uncertain": []
+    },
+
+    "confucius": {
+      "name": { "ko": "공자", "orig": "孔子 (Kǒngzǐ)" }, "role": "type",
+      "born": -551, "died": -479, "datesNote": "전통 연대(기원전)",
+      "works": [
+        { "ko": "『논어』", "orig": "論語", "year": null, "note": "공자가 쓴 책이 아니라 제자와 그 뒤 세대가 말과 행적을 모은 것", "status": "standard" },
+        { "ko": "『중용』", "orig": "中庸", "year": null, "note": "전통적으로 손자 자사의 저작으로 봄. 공자의 말을 인용하는 형식", "status": "standard" }
+      ],
+      "ideas": [
+        "인(仁): 사람을 사랑하는 마음. 가까운 데(효도, 형제)에서 시작해 넓혀 간다.",
+        "예(禮): 관계에 맞는 몸가짐과 질서.",
+        "신(信): 믿음, 말한 것을 지키는 것."
+      ],
+      "citations": [
+        { "id": "confucius.c1-4k", "items": ["c1-4"], "claim": "사람이 믿음이 없으면 그 쓸모를 알 수 없다(人而無信 不知其可也)", "loc": "『논어』 위정 22", "status": "standard", "note": "[생각대로라면] — 먼저 온 순서를 믿음으로 확장한 것은 게임의 해석" },
+        { "id": "confucius.c2-2", "items": ["c2-2","c2-6'"], "claim": "덕은 덕으로 갚고 원한은 곧음으로 갚는다(以直報怨 以德報德)", "loc": "『논어』 헌문편", "status": "standard", "note": "장 번호는 판본에 따라 34~36으로 다름 → 화면은 '헌문편'까지만" },
+        { "id": "confucius.c2-4", "items": ["c2-4","c2-4'","c5-6"], "claim": "어버이를 친애함이 가장 크다(親親爲大)", "loc": "『중용』 20장", "status": "standard" },
+        { "id": "confucius.c3-4", "items": ["c3-4"], "claim": "부모가 계시면 멀리 놀러 가지 않고, 가더라도 가는 곳을 알린다(父母在 不遠遊 遊必有方)", "loc": "『논어』 이인 19", "status": "standard" },
+        { "id": "confucius.c4-1", "items": ["c4-1","c3-1"], "claim": "섭공이 아버지의 양 도둑질을 고발한 아들을 '곧다'고 하자, 공자는 아버지와 아들이 서로 숨겨 주는 데 곧음이 있다고 답함", "loc": "『논어』 자로 18", "status": "standard" },
+        { "id": "confucius.c4-5", "items": ["c4-5"], "claim": "말을 교묘하게 하고 얼굴빛을 꾸미는 사람 중에 인한 이가 드물다(巧言令色 鮮矣仁)", "loc": "『논어』 학이 3", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "여러 나라를 떠돌며 자기 생각을 써 줄 군주를 찾았지만 크게 쓰이지 못했고, 말년에는 제자를 가르쳤다.", "status": "standard", "src": "『사기』 공자세가 등 표준 전기" }
+      ],
+      "avoid": [
+        { "text": "\"좋아하는 일을 직업으로 삼으면 평생 하루도 일하지 않아도 된다\"를 공자의 말로 쓰기", "why": "『논어』에 없는 현대 격언" },
+        { "text": "공자가 『논어』를 직접 썼다고 쓰기", "why": "제자들이 엮은 책" }
+      ],
+      "uncertain": ["정확한 생몰 연대(전통 연대만 있음)"]
+    },
+
+    "mencius": {
+      "name": { "ko": "맹자", "orig": "孟子 (Mèngzǐ)" }, "role": "type",
+      "born": -372, "died": -289, "datesNote": "전통 연대(기원전), 학자마다 몇 해씩 다름",
+      "works": [
+        { "ko": "『맹자』", "orig": "孟子", "year": null, "note": "맹자와 제자들이 엮은 것으로 봄", "status": "standard" }
+      ],
+      "ideas": [
+        "사람에게는 누구나 남의 아픔을 차마 보지 못하는 마음(측은지심)이 있다. 이것이 인(仁)의 싹이다.",
+        "네 가지 싹(측은·수오·사양·시비)을 키워 넓혀야 한다.",
+        "백성이 먹고살 기반(항산)이 있어야 바른 마음(항심)도 지킨다."
+      ],
+      "citations": [
+        { "id": "mencius.c2-5m", "items": ["c2-5'","c4-4"], "claim": "우물에 빠지려는 아이를 보면 누구나 놀라고 안타까워하는 마음이 생긴다(측은지심)", "loc": "『맹자』 공손추 상 6", "status": "standard" },
+        { "id": "mencius.c3-2", "items": ["c3-2","c4-2"], "claim": "형수가 물에 빠지면 손을 잡아 구하는 것은 권(權, 상황에 맞춘 저울질)이다", "loc": "『맹자』 이루 상 17", "status": "standard" },
+        { "id": "mencius.c2-7m", "items": ["c2-7'","c2-6","w4-2"], "claim": "제선왕이 끌려가며 떠는 소를 차마 보지 못해 양으로 바꾸라 함 / 항산 없으면 항심 없음 / 그 마음을 넓혀라", "loc": "『맹자』 양혜왕 상 7", "status": "standard" },
+        { "id": "mencius.c3-5", "items": ["c3-5"], "claim": "부끄러워하고 미워하는 마음(수오지심)은 의(義)의 싹이다", "loc": "공손추 상 6", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "어머니가 아이 교육을 위해 세 번 이사했다는 '맹모삼천' 이야기가 전해진다(한나라 유향의 『열녀전』).", "status": "standard", "src": "『열녀전』 — 쓸 때는 반드시 '전해지는 이야기'로" }
+      ],
+      "avoid": [
+        { "text": "맹모삼천을 확인된 역사 사실처럼 쓰기", "why": "맹자 사후 수백 년 뒤 기록된 전승" },
+        { "text": "성선설을 '사람은 이미 다 착하다'로 쓰기", "why": "맹자는 착함의 '싹'이 있고 키워야 한다고 했다" }
+      ],
+      "uncertain": ["정확한 생몰 연대"]
+    },
+
+    "rawls": {
+      "name": { "ko": "존 롤스", "orig": "John Rawls" }, "role": "type",
+      "born": 1921, "died": 2002, "datesNote": "",
+      "works": [
+        { "ko": "『정의론』", "orig": "A Theory of Justice", "year": 1971, "status": "standard" },
+        { "ko": "『정치적 자유주의』", "orig": "Political Liberalism", "year": 1993, "status": "standard" }
+      ],
+      "ideas": [
+        "내가 어떤 사람으로 태어날지 모르는 '무지의 베일' 뒤에서 고를 규칙이 공정한 규칙이다.",
+        "불평등은 가장 어려운 사람에게도 이익이 될 때만 허용된다(차등 원칙).",
+        "사람마다 사회 전체의 복지로도 넘을 수 없는 몫(불가침성)이 있다."
+      ],
+      "citations": [
+        { "id": "rawls.c1-5", "items": ["c1-5"], "claim": "\"각 사람은 정의에 바탕을 둔 불가침성을 지니며, 사회 전체의 복지로도 이를 무시할 수 없다\"", "loc": "『정의론』 1절 첫 부분", "status": "standard" },
+        { "id": "rawls.c1-4k", "items": ["c1-4"], "claim": "공정한 절차로 미리 합의한 규칙(정당한 기대)을 따름", "loc": "『정의론』 14절(순수 절차적 정의), 48절(정당한 기대)", "status": "standard", "note": "[생각대로라면] 갈림" },
+        { "id": "rawls.veil", "items": ["w2-2","c2-5","c5-2"], "claim": "원초적 입장과 무지의 베일", "loc": "『정의론』 3절, 24절", "status": "standard" },
+        { "id": "rawls.c4-3", "items": ["c4-3"], "claim": "차등 원칙", "loc": "『정의론』 13절", "status": "standard" },
+        { "id": "rawls.c5-3", "items": ["c5-3"], "claim": "세대 간 정의로운 저축 원칙", "loc": "『정의론』 44절", "status": "standard" },
+        { "id": "rawls.c4-7", "items": ["c4-7"], "claim": "시민 불복종: 공개적이고 비폭력적이며 처벌을 받아들이는 위법 행위", "loc": "『정의론』 55~59절", "status": "standard" }
+      ],
+      "anecdotes": [
+        { "text": "어린 시절 말더듬이 심했다. 두 동생이 그에게서 옮은 병(디프테리아, 폐렴)으로 세상을 떠난 일이 원인으로 이야기된다.", "status": "standard", "src": "Pogge, John Rawls: His Life and Theory of Justice (2007) — 어린이 모드에는 쓰지 않음" }
+      ],
+      "avoid": [
+        { "text": "롤스가 '모두가 똑같이 가져야 한다'고 했다고 쓰기", "why": "가장 어려운 사람에게 이익이 되는 불평등은 허용(차등 원칙)" },
+        { "text": "무지의 베일을 '사람들이 이기적이라서 생각한 장치'로 쓰기", "why": "공정한 출발점을 그려 보는 사고 장치" }
+      ],
+      "uncertain": []
+    },
+
+    "gilligan": {
+      "name": { "ko": "캐럴 길리건", "orig": "Carol Gilligan" }, "role": "type",
+      "born": 1936, "died": null, "alive": true, "datesNote": "",
+      "works": [
+        { "ko": "『다른 목소리로』", "orig": "In a Different Voice", "year": 1982, "status": "standard" }
+      ],
+      "ideas": [
+        "도덕을 권리와 규칙의 문제로만 보지 않고, 관계를 지키고 상처를 줄이는 '돌봄'의 문제로도 본다.",
+        "콜버그의 단계 이론은 소년만 연구해 다른 목소리를 낮게 매겼다고 비판했다.",
+        "누구도 버려지지 않는 길을 찾는 것이 돌봄 윤리의 질문이다."
+      ],
+      "citations": [
+        { "id": "gilligan.c3-2", "items": ["c3-2"], "claim": "11살 에이미는 하인츠 딜레마에 약사와 다시 이야기하고 다른 방법을 찾자고 답했다(제이크는 훔쳐야 한다고 답함)", "loc": "『다른 목소리로』 2장", "status": "standard" },
+        { "id": "gilligan.c4-4", "items": ["c4-4"], "claim": "고슴도치와 두더지 우화: 권리로 푸는 답과 모두가 덜 다치는 길을 찾는 답의 대비", "loc": "『다른 목소리로』", "status": "standard", "note": "우화의 원출처(이솝 등)와 길리건 책 안의 정확한 장은 미확인 → 화면에는 '길리건이 소개한 우화'까지만" },
+        { "id": "gilligan.care", "items": ["c2-4","c2-4'","c2-5'","c5-6"], "claim": "돌봄 윤리: 관계와 책임", "loc": "『다른 목소리로』", "status": "standard", "note": "[생각대로라면]" }
+      ],
+      "anecdotes": [
+        { "text": "하버드에서 콜버그와 함께 연구하다가 그의 이론을 비판하는 책을 냈다.", "status": "standard", "src": "표준 전기" }
+      ],
+      "avoid": [
+        { "text": "길리건이 '여자는 돌봄, 남자는 정의'라고 했다고 쓰기", "why": "길리건은 '다른 목소리'가 성별이 아니라 주제로 구분된다고 책 머리에서 밝혔다" }
+      ],
+      "uncertain": []
+    },
+
+    "sartre": {
+      "name": { "ko": "장폴 사르트르", "orig": "Jean-Paul Sartre" }, "role": "type",
+      "born": 1905, "died": 1980, "datesNote": "",
+      "works": [
+        { "ko": "「실존주의는 휴머니즘이다」", "orig": "L'existentialisme est un humanisme", "year": 1946, "note": "1945년 10월 29일 파리 강연, 1946년 출간", "status": "standard" },
+        { "ko": "『존재와 무』", "orig": "L'Être et le néant", "year": 1943, "status": "standard" },
+        { "ko": "『닫힌 방』", "orig": "Huis clos", "year": 1944, "status": "standard" }
+      ],
+      "ideas": [
+        "실존은 본질에 앞선다. 사람은 정해진 본성 없이 태어나 스스로 고른 것으로 자기를 만든다.",
+        "사람은 자유롭도록 선고받았다. 그래서 고른 것에 책임이 따른다.",
+        "규칙이나 이론이 대신 골라 주지 않는다."
+      ],
+      "citations": [
+        { "id": "sartre.c3-4", "items": ["c3-4"], "claim": "어머니 곁에 남을지 자유 프랑스군에 갈지 묻는 제자에게 \"너는 자유다. 그러니 선택하라. 곧 만들어라\"라고 답함. 칸트 윤리로도 정할 수 없다고 함", "loc": "「실존주의는 휴머니즘이다」", "status": "standard" },
+        { "id": "sartre.choice", "items": ["c2-3","c3-3"], "claim": "고른 것이 곧 나를 만든다", "loc": "같은 강연", "status": "standard", "note": "[생각대로라면]" }
+      ],
+      "anecdotes": [
+        { "text": "1964년 노벨 문학상을 거절했다.", "status": "standard", "src": "노벨재단 기록" }
+      ],
+      "avoid": [
+        { "text": "\"타인은 지옥이다\"를 '사람을 멀리하라'는 뜻으로 쓰기", "why": "희곡 『닫힌 방』의 대사로, 남의 시선에 갇힌 관계를 말한 것" },
+        { "text": "실존주의를 '아무렇게나 해도 된다'로 쓰기", "why": "사르트르는 고른 것에 대한 책임을 강조" }
+      ],
+      "uncertain": []
+    },
+
+    "foot": {
+      "name": { "ko": "필리파 풋", "orig": "Philippa Foot" }, "role": "commentator",
+      "born": 1920, "died": 2010, "datesNote": "",
+      "works": [
+        { "ko": "「낙태 문제와 이중 효과 원리」", "orig": "The Problem of Abortion and the Doctrine of the Double Effect", "year": 1967, "where": "Oxford Review No. 5; 『덕과 악덕』(1978) 재수록", "status": "verified" },
+        { "ko": "『자연적 선』", "orig": "Natural Goodness", "year": 2001, "status": "standard" }
+      ],
+      "ideas": [
+        "해치지 않을 의무(소극적 의무)가 도울 의무(적극적 의무)보다 무겁다.",
+        "덕 윤리를 현대 철학에 다시 불러온 사람 중 하나다."
+      ],
+      "citations": [
+        { "id": "foot.c1-1", "items": ["c1-1"], "claim": "폭주하는 전차의 운전사는 다섯이 있는 선로와 한 명이 있는 선로 중 한쪽으로만 갈 수 있고, 사람이 적은 쪽으로 틀어야 한다", "loc": "Foot 1967", "status": "verified" },
+        { "id": "foot.c1-4k", "items": ["c1-4"], "claim": "한 사람이 다 먹어야 할 귀한 약을 다섯에게 나누면 다섯이 산다. \"그것이 유일한 선택이라면 우리는 많은 사람보다 한 사람을 죽게 두어야 한다고 느낀다\"", "loc": "Foot 1967", "status": "verified", "note": "'먼저 와서 기다렸다'는 이 게임이 덧붙인 조건" },
+        { "id": "foot.c1-4a", "items": ["c1-4"], "claim": "왜 암 연구나 다른 사람의 몸 부품(장기)을 위해 사람을 죽이는 것은 정당하지 않다고 느끼는가 — 소극적 의무와 적극적 의무의 구분으로 설명", "loc": "Foot 1967", "status": "verified", "note": "'이식 외과의사'라는 이름의 사례로 다듬은 것은 톰슨 1976" },
+        { "id": "foot.c1-5", "items": ["c1-5"], "claim": "폭도가 범인을 내놓으라 할 때 판사가 무고한 사람을 처형하게 하는 사례. 판사는 그의 죽음을 목적에 '필요로 한다'", "loc": "Foot 1967", "status": "verified" }
+      ],
+      "anecdotes": [
+        { "text": "미국 대통령 그로버 클리블랜드의 외손녀다.", "status": "standard", "src": "부고(The Guardian, NYT 2010)" }
+      ],
+      "avoid": [
+        { "text": "풋이 '트롤리 문제'라는 이름을 붙였다고 쓰기", "why": "이름은 톰슨이 1976년에 붙였다. 풋의 원래 예는 전차(tram) 운전사" },
+        { "text": "풋의 원래 사례가 '구경꾼이 레버를 당기는' 구조라고 쓰기", "why": "풋은 운전사. 구경꾼 변형은 톰슨" }
+      ],
+      "uncertain": ["옥스팜 창립 관여 정도"]
+    },
+
+    "thomson": {
+      "name": { "ko": "주디스 자비스 톰슨", "orig": "Judith Jarvis Thomson" }, "role": "commentator",
+      "born": 1929, "died": 2020, "datesNote": "",
+      "works": [
+        { "ko": "「죽이기, 죽게 두기, 트롤리 문제」", "orig": "Killing, Letting Die, and the Trolley Problem", "year": 1976, "where": "The Monist 59", "status": "standard" },
+        { "ko": "「트롤리 문제」", "orig": "The Trolley Problem", "year": 1985, "where": "Yale Law Journal 94(6): 1395–1415", "status": "standard" },
+        { "ko": "「트롤리 돌리기」", "orig": "Turning the Trolley", "year": 2008, "where": "Philosophy & Public Affairs 36(4): 359–374", "status": "verified" }
+      ],
+      "ideas": [
+        "'트롤리 문제'라는 이름을 붙이고, 구경꾼·육교·고리·이식 외과의사 같은 변형을 만들었다.",
+        "결과가 같아도 허용되는 것과 안 되는 것이 갈리는 이유를 끝까지 따졌다.",
+        "2008년에는 구경꾼은 돌리면 안 된다고 자기 생각을 고쳤다."
+      ],
+      "citations": [
+        { "id": "thomson.c1-1", "items": ["c1-1"], "claim": "1976년 '트롤리 문제'라는 이름을 붙임. 2008년: 구경꾼은 한 명 쪽으로 돌리면 안 되지만, 운전사는 다섯을 죽이지 않는 것이 선택 사항이 아니므로 다르다", "loc": "Thomson 1976; 2008", "status": "verified" },
+        { "id": "thomson.c1-2", "items": ["c1-2"], "claim": "육교에서 사람을 미는 것은 허용되지 않는다", "loc": "Thomson 1976(육교 사례 첫 등장); 1985", "status": "standard", "note": "검토(Fable): 육교의 덩치 큰 사람 사례는 1976년 글에 먼저 나온다. 원문 쪽수는 미확인 — Opus 재확인 권장" },
+        { "id": "thomson.c1-3", "items": ["c1-3"], "claim": "고리 선로에서도 돌리는 것이 허용된다고 보고, 이중 효과 원리로는 설명이 안 된다고 지적", "loc": "Thomson 1985", "status": "standard" },
+        { "id": "thomson.c1-4a", "items": ["c1-4"], "claim": "이식 외과의사는 다섯을 위해 건강한 한 명의 장기를 꺼내서는 안 된다(트롤리 운전사와 대비)", "loc": "Thomson 1976", "status": "standard" },
+        { "id": "thomson.c1-6a", "items": ["c1-6"], "claim": "세 갈래(그대로/남/나) 사례: 자기가 치를 생각이 없는 희생을 남에게 지울 수 없다 → 구경꾼은 남 쪽으로 돌리면 안 됨. 자기 쪽은 허용되지만 의무는 아님", "loc": "Thomson 2008", "status": "verified" },
+        { "id": "thomson.w1-2", "items": ["w1-2"], "claim": "육교의 차이를 그 사람에게 직접 무언가를 해서 권리를 침해해야 한다는 점에서 찾으려 함", "loc": "Thomson 1985", "status": "standard", "note": "논증 요지 수준. 쪽수 미확인 — 화면에는 요지만" }
+      ],
+      "anecdotes": [
+        { "text": "MIT에서 오래 가르쳤다. 1971년 글 「낙태 옹호」로도 유명하다.", "status": "standard", "src": "MIT 부고(2020)" }
+      ],
+      "avoid": [
+        { "text": "톰슨이 트롤리 문제를 처음 만들었다고 쓰기", "why": "처음 낸 사람은 풋(1967), 톰슨은 이름을 붙이고 변형을 만들었다" }
+      ],
+      "uncertain": []
+    },
+
+    "greene": {
+      "name": { "ko": "조슈아 그린", "orig": "Joshua Greene" }, "role": "commentator",
+      "born": 1974, "died": null, "alive": true, "datesNote": "",
+      "works": [
+        { "ko": "『옳고 그름』", "orig": "Moral Tribes: Emotion, Reason, and the Gap Between Us and Them", "year": 2013, "where": "한국어판 최호영 옮김, 시공사 2017", "status": "verified" },
+        { "ko": "「도덕 판단에서 정서 개입에 관한 fMRI 연구」", "orig": "An fMRI Investigation of Emotional Engagement in Moral Judgment", "year": 2001, "where": "Science 293 (Greene 외)", "status": "standard" }
+      ],
+      "ideas": [
+        "도덕 판단에는 빠르고 자동적인 감정 반응과 느리고 따지는 계산이 함께 작동한다(이중 처리).",
+        "몸에 직접 힘을 가하는 장면에서 감정 반응이 더 강하게 일어난다."
+      ],
+      "citations": [
+        { "id": "greene.w1-2", "items": ["w1-2"], "claim": "육교처럼 사람 몸에 직접 힘을 가하는 사례에서 감정 반응이 강하게 일어나 결과 계산을 누른다는 이중 처리 설명", "loc": "『옳고 그름』(2013) 4장 전후; Greene 외 2001", "status": "standard", "note": "장 번호는 미확인 → 화면에는 책 이름까지만" }
+      ],
+      "anecdotes": [
+        { "text": "하버드 대학교 심리학과 교수. 철학을 전공한 뒤 뇌 영상으로 도덕 판단을 연구했다.", "status": "standard", "src": "저자 소개" }
+      ],
+      "avoid": [
+        { "text": "그린이 '감정적 판단은 틀렸다'고 했다고 단정하기", "why": "자동 반응이 맞는 상황과 안 맞는 상황을 구분하자는 주장" }
+      ],
+      "uncertain": ["『옳고 그름』에서 육교 설명이 나오는 정확한 장"]
+    },
+
+    "nozick": {
+      "name": { "ko": "로버트 노직", "orig": "Robert Nozick" }, "role": "commentator",
+      "born": 1938, "died": 2002, "datesNote": "",
+      "works": [ { "ko": "『아나키에서 유토피아로』", "orig": "Anarchy, State, and Utopia", "year": 1974, "status": "standard" } ],
+      "ideas": [ "국가는 최소한이어야 한다(최소 국가).", "원하는 경험을 다 주는 '경험 기계'에 들어가지 않으려는 마음은, 우리가 경험 말고 실제로 무언가를 하고 무언가가 되기를 원한다는 증거다." ],
+      "citations": [
+        { "id": "nozick.w3-2", "items": ["w3-2"], "claim": "경험 기계 사고실험", "loc": "『아나키에서 유토피아로』 3장(42~45쪽)", "status": "standard" },
+        { "id": "nozick.w2-2", "items": ["w2-2"], "claim": "자유 지상주의: 규칙은 적게", "loc": "같은 책", "status": "standard" }
+      ],
+      "anecdotes": [ { "text": "『아나키에서 유토피아로』로 1975년 미국 내셔널 북 어워드를 받았다.", "status": "standard", "src": "National Book Foundation" } ],
+      "avoid": [ { "text": "경험 기계를 영화 〈매트릭스〉에서 가져왔다고 쓰기", "why": "순서가 반대(1974년 책이 먼저)" } ],
+      "uncertain": []
+    },
+
+    "plato": {
+      "name": { "ko": "플라톤(소크라테스)", "orig": "Platōn / Sōkratēs" }, "role": "commentator",
+      "born": -428, "died": -348, "datesNote": "플라톤 기원전 428/427~348/347. 소크라테스 기원전 470/469~399",
+      "works": [
+        { "ko": "『국가』", "orig": "Politeia", "year": null, "status": "standard" },
+        { "ko": "『크리톤』", "orig": "Kritōn", "year": null, "status": "standard" },
+        { "ko": "『에우티프론』", "orig": "Euthyphrōn", "year": null, "status": "standard" }
+      ],
+      "ideas": [ "정의로운 삶은 남이 보지 않을 때도 그 자체로 더 낫다는 것을 보이려 했다.", "소크라테스는 사형 판결 뒤에도 탈옥을 거절하고 법을 따랐다(『크리톤』)." ],
+      "citations": [
+        { "id": "plato.c3-3", "items": ["c3-3"], "claim": "글라우콘이 꺼낸 귀게스의 반지 이야기", "loc": "『국가』 2권 359c~360d", "status": "standard" },
+        { "id": "plato.c4-7", "items": ["c4-7"], "claim": "소크라테스가 탈옥을 권하는 크리톤에게 법을 어기지 않겠다고 답함", "loc": "『크리톤』", "status": "standard" },
+        { "id": "plato.c4-1", "items": ["c4-1"], "claim": "에우티프론이 아버지를 살인죄로 고발하러 가는 길에 소크라테스를 만남", "loc": "『에우티프론』 4a~e", "status": "standard" }
+      ],
+      "anecdotes": [ { "text": "소크라테스는 책을 쓰지 않았다. 그의 말은 주로 제자 플라톤의 대화편으로 전해진다.", "status": "standard", "src": "표준 서술" } ],
+      "avoid": [ { "text": "\"너 자신을 알라\"를 소크라테스가 처음 한 말로 쓰기", "why": "델포이 신전에 새겨진 격언" } ],
+      "uncertain": []
+    },
+
+    "kohlberg": {
+      "name": { "ko": "로런스 콜버그", "orig": "Lawrence Kohlberg" }, "role": "commentator",
+      "born": 1927, "died": 1987, "datesNote": "",
+      "works": [ { "ko": "박사 논문(시카고 대학교)", "orig": "The Development of Modes of Moral Thinking and Choice in the Years 10 to 16", "year": 1958, "status": "standard" } ],
+      "ideas": [ "도덕 판단은 3수준 6단계(전인습·인습·후인습)로 발달한다.", "무엇을 골랐는지보다 왜 골랐는지(이유)를 본다." ],
+      "citations": [ { "id": "kohlberg.c3-2", "items": ["c3-2","c4-7","c5-4"], "claim": "하인츠 딜레마와 이유에 따른 단계 판정", "loc": "1958 논문 이후 연구", "status": "standard" } ],
+      "anecdotes": [ { "text": "처음 연구 대상은 시카고 지역 소년들이었다. 길리건의 비판이 이 점을 짚었다.", "status": "standard", "src": "Gilligan 1982" } ],
+      "avoid": [ { "text": "6단계에 이른 사람이 많다고 쓰기", "why": "콜버그 스스로 6단계는 매우 드물다고 보았고, 뒤에는 채점에서 빼기도 했다" } ],
+      "uncertain": ["처음 연구 대상의 정확한 인원(72명으로 흔히 인용되나 이번에 미확인)"]
+    },
+
+    "piaget": {
+      "name": { "ko": "장 피아제", "orig": "Jean Piaget" }, "role": "commentator",
+      "born": 1896, "died": 1980, "datesNote": "",
+      "works": [ { "ko": "『아동의 도덕 판단』", "orig": "Le jugement moral chez l'enfant", "year": 1932, "status": "standard" } ],
+      "ideas": [
+        "아이들의 도덕 판단은 규칙을 절대적으로 여기고 결과로 판단하는 타율적 도덕성에서, 의도를 보고 합의로 규칙을 바꿀 수 있다고 여기는 자율적 도덕성으로 옮겨 간다.",
+        "또래와 서로 존중하며 협력하는 경험이 그 변화를 돕는다."
+      ],
+      "citations": [
+        { "id": "piaget.w1-1", "items": ["w1-1"], "claim": "저녁 먹으라고 불러서 문을 열다 문 뒤 쟁반의 컵 15개를 깬 아이 / 엄마가 없을 때 찬장의 잼을 꺼내려다 컵 1개를 깬 아이", "loc": "『아동의 도덕 판단』 2장(서툰 짓과 도둑질)", "status": "verified", "note": "2차 자료(Simply Psychology) 대조. 원문 쪽수 미확인" },
+        { "id": "piaget.w1-2", "items": ["w1-2"], "claim": "큰 개를 보고 놀라 '소만큼 큰 개를 봤다'고 말한 아이 / 학교에서 좋은 점수를 받았다고 거짓말한 아이 — 어린아이는 더 믿기 어려운 말을 더 나쁜 거짓말로 봄", "loc": "『아동의 도덕 판단』 2장(거짓말)", "status": "standard", "note": "개 크기 표현은 2차 자료마다 다름(소·말·코끼리). 이번에 원문 확인 못 함 → 화면에 '피아제 원문 그대로'라고 쓰지 않음" },
+        { "id": "piaget.rules", "items": ["w2-1","w2-2"], "claim": "구슬 놀이 규칙의 실천과 의식, 규칙의 기원", "loc": "1장", "status": "standard" },
+        { "id": "piaget.justice", "items": ["w3-1","w4-1","w4-2","w5-1","w5-2"], "claim": "속죄적 벌과 상호적 벌, 집단 책임, 내재적 정의, 분배 정의(권위 → 평등 → 형평)", "loc": "3장", "status": "standard" }
+      ],
+      "anecdotes": [ { "text": "열한 살 때 공원에서 본 알비노 참새에 대한 짧은 글을 써서 실었다.", "status": "standard", "src": "피아제 자서전(1952)" } ],
+      "avoid": [ { "text": "피아제 단계를 '나이가 되면 누구나 저절로 가는 시험 단계'처럼 쓰기", "why": "경향을 기술한 것이며 이 게임에서도 진단이 아님" } ],
+      "uncertain": ["거짓말 이야기의 원문 표현(소만큼 큰 개)과 쪽수"]
+    },
+
+    "constant": {
+      "name": { "ko": "뱅자맹 콩스탕", "orig": "Benjamin Constant" }, "role": "commentator",
+      "born": 1767, "died": 1830, "datesNote": "",
+      "works": [ { "ko": "「정치적 반동에 관하여」", "orig": "Des réactions politiques", "year": 1797, "status": "standard" } ],
+      "ideas": [ "진실을 말할 의무는 진실을 들을 권리가 있는 사람에게만 진다." ],
+      "citations": [ { "id": "constant.c3-1", "items": ["c3-1"], "claim": "살인자에게까지 진실을 말할 의무는 없다며 '어느 독일 철학자'를 비판 → 칸트가 1797년 반박문으로 답함", "loc": "「정치적 반동에 관하여」 8장", "status": "standard" } ],
+      "anecdotes": [ { "text": "소설 『아돌프』(1816)를 쓴 작가이기도 하다.", "status": "standard", "src": "표준 전기" } ],
+      "avoid": [ { "text": "콩스탕이 칸트와 직접 만나 토론했다고 쓰기", "why": "글로 주고받은 논쟁" } ],
+      "uncertain": []
+    },
+
+    "taurek": {
+      "name": { "ko": "존 토렉", "orig": "John M. Taurek" }, "role": "commentator",
+      "born": null, "died": null, "datesNote": "생몰년 확인 못 함",
+      "works": [ { "ko": "「숫자가 중요한가?」", "orig": "Should the Numbers Count?", "year": 1977, "where": "Philosophy & Public Affairs 6(4): 293–316", "status": "standard" } ],
+      "ideas": [ "다섯을 구하는 것이 한 명을 구하는 것보다 '더 나쁜 일을 막는다'고 단정할 수 없다. 동전을 던져 각자에게 같은 기회를 주자고 했다." ],
+      "citations": [ { "id": "taurek.c2-4m", "items": ["c2-4'"], "claim": "숫자 대신 동전 던지기로 같은 기회", "loc": "Taurek 1977", "status": "standard" } ],
+      "anecdotes": [],
+      "avoid": [ { "text": "토렉의 생애·이력 이야기", "why": "확인된 자료 없음" } ],
+      "uncertain": ["생몰년", "이력"]
+    },
+
+    "williams": {
+      "name": { "ko": "버나드 윌리엄스", "orig": "Bernard Williams" }, "role": "commentator",
+      "born": 1929, "died": 2003, "datesNote": "",
+      "works": [
+        { "ko": "「공리주의 비판」", "orig": "A Critique of Utilitarianism", "year": 1973, "where": "Smart & Williams, Utilitarianism: For and Against", "status": "standard" },
+        { "ko": "「인격, 성격, 도덕」", "orig": "Persons, Character and Morality", "year": 1976, "where": "『도덕적 운』(1981) 재수록", "status": "standard" },
+        { "ko": "「도덕적 운」", "orig": "Moral Luck", "year": 1976, "where": "Proceedings of the Aristotelian Society, Supp. Vol. 50", "status": "standard" }
+      ],
+      "ideas": [ "공리주의는 사람의 진실성(integrity), 곧 자기 삶의 계획과 신념을 가볍게 만든다.", "아내를 구하면서 '공평하게 따져도 되나'를 묻는 것은 '한 가지 생각이 너무 많다'.", "똑같이 조심했어도 결과가 다르면 행위자의 후회가 남는다." ],
+      "citations": [
+        { "id": "williams.c3-5a", "items": ["c3-5"], "claim": "짐과 페드로 사례: 쏘는 것이 맞을 수 있으나 그것을 뻔한 답으로 여기는 것이 문제", "loc": "「공리주의 비판」 1973", "status": "standard" },
+        { "id": "williams.c2-4", "items": ["c2-4","c5-6"], "claim": "\"한 가지 생각이 너무 많다(one thought too many)\"", "loc": "「인격, 성격, 도덕」 1976", "status": "standard" },
+        { "id": "williams.w5-2", "items": ["w5-2"], "claim": "트럭 운전사 예와 '행위자의 후회'", "loc": "「도덕적 운」 1976", "status": "standard" }
+      ],
+      "anecdotes": [],
+      "avoid": [ { "text": "짐과 페드로 원래 제목(「짐과 인디언」)을 화면 제목으로 쓰기", "why": "계획서 결정: 출처 표기에만" } ],
+      "uncertain": []
+    },
+
+    "nagel": {
+      "name": { "ko": "토머스 네이글", "orig": "Thomas Nagel" }, "role": "commentator", "added": true,
+      "born": 1937, "died": null, "alive": true, "datesNote": "계획서 해설 인물 목록에는 없으나 w5-2 출처에 나와서 추가",
+      "works": [ { "ko": "「도덕적 운」", "orig": "Moral Luck", "year": 1976, "where": "윌리엄스와 같은 심포지엄", "status": "standard" }, { "ko": "「박쥐가 된다는 것은 어떤 것일까?」", "orig": "What Is It Like to Be a Bat?", "year": 1974, "status": "standard" } ],
+      "ideas": [ "우리는 운에 따라 달라진 결과로도 사람을 평가한다. 이것이 '도덕적 운'의 문제다." ],
+      "citations": [ { "id": "nagel.w5-2", "items": ["w5-2"], "claim": "결과적 운(똑같이 부주의했는데 결과가 다른 운전자)", "loc": "Nagel 1976", "status": "standard" } ],
+      "anecdotes": [], "avoid": [], "uncertain": []
+    },
+
+    "duke_she": {
+      "name": { "ko": "섭공", "orig": "葉公 (심제량 沈諸梁)" }, "role": "commentator",
+      "born": null, "died": null, "datesNote": "춘추시대 초나라 섭 땅의 장관. 생몰년 미상",
+      "works": [],
+      "ideas": [ "아버지가 양을 훔치자 아들이 이를 증언한 것을 '곧다'고 자랑했다(『논어』 자로 18)." ],
+      "citations": [ { "id": "duke_she.c4-1", "items": ["c4-1"], "claim": "고발한 아들을 곧다고 함", "loc": "『논어』 자로 18", "status": "standard" } ],
+      "anecdotes": [ { "text": "'섭공호룡'(용을 좋아한다더니 진짜 용이 오자 도망쳤다)이라는 이야기가 전한다.", "status": "standard", "src": "유향 『신서』 — 전해지는 우화" } ],
+      "avoid": [ { "text": "섭공호룡 이야기를 역사 사실로 쓰기", "why": "후대 우화" } ],
+      "uncertain": ["생몰년"]
+    },
+
+    "euthyphro": {
+      "name": { "ko": "에우티프론", "orig": "Euthyphrōn" }, "role": "commentator",
+      "born": null, "died": null, "datesNote": "플라톤 대화편의 인물. 실존 여부 논쟁 있음",
+      "works": [],
+      "ideas": [ "일꾼을 죽게 한 아버지를 살인죄로 고발하는 것이 경건한 일이라고 믿었다." ],
+      "citations": [ { "id": "euthyphro.c4-1", "items": ["c4-1"], "claim": "아버지를 고발하러 가는 길", "loc": "플라톤 『에우티프론』", "status": "standard" } ],
+      "anecdotes": [], "avoid": [ { "text": "에우티프론을 실존 확인된 인물로 쓰기", "why": "대화편 속 인물" } ], "uncertain": ["실존 여부"]
+    },
+
+    "marx": {
+      "name": { "ko": "카를 마르크스", "orig": "Karl Marx" }, "role": "commentator",
+      "born": 1818, "died": 1883, "datesNote": "",
+      "works": [ { "ko": "『고타 강령 비판』", "orig": "Kritik des Gothaer Programms", "year": 1875, "note": "1875년 씀, 1891년 출간", "status": "standard" } ],
+      "ideas": [ "더 높은 단계의 사회에서는 \"각자는 능력에 따라, 각자에게는 필요에 따라\" 나눈다." ],
+      "citations": [ { "id": "marx.c4-3", "items": ["c4-3"], "claim": "필요에 따른 분배", "loc": "『고타 강령 비판』 1부", "status": "standard" } ],
+      "anecdotes": [],
+      "avoid": [ { "text": "\"능력에 따라 일하고 필요에 따라 받는다\"를 마르크스가 처음 만든 말로 쓰기", "why": "루이 블랑 등 앞선 사회주의자들이 이미 쓰던 구호" } ],
+      "uncertain": []
+    },
+
+    "king": {
+      "name": { "ko": "마틴 루서 킹 주니어", "orig": "Martin Luther King Jr." }, "role": "commentator",
+      "born": 1929, "died": 1968, "datesNote": "",
+      "works": [ { "ko": "「버밍엄 감옥에서 온 편지」", "orig": "Letter from Birmingham Jail", "year": 1963, "note": "1963년 4월 16일 날짜", "status": "standard" } ],
+      "ideas": [ "부당한 법은 공개적으로, 사랑으로, 처벌을 받아들일 각오로 어겨야 한다." ],
+      "citations": [ { "id": "king.c4-7", "items": ["c4-7"], "claim": "부당한 법을 어기는 사람은 공개적으로, 기꺼이 처벌을 받아들이며 해야 한다", "loc": "「버밍엄 감옥에서 온 편지」", "status": "standard" } ],
+      "anecdotes": [ { "text": "감옥에서 신문 여백에 편지 초안을 쓰기 시작했다.", "status": "standard", "src": "King Center / Stanford King Institute" } ],
+      "avoid": [ { "text": "편지 전체를 화장지에 썼다고 쓰기", "why": "부풀려진 이야기. '신문 여백과 종이 조각' 정도" } ],
+      "uncertain": []
+    },
+
+    "thoreau": {
+      "name": { "ko": "헨리 데이비드 소로", "orig": "Henry David Thoreau" }, "role": "commentator",
+      "born": 1817, "died": 1862, "datesNote": "",
+      "works": [ { "ko": "「시민 불복종」(원제 「시민 정부에 대한 저항」)", "orig": "Resistance to Civil Government", "year": 1849, "note": "사후 'Civil Disobedience'로 불림", "status": "standard" }, { "ko": "『월든』", "orig": "Walden", "year": 1854, "status": "standard" } ],
+      "ideas": [ "양심에 어긋나는 법에는 따르지 않을 수 있다." ],
+      "citations": [ { "id": "thoreau.c4-7", "items": ["c4-7"], "claim": "노예제와 전쟁에 반대해 인두세를 내지 않음", "loc": "「시민 불복종」", "status": "standard" } ],
+      "anecdotes": [ { "text": "1846년 세금을 내지 않아 하룻밤 감옥에 갇혔고, 누군가(친척으로 알려짐) 대신 세금을 내 다음 날 풀려났다.", "status": "standard", "src": "「시민 불복종」 본문" } ],
+      "avoid": [ { "text": "소로가 몇 년 동안 감옥에 있었다고 쓰기", "why": "하룻밤" } ],
+      "uncertain": ["세금을 대신 낸 사람"]
+    },
+
+    "ross": {
+      "name": { "ko": "W. D. 로스", "orig": "William David Ross" }, "role": "commentator",
+      "born": 1877, "died": 1971, "datesNote": "",
+      "works": [ { "ko": "『옳음과 좋음』", "orig": "The Right and the Good", "year": 1930, "status": "standard" } ],
+      "ideas": [ "약속 지키기, 해치지 않기, 돕기 같은 '조건부 의무'가 여럿 있고, 부딪히면 그 상황에서 더 무거운 쪽을 따른다." ],
+      "citations": [ { "id": "ross.c5-4", "items": ["c5-4"], "claim": "사소한 일로 한 약속은 사고를 막거나 사고 피해자를 돕기 위해 어겨도 된다", "loc": "『옳음과 좋음』 2장", "status": "standard" } ],
+      "anecdotes": [ { "text": "아리스토텔레스 『니코마코스 윤리학』을 영어로 옮긴 번역자이기도 하다.", "status": "standard", "src": "Oxford 번역본" } ],
+      "avoid": [], "uncertain": []
+    },
+
+    "jonas": {
+      "name": { "ko": "한스 요나스", "orig": "Hans Jonas" }, "role": "commentator",
+      "born": 1903, "died": 1993, "datesNote": "",
+      "works": [ { "ko": "『책임의 원칙』", "orig": "Das Prinzip Verantwortung", "year": 1979, "status": "standard" } ],
+      "ideas": [ "기술 시대에는 아직 태어나지 않은 미래 세대에 대한 책임까지 윤리에 들어가야 한다." ],
+      "citations": [ { "id": "jonas.c5-3", "items": ["c5-3"], "claim": "미래 세대의 존재 조건을 해치지 않도록 행위하라는 새 명령", "loc": "『책임의 원칙』 1장", "status": "standard" } ],
+      "anecdotes": [], "avoid": [], "uncertain": []
+    },
+
+    "leguin": {
+      "name": { "ko": "어슐러 K. 르 귄", "orig": "Ursula K. Le Guin" }, "role": "commentator",
+      "born": 1929, "died": 2018, "datesNote": "",
+      "works": [ { "ko": "「오멜라스를 떠나는 사람들」", "orig": "The Ones Who Walk Away from Omelas", "year": 1973, "note": "1974년 휴고상", "status": "standard" } ],
+      "ideas": [ "한 아이의 고통 위에 선 행복한 도시와, 그것을 알고 조용히 떠나는 사람들을 그렸다. 판정은 하지 않는다." ],
+      "citations": [ { "id": "leguin.c5-7", "items": ["c5-7"], "claim": "오멜라스 이야기, 윌리엄 제임스에게서 착상", "loc": "단편 머리글(작가가 밝힘)", "status": "standard" } ],
+      "anecdotes": [ { "text": "'오멜라스'는 도로 표지판의 'Salem, Oregon'을 거꾸로 읽은 데서 나온 이름이라고 작가가 밝혔다.", "status": "standard", "src": "르 귄의 작품집 머리글" } ],
+      "avoid": [], "uncertain": []
+    },
+
+    "james": {
+      "name": { "ko": "윌리엄 제임스", "orig": "William James" }, "role": "commentator",
+      "born": 1842, "died": 1910, "datesNote": "",
+      "works": [ { "ko": "「도덕 철학자와 도덕적 삶」", "orig": "The Moral Philosopher and the Moral Life", "year": 1891, "where": "International Journal of Ethics", "status": "standard" } ],
+      "ideas": [ "먼 곳의 한 사람이 홀로 고통받는 대가로 수백만이 행복할 수 있다 해도, 그 거래를 받아들이기 어렵다는 마음이 우리 안에 있다." ],
+      "citations": [ { "id": "james.c5-7", "items": ["c5-7"], "claim": "'사물의 먼 가장자리에서 홀로 고통받는 한 영혼' 대목", "loc": "1891 논문 2절", "status": "standard" } ],
+      "anecdotes": [ { "text": "소설가 헨리 제임스의 형이다.", "status": "standard", "src": "표준 전기" } ],
+      "avoid": [], "uncertain": []
+    },
+
+    "moralmachine": {
+      "name": { "ko": "모럴 머신 연구진", "orig": "Awad, Dsouza, Kim, Schulz, Henrich, Shariff, Bonnefon, Rahwan" }, "role": "commentator",
+      "born": null, "died": null, "datesNote": "연구 팀",
+      "works": [ { "ko": "「모럴 머신 실험」", "orig": "The Moral Machine experiment", "year": 2018, "where": "Nature 563: 59–64", "status": "standard" } ],
+      "ideas": [ "자율주행차 사고 상황 질문에 233개 나라·지역에서 약 4천만 건의 판단이 모였다.", "전 세계적으로 동물보다 사람, 적은 수보다 많은 수, 나이 많은 사람보다 어린 사람을 살리는 쪽을 택하는 경향이 강했다." ],
+      "citations": [ { "id": "moralmachine.c5-5", "items": ["c5-5"], "claim": "더 많은 사람을 구하는 쪽에 대한 강한 선호", "loc": "Awad 외 2018 Nature", "status": "standard", "note": "구체 비율은 5장 배치 전 O9에서 원문 확인 후 표기" } ],
+      "anecdotes": [],
+      "avoid": [ { "text": "모럴 머신 결과를 '사람들이 정답으로 합의했다'로 쓰기", "why": "선호의 분포일 뿐, 연구진도 이것으로 규칙을 정하자고 하지 않았다" } ],
+      "uncertain": ["c5-5 장면에 맞는 구체 비율(이번 작업 범위 밖)"]
+    }
+  },
+
+  "stats": {
+    "awad2020.switch": {
+      "label": "레버(구경꾼) 사례에서 한 명 쪽으로 돌리겠다고 답한 비율", "value": 81, "unit": "%",
+      "n": "42개 나라 약 7만 명(나라별 평균)",
+      "src": "Awad 외 2020, PNAS 117(5): 2332–2337",
+      "srcShort": "42개 나라 7만 명 조사(Awad 외, 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553",
+      "status": "verified",
+      "caveat": "구경꾼이 레버를 당기는 질문. 이 게임 c1-1은 기관사라서 상황이 조금 다름 — 화면에 '비슷한 질문'이라고 적기",
+      "kid": { "label": "비슷한 질문에 '레버를 당기겠다'고 답한 사람", "src": "42개 나라 7만 명에게 물어봤어요(2020년 조사)" },
+      "screenNote": { "adult": "구경꾼이 레버를 당기는 질문이라 이 장면(기관사)과 조금 다르다." }
+    },
+    "awad2020.loop": {
+      "label": "고리 선로 사례에서 돌리겠다고 답한 비율", "value": 72, "unit": "%",
+      "n": "42개 나라 약 7만 명(나라별 평균)",
+      "src": "Awad 외 2020, PNAS 117(5): 2332–2337", "srcShort": "42개 나라 7만 명 조사(Awad 외, 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553", "status": "verified", "caveat": "",
+      "kid": { "label": "동그란 선로 질문에 '레버를 당기겠다'고 답한 사람", "src": "42개 나라 7만 명에게 물어봤어요(2020년 조사)" }
+    },
+    "awad2020.footbridge": {
+      "label": "육교 사례에서 밀겠다고 답한 비율", "value": 51, "unit": "%",
+      "n": "42개 나라 약 7만 명(나라별 평균)",
+      "src": "Awad 외 2020, PNAS 117(5): 2332–2337", "srcShort": "42개 나라 7만 명 조사(Awad 외, 2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553", "status": "verified",
+      "caveat": "다른 조사(Hauser 외 2007)에서는 11%로 크게 다름. 질문 방식·대상에 따라 숫자가 많이 바뀐다는 점을 어른 화면에 한 줄로",
+      "kid": { "label": "육교 질문에 '밀겠다'고 답한 사람", "src": "42개 나라 7만 명에게 물어봤어요(2020년 조사)" },
+      "screenNote": { "kid": "묻는 방법에 따라 이 숫자는 많이 달라져요.", "adult": "아래 조사와 수치가 크게 다르다. 묻는 방식('하겠는가'와 '해도 되는가')과 응답자에 따라 달라진다." }
+    },
+    "hauser2007.denise": {
+      "label": "기관사가 쓰러져 승객이 대신 방향을 트는 사례에서 '해도 된다'고 답한 비율", "value": 89, "unit": "%",
+      "n": "도덕 감각 테스트 웹사이트 방문자(이 비교는 2,646명)",
+      "src": "Hauser 외 2007, Mind & Language 22(1): 1–21",
+      "srcShort": "온라인 도덕 감각 테스트(Hauser 외, 2007)",
+      "url": "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2011/10/mind_lang_2007.pdf",
+      "status": "verified",
+      "caveat": "질문이 '해도 되는가(허용)'이지 '하겠는가'가 아님. 어른 화면 '더 보기'에만 권장",
+      "kid": { "hide": true },
+      "screenNote": { "adult": "'하겠는가'가 아니라 '해도 되는가'를 물은 조사다." }
+    },
+    "hauser2007.frank": {
+      "label": "육교에서 사람을 미는 것을 '해도 된다'고 답한 비율", "value": 11, "unit": "%",
+      "n": "도덕 감각 테스트 웹사이트 방문자(이 비교는 2,646명)",
+      "src": "Hauser 외 2007, Mind & Language 22(1): 1–21",
+      "srcShort": "온라인 도덕 감각 테스트(Hauser 외, 2007)",
+      "url": "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2011/10/mind_lang_2007.pdf",
+      "status": "verified", "caveat": "위와 같음",
+      "kid": { "hide": true },
+      "screenNote": { "adult": "'하겠는가'가 아니라 '해도 되는가'를 물은 조사다." }
+    }
+  },
+  "statsNotUsed": [
+    { "what": "PhilPapers 2020 철학자 설문의 트롤리·육교 응답 비율", "why": "이번에 원자료 수치를 확인하지 못함(결과가 이미지로만 제공) → 쓰지 않음" }
+  ]
+}

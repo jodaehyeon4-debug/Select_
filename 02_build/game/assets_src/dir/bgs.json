@@ -1,0 +1,386 @@
+{
+ "bg_ex_sky": {
+  "w": 400,
+  "h": 192,
+  "par": 0.12,
+  "colors": 10
+ },
+ "bg_ex_far": {
+  "w": 560,
+  "h": 192,
+  "par": 0.45,
+  "colors": 6
+ },
+ "bg_ex_main": {
+  "w": 640,
+  "h": 192,
+  "par": 1.0,
+  "colors": 44
+ },
+ "bg_ex_fg": {
+  "w": 760,
+  "h": 192,
+  "par": 1.3,
+  "colors": 2
+ },
+ "bg_in_wall": {
+  "w": 448,
+  "h": 192,
+  "par": 1.0,
+  "colors": 27
+ },
+ "bg_in_fg": {
+  "w": 600,
+  "h": 192,
+  "par": 1.25,
+  "colors": 2
+ },
+ "bg_cls_sky": {
+  "w": 470,
+  "h": 192,
+  "par": 0.15,
+  "colors": 13
+ },
+ "bg_cls_room": {
+  "w": 448,
+  "h": 192,
+  "par": 1,
+  "colors": 26
+ },
+ "bg_cls_fg": {
+  "w": 600,
+  "h": 192,
+  "par": 1.25,
+  "colors": 2
+ },
+ "bg_cls_sky_day": {
+  "w": 470,
+  "h": 192,
+  "par": 0.15,
+  "colors": 12
+ },
+ "bg_st_far": {
+  "w": 560,
+  "h": 192,
+  "par": 0.45,
+  "colors": 6
+ },
+ "bg_st_main": {
+  "w": 640,
+  "h": 192,
+  "par": 1,
+  "colors": 35
+ },
+ "bg_kit_wall": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 25
+ },
+ "bg_kit_fg": {
+  "w": 520,
+  "h": 192,
+  "par": 1.2,
+  "colors": 1
+ },
+ "bg_bed_wall": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 43
+ },
+ "bg_bed_fg": {
+  "w": 520,
+  "h": 192,
+  "par": 1.2,
+  "colors": 1
+ },
+ "bg_room_night_wall": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 39
+ },
+ "bg_room_night_fg": {
+  "w": 520,
+  "h": 192,
+  "par": 1.2,
+  "colors": 1
+ },
+ "bg_cut1_room": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 39
+ },
+ "bg_cut1_crt": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 69
+ },
+ "bg_cut1_glow": {
+  "w": 400,
+  "h": 192,
+  "par": 1,
+  "colors": 4
+ },
+ "bg_ms_sky": {
+  "w": 420,
+  "h": 192,
+  "par": 0.12,
+  "colors": 13
+ },
+ "bg_ms_far": {
+  "w": 560,
+  "h": 192,
+  "par": 0.45,
+  "colors": 7
+ },
+ "bg_ms_main": {
+  "w": 560,
+  "h": 192,
+  "par": 1,
+  "colors": 33
+ },
+ "bg_ms_fg": {
+  "w": 760,
+  "h": 192,
+  "par": 1.3,
+  "colors": 1
+ },
+ "bg_kit_morning": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 24
+ },
+ "bg_cut2_floor": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 4
+ },
+ "bg_cut2_street": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 3
+ },
+ "bg_meet_room": {
+  "w": 448,
+  "h": 192,
+  "par": 1,
+  "colors": 24
+ },
+ "bg_studio_kitchen": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 20
+ },
+ "bg_studio_room": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 20
+ },
+ "bg_cut3_scale": {
+  "w": 448,
+  "h": 192,
+  "par": 1,
+  "colors": 8
+ },
+ "bg_snow_far": {
+  "w": 512,
+  "h": 192,
+  "par": 0.2,
+  "colors": 11
+ },
+ "bg_snow_mid": {
+  "w": 192,
+  "h": 192,
+  "par": 1,
+  "colors": 7
+ },
+ "bg_snow_fg": {
+  "w": 240,
+  "h": 192,
+  "par": 1.4,
+  "colors": 3
+ },
+ "bg_real_alley_dusk": {
+  "w": 400,
+  "h": 192,
+  "par": 1,
+  "colors": 22
+ },
+ "bg_cut4_desk": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 18
+ },
+ "bg_st4_sky": {
+  "w": 420,
+  "h": 192,
+  "par": 0.2,
+  "colors": 7
+ },
+ "bg_st4_main": {
+  "w": 560,
+  "h": 192,
+  "par": 1,
+  "colors": 16
+ },
+ "bg_hall_kitchen": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 19
+ },
+ "bg_cut4_desk_a": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 19
+ },
+ "bg_pantry_door": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 33
+ },
+ "bg_sj_sky": {
+  "w": 420,
+  "h": 192,
+  "par": 0.2,
+  "colors": 9
+ },
+ "bg_sj_main": {
+  "w": 560,
+  "h": 192,
+  "par": 1,
+  "colors": 18
+ },
+ "bg_jr_sky": {
+  "w": 420,
+  "h": 192,
+  "par": 0.2,
+  "colors": 9
+ },
+ "bg_jr_main": {
+  "w": 560,
+  "h": 192,
+  "par": 1,
+  "colors": 21
+ },
+ "bg_pantry": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 25
+ },
+ "bg_room_morning_wall": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 44
+ },
+ "bg_room_morning_fg": {
+  "w": 520,
+  "h": 192,
+  "par": 1.2,
+  "colors": 1
+ },
+ "bg_cut1_room_morning": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 45
+ },
+ "bg_studio_morning": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 25
+ },
+ "bg_thaw_far": {
+  "w": 512,
+  "h": 192,
+  "par": 0.2,
+  "colors": 11
+ },
+ "bg_thaw_mid": {
+  "w": 192,
+  "h": 192,
+  "par": 1,
+  "colors": 9
+ },
+ "bg_thaw_fg": {
+  "w": 240,
+  "h": 192,
+  "par": 1.4,
+  "colors": 3
+ },
+ "bg_watch_close": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 18
+ },
+ "bg_genkan": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 27
+ },
+ "bg_paper_top": {
+  "w": 400,
+  "h": 192,
+  "par": 1,
+  "colors": 26
+ },
+ "bg_paper_top_a": {
+  "w": 400,
+  "h": 192,
+  "par": 1,
+  "colors": 19
+ },
+ "bg_cut1_room_a": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 30
+ },
+ "bg_cut2_floor_a": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 6
+ },
+ "bg_cut2_hall_a": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 10
+ },
+ "bg_cut3_scale_a": {
+  "w": 448,
+  "h": 192,
+  "par": 1,
+  "colors": 10
+ },
+ "bg_room_jaemin": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 34
+ },
+ "bg_room_seoyun": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 31
+ }
+}

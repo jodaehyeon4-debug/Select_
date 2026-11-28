@@ -1,0 +1,92 @@
+{
+ "fw": 44,
+ "fh": 40,
+ "foot": [
+  20,
+  39
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "stand": {
+   "from": 4,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "talk": {
+   "from": 5,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "scold": {
+   "from": 7,
+   "n": 2,
+   "fps": 5,
+   "loop": true
+  },
+  "sweep": {
+   "from": 9,
+   "n": 4,
+   "fps": 5,
+   "loop": true
+  },
+  "wipe": {
+   "from": 13,
+   "n": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "watch": {
+   "from": 17,
+   "n": 2,
+   "fps": 2,
+   "loop": false
+  },
+  "papers": {
+   "from": 19,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "tissue": {
+   "from": 21,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "sigh": {
+   "from": 23,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "walk": {
+   "from": 25,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "walk_broom": {
+   "from": 33,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "walk_papers": {
+   "from": 41,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  }
+ },
+ "height": 36
+}

@@ -1,0 +1,144 @@
+{
+ "fw": 48,
+ "fh": 34,
+ "foot": [
+  24,
+  33
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "from": 4,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 2
+  },
+  "talk": {
+   "from": 12,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "hold_drawing": {
+   "from": 14,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "plead": {
+   "from": 16,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "arms_cross": {
+   "from": 18,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "sulk": {
+   "from": 20,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "sit": {
+   "from": 21,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "sit_look": {
+   "from": 23,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "sit_write": {
+   "from": 25,
+   "n": 2,
+   "fps": 5,
+   "loop": true
+  },
+  "sit_phone": {
+   "from": 27,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "sit_bench": {
+   "from": 29,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "sit_slump": {
+   "from": 31,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "kneel": {
+   "from": 32,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "reach_up": {
+   "from": 33,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "hold_note": {
+   "from": 35,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "flinch": {
+   "from": 37,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "look_away": {
+   "from": 38,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "grip": {
+   "from": 39,
+   "n": 2,
+   "fps": 8,
+   "loop": true
+  },
+  "kneel_touch": {
+   "from": 41,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "kneel_draw": {
+   "from": 43,
+   "n": 2,
+   "fps": 5,
+   "loop": true
+  },
+  "kneel_rub": {
+   "from": 45,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  }
+ },
+ "height": 29
+}

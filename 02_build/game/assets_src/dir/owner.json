@@ -1,0 +1,90 @@
+{
+ "fw": 44,
+ "fh": 40,
+ "foot": [
+  20,
+  39
+ ],
+ "anims": {
+  "work": {
+   "from": 0,
+   "n": 6,
+   "fps": 5,
+   "loop": true
+  },
+  "idle": {
+   "from": 6,
+   "n": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "look_back": {
+   "from": 10,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "straighten": {
+   "from": 12,
+   "n": 2,
+   "fps": 4,
+   "loop": false
+  },
+  "glasses": {
+   "from": 14,
+   "n": 5,
+   "fps": 4,
+   "loop": false
+  },
+  "wipe": {
+   "from": 19,
+   "n": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "talk": {
+   "from": 23,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "talk_still": {
+   "from": 25,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "smile": {
+   "from": 26,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "give": {
+   "from": 27,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "hold_cd": {
+   "from": 29,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "walk": {
+   "from": 30,
+   "n": 8,
+   "fps": 7,
+   "loop": true,
+   "stride": 3
+  },
+  "stand": {
+   "from": 38,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  }
+ },
+ "height": 34
+}

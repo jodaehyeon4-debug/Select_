@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마음역 광차 — 소리 듣기</title>
+<style>
+body{margin:0;background:#141A2B;color:#F3E9D2;font:15px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px}
+p.sub{margin:0 0 18px;color:#C3CEDF;font-size:13px}
+section{background:#1E2540;border:2px solid #34406A;border-radius:6px;padding:12px 14px;margin:0 0 14px}
+h2{font-size:15px;margin:0 0 8px;color:#FFD08A}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;background:#24304A;color:#F3E9D2;border:2px solid #4A5A8A;border-radius:4px;padding:6px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:#8FA3CF}
+button.on{background:#E0873A;border-color:#FFD08A;color:#141A2B}
+.trk{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;align-items:center;padding:6px 0;border-top:1px solid #34406A}
+.trk:first-of-type{border-top:0}
+.trk b{display:block}
+.trk small{color:#C3CEDF}
+label{display:flex;gap:8px;align-items:center}
+input[type=range]{width:160px}
+#now{font-variant-numeric:tabular-nums;color:#C3CEDF;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>마음역 광차 — 소리 듣기</h1>
+<p class="sub">아무 버튼이나 처음 누르면 소리가 켜집니다. '이음매' 버튼은 반복 지점 4초 앞에서 틀어 이어짐을 들어 보는 용도입니다.</p>
+
+<section>
+<h2>배경 음악</h2>
+<div id="tracks"></div>
+<div class="row" style="margin-top:8px">
+  <button id="tens">긴장 층 켜기 (field_ch1 재생 중일 때)</button>
+  <button id="stop">멈춤</button>
+</div>
+<div id="now">—</div>
+</section>
+
+<section>
+<h2>효과음</h2>
+<div class="row" id="sfx"></div>
+</section>
+
+<section>
+<h2>음량</h2>
+<div class="row">
+  <label>음악 <input type="range" id="vm" min="0" max="1" step="0.05"></label>
+  <label>효과음 <input type="range" id="vs" min="0" max="1" step="0.05"></label>
+  <button id="mute">소리 끄기</button>
+</div>
+</section>
+</main>
+<script>/*AUDIO_DATA*/</script>
+<script>/*AUDIO_JS*/</script>
+<script>
+(function(){
+  var A = window.MDG_AUDIO, D = window.MDG_AUDIO_DATA;
+  var NAMES = {title:'타이틀 — 마음역 주제', station:'도입·설정·간이역', field_ch1:'1장 필드 (선로 달리기)', tension:'긴장 층만 (보통은 field_ch1 위에 얹힘)', calm:'결과 장면·철학자 도감'};
+  var SFXN = {lever:'레버 철컥', clack:'선로 덜컹', brake:'끼익', whoosh:'안개 휘익', cursor:'커서 똑', confirm:'확정 딩', page:'종이 넘김', stamp:'도장'};
+  var box = document.getElementById('tracks');
+  Object.keys(D.tracks).forEach(function(id){
+    var t = D.tracks[id], d = document.createElement('div'); d.className = 'trk';
+    var len = (t.loopEnd - t.loopStart);
+    d.innerHTML = '<div><b>'+(NAMES[id]||id)+'</b><small>'+id+' · '+t.bpm+' BPM · 반복 '+len.toFixed(1)+'초 ('+t.loopStart.toFixed(2)+'~'+t.loopEnd.toFixed(2)+'초 구간)</small></div>';
+    var b1 = document.createElement('button'); b1.textContent = '처음부터';
+    b1.onclick = function(){ A.unlock(); A.play(id, {fade:0.6, restart:true}); mark(); };
+    var b2 = document.createElement('button'); b2.textContent = '이음매';
+    b2.onclick = function(){ A.unlock(); A.play(id, {fade:0.2, restart:true, offset:Math.max(0, t.loopEnd-4)}); mark(); };
+    d.appendChild(b1); d.appendChild(b2); box.appendChild(d);
+  });
+  var tOn = false, tb = document.getElementById('tens');
+  tb.onclick = function(){ A.unlock(); tOn = !tOn; A.tension(tOn); tb.classList.toggle('on', tOn); tb.textContent = tOn ? '긴장 층 끄기' : '긴장 층 켜기 (field_ch1 재생 중일 때)'; };
+  function mark(){ tOn = false; tb.classList.remove('on'); tb.textContent = '긴장 층 켜기 (field_ch1 재생 중일 때)'; }
+  document.getElementById('stop').onclick = function(){ A.stop({fade:0.8}); mark(); };
+  var sb = document.getElementById('sfx');
+  Object.keys(D.sfx).forEach(function(k){
+    var b = document.createElement('button'); b.textContent = SFXN[k] || k;
+    b.onclick = function(){ A.unlock(); A.sfx(k); }; sb.appendChild(b);
+  });
+  var v = A.getVolume(), vm = document.getElementById('vm'), vs = document.getElementById('vs'), mb = document.getElementById('mute');
+  vm.value = v.music; vs.value = v.sfx; mb.classList.toggle('on', v.muted);
+  vm.oninput = function(){ A.setVolume({music:+vm.value}); };
+  vs.oninput = function(){ A.setVolume({sfx:+vs.value}); A.sfx('cursor'); };
+  mb.onclick = function(){ var m = !A.getVolume().muted; A.mute(m); mb.classList.toggle('on', m); mb.textContent = m ? '소리 켜기' : '소리 끄기'; };
+  if (v.muted) mb.textContent = '소리 켜기';
+  var now = document.getElementById('now');
+  setInterval(function(){
+    var c = A.current();
+    now.textContent = c ? ('재생 중: ' + c + ' · ' + A._pos().toFixed(1) + '초') : (A.isReady() ? '멈춤' : '아직 소리 꺼짐 — 버튼을 누르면 켜집니다');
+  }, 200);
+})();
+</script>
+</body>
+</html>

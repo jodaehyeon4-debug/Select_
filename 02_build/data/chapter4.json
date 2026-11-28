@@ -1,0 +1,1892 @@
+{
+ "schema": "mdg-chapter/1",
+ "ch": 4,
+ "sky": "midnight",
+ "title": {
+  "kid": "4장 자정의 동쪽 마을",
+  "adult": "4장 자정의 동쪽 마을 — 돌봄과 공정"
+ },
+ "ui": {
+  "stationLongest": {
+   "kid": "가장 오래 머문 갈림길: {longestItem}",
+   "adult": "가장 오래 머문 갈림길: {longestItem}"
+  },
+  "stationNoTime": {
+   "kid": "다음 장에서 또 만나요.",
+   "adult": "다음 장은 새벽 직전에 시작한다."
+  }
+ },
+ "beats": {
+  "kid": {
+   "c4-3": [
+    "beat.ch4.mid"
+   ]
+  },
+  "adult": {
+   "c4-4": [
+    "beat.ch4.mid"
+   ],
+   "c4-7": [
+    "beat.ch4.wait"
+   ]
+  }
+ },
+ "tokens": {},
+ "items": {
+  "kid": [
+   {
+    "id": "c4-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "형의 사탕",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "door"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "가게에 알린다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "모른 척한다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "같이 돌려주자고 한다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "B|C",
+      "tag": "work",
+      "line": "아버지와 아들은 서로 감싸 주는데, 거기에 곧음이 있다고 했어요.",
+      "src": "『논어』 자로 18",
+      "fact": "confucius.c4-1"
+     },
+     {
+      "who": "duke_she",
+      "pick": "A",
+      "tag": "work",
+      "line": "아버지의 잘못을 알린 아들을 곧다고 자랑했어요.",
+      "src": "『논어』 자로 18",
+      "fact": "duke_she.c4-1"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "미끄러진 친구",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "안전요원을 부른다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "규칙을 넘어 손을 잡는다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "mencius",
+      "pick": "A",
+      "tag": "work",
+      "line": "물에 빠진 사람을 손으로 건지는 건 규칙보다 그때 상황에 맞춰 헤아리는 일이라고 했어요.",
+      "src": "『맹자』 이루 상 17",
+      "fact": "mencius.c3-2"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "간식 나누기",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "똑같이 나눈다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "많이 도운 사람에게 더",
+      "axes": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "가장 필요한 사람에게 더",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       2,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "rawls",
+      "pick": "C",
+      "tag": "work",
+      "line": "다르게 나눠야 할 땐 가장 어려운 사람에게 가장 도움이 되게 하자고 했어요.",
+      "src": "『정의론』 13절",
+      "fact": "rawls.c4-3"
+     },
+     {
+      "who": "aristotle",
+      "pick": "B",
+      "tag": "work",
+      "line": "몫은 각자 한 만큼에 맞춰야 한다고 했어요.",
+      "src": "『니코마코스 윤리학』 5권 3장",
+      "fact": "aristotle.c4-3"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-4",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "고슴도치와 두더지",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "door"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "고슴도치가 나간다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "두더지들이 참는다",
+      "axes": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "담요를 덮고 같이 지낸다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "gilligan",
+      "pick": "split",
+      "tag": "work",
+      "line": "동료 연구자들과 이 이야기를 아이들에게 물었어요. 규칙으로 답한 아이도, 모두 덜 다치는 길을 찾은 아이도 있었어요.",
+      "src": "『Mapping the Moral Domain』(1988, 존스턴 연구 수록)",
+      "fact": "gilligan.c4-4"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-5",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "친구의 그림",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "talk"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "box"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "솔직하게 말한다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "좋은 부분을 찾아 말한다",
+      "axes": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "\"멋지다\"고 한다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "비위만 맞추는 말과 퉁명스러운 말 사이, 알맞게 말하는 게 좋은 태도라고 했어요.",
+      "src": "『니코마코스 윤리학』 4권 6~7장",
+      "fact": "aristotle.c4-5"
+     },
+     {
+      "who": "confucius",
+      "pick": "A|C",
+      "tag": "inferred",
+      "line": "말을 꾸미는 사람 중에 어진 이가 드물다고 했어요.",
+      "src": "『논어』 학이 3",
+      "fact": "confucius.c4-5"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-6",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "급한 친구",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "pill"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "순서대로",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "급한 사람 먼저",
+      "axes": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "아픔을 가장 많이 줄이는 쪽을 보라고 했어요.",
+      "src": "『도덕과 입법의 원리 서설』",
+      "fact": null
+     },
+     {
+      "who": "kant",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "모두가 따를 수 있는 규칙을 지키라고 했어요.",
+      "src": "『정초』",
+      "fact": null
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-7",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "불공평한 규칙",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "talk"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "box"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "규칙이니까 지킨다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "바꾸자고 말한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "몰래 챙긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "plato",
+      "pick": "A",
+      "tag": "work",
+      "line": "『크리톤』에서 소크라테스는 감옥에서 도망치지 않고 나라의 법을 따랐어요.",
+      "src": "『크리톤』",
+      "fact": "plato.c4-7"
+     },
+     {
+      "who": "king",
+      "pick": "C",
+      "tag": "work",
+      "line": "옳지 않은 규칙을 어길 때는 숨지 말고 드러내 놓고, 책임도 함께 지며 바꾸자고 했어요.",
+      "src": "「버밍엄 감옥에서 온 편지」(1963)",
+      "fact": "king.c4-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": "why",
+    "cbHook": [],
+    "note": "고른 뒤 이유 카드(시간 없음).",
+    "reasonMap": {
+     "A": 4,
+     "B": 5,
+     "C": 2
+    }
+   },
+   {
+    "id": "w4-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "다 같이 벌?",
+    "origin": "피아제 1932, 집단 책임",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "다 같이 벌을 받는다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "본 친구가 말해야 한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "모르면 아무도 받으면 안 된다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 1,
+    "piagetNote": "피아제는 누가 했는지 모를 때 반 전체가 벌을 받아야 하는지 아이들에게 물었어요. 다 같이 받자는 아이도, 잘못 없는 사람은 받으면 안 된다는 아이도 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼). 피아제 근거: facts piaget.justice"
+   },
+   {
+    "id": "w4-2",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "나만 심부름",
+    "origin": "피아제 1932, 어른의 말과 공평",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "엄마 말이니까 계속한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "일단 하고 나중에 말한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "불공평하다고 말한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제가 들려준 심부름 이야기예요. 어른이 시켰으니 따른다는 아이도, 똑같이 나눠야 공평하다는 아이도 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼). 피아제 근거: facts piaget.justice"
+   }
+  ],
+  "adult": [
+   {
+    "id": "c4-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "아버지의 양",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "door"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "가게에 알린다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "모른 척한다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "같이 돌려주자고 한다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "B|C",
+      "tag": "work",
+      "line": "아버지는 아들을, 아들은 아버지를 숨겨 주니 곧음이 그 가운데 있다고 했다.",
+      "src": "『논어』 자로 18",
+      "fact": "confucius.c4-1"
+     },
+     {
+      "who": "duke_she",
+      "pick": "A",
+      "tag": "work",
+      "line": "아버지의 양 도둑질을 증언한 아들을 곧다고 자랑했다.",
+      "src": "『논어』 자로 18",
+      "fact": "duke_she.c4-1"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "물에 빠진 형수",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "안전요원을 부른다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "규칙을 넘어 손을 잡는다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "mencius",
+      "pick": "A",
+      "tag": "work",
+      "line": "형수가 물에 빠지면 손으로 구하는 것이 권(權)이라고 했다 — 예(禮)를 상황에 맞춰 저울질함.",
+      "src": "『맹자』 이루 상 17",
+      "fact": "mencius.c3-2"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "보너스 나누기",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "똑같이 나눈다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "많이 도운 사람에게 더",
+      "axes": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "가장 필요한 사람에게 더",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       2,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "rawls",
+      "pick": "C",
+      "tag": "work",
+      "line": "불평등은 가장 불리한 사람에게 가장 큰 이익이 될 때만 허용된다(차등 원칙).",
+      "src": "『정의론』 13절",
+      "fact": "rawls.c4-3"
+     },
+     {
+      "who": "aristotle",
+      "pick": "B",
+      "tag": "work",
+      "line": "분배의 정의는 각자의 가치(기여)에 비례해 몫을 나누는 것이다.",
+      "src": "『니코마코스 윤리학』 5권 3장",
+      "fact": "aristotle.c4-3"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-4",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "고슴도치와 두더지",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "door"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "고슴도치가 나간다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "두더지들이 참는다",
+      "axes": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "담요를 덮고 같이 지낸다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "gilligan",
+      "pick": "split",
+      "tag": "work",
+      "line": "연구진(존스턴 등)과 이 우화로 권리로 푸는 답과 모두가 덜 다치는 길을 찾는 답의 차이를 살폈다.",
+      "src": "『Mapping the Moral Domain』(1988, 존스턴 연구 수록)",
+      "fact": "gilligan.c4-4"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-5",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "친구의 그림",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "talk"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "box"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "솔직하게 말한다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "좋은 부분을 찾아 말한다",
+      "axes": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "\"멋지다\"고 한다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "아첨과 퉁명스러움 사이의 알맞은 태도(친애)를 덕으로 보았다.",
+      "src": "『니코마코스 윤리학』 4권 6~7장",
+      "fact": "aristotle.c4-5"
+     },
+     {
+      "who": "confucius",
+      "pick": "A|C",
+      "tag": "inferred",
+      "line": "말을 교묘하게 하고 얼굴빛을 꾸미는 사람 중에 인한 이가 드물다(巧言令色 鮮矣仁).",
+      "src": "『논어』 학이 3",
+      "fact": "confucius.c4-5"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-6",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "응급실 순서",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "pill"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "순서대로",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "급한 사람 먼저",
+      "axes": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "고통의 크기와 시급함 등을 함께 셈해 더 큰 고통을 줄이는 쪽을 따진다.",
+      "src": "『도덕과 입법의 원리 서설』",
+      "fact": null
+     },
+     {
+      "who": "kant",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "나만 예외로 두지 않고, 누구에게나 똑같이 적용할 수 있는 규칙을 따를 것을 요구했다.",
+      "src": "『정초』",
+      "fact": null
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c4-7",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "불공평한 규칙",
+    "origin": "계획서 4.5.4 · 브리프 7절 4장",
+    "stage": "lamp",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "talk"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "box"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "규칙이니까 지킨다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "lamp": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "바꾸자고 공개적으로 말한다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       1
+      ],
+      "go": "C",
+      "lamp": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "몰래 챙긴다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "go": "R",
+      "lamp": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "plato",
+      "pick": "A",
+      "tag": "work",
+      "line": "『크리톤』에서 소크라테스는 탈옥을 권하는 크리톤에게 법을 어기지 않겠다고 답한다.",
+      "src": "『크리톤』",
+      "fact": "plato.c4-7"
+     },
+     {
+      "who": "king",
+      "pick": "C",
+      "tag": "work",
+      "line": "부당한 법을 어길 때는 공개적으로, 기꺼이 처벌을 받아들이며 해야 한다고 썼다.",
+      "src": "「버밍엄 감옥에서 온 편지」(1963)",
+      "fact": "king.c4-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": "why",
+    "cbHook": [],
+    "note": "고른 뒤 이유 카드(시간 없음).",
+    "reasonMap": {
+     "R1": 4,
+     "R2": 5,
+     "R3": 2
+    }
+   },
+   {
+    "id": "w4-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "다 같이 벌?",
+    "origin": "피아제 1932, 집단 책임",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "모두가 같이 벌을 받는다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "아는 동료가 먼저 말해야 한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "모르면 아무도 벌을 받으면 안 된다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제는 집단 책임(누가 했는지 모를 때 모두를 벌함)에 대한 판단이 나이에 따라 달라진다고 보고했다(『아동의 도덕 판단』 3장, 1932). 이 게임은 진단에 쓰지 않는다.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼). 피아제 근거: facts piaget.justice"
+   },
+   {
+    "id": "w4-2",
+    "kind": "wait",
+    "sub": "chair",
+    "shared": false,
+    "route": "both",
+    "title": "연못과 먼 나라",
+    "origin": "싱어 1972",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "먼 나라 아이도 도울 의무가 있다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "형편이 닿는 만큼만 돕는다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "의무로 떠맡을 수는 없다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [
+     {
+      "who": "singer",
+      "pick": "A",
+      "tag": "work",
+      "line": "얕은 연못에 빠진 아이를 옷이 젖더라도 구해야 하듯, 멀리 있는 사람을 도울 의무도 거리 때문에 줄지 않는다고 논했다.",
+      "src": "「기근, 풍요, 도덕」(1972)",
+      "fact": "singer.w4-2"
+     },
+     {
+      "who": "kant",
+      "pick": "C|B",
+      "tag": "inferred",
+      "line": "남을 도울 의무는 언제 얼마나 할지 정해 두지 않은 불완전 의무다.",
+      "src": "『정초』 4:423",
+      "fact": "kant.w4-2"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼)."
+   }
+  ]
+ }
+}

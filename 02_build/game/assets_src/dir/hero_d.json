@@ -1,0 +1,96 @@
+{
+ "fw": 48,
+ "fh": 34,
+ "foot": [
+  24,
+  33
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "from": 4,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 2
+  },
+  "talk": {
+   "from": 12,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "look_down": {
+   "from": 14,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "surprise": {
+   "from": 16,
+   "n": 2,
+   "fps": 8,
+   "loop": false
+  },
+  "look_up": {
+   "from": 18,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "reach": {
+   "from": 19,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "hold_watch": {
+   "from": 21,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "hold_lamp": {
+   "from": 23,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "lamp_look": {
+   "from": 25,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "kneel_lamp": {
+   "from": 26,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "lift_weight": {
+   "from": 27,
+   "n": 3,
+   "fps": 3,
+   "loop": false
+  },
+  "hold_weight": {
+   "from": 30,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "point_q": {
+   "from": 32,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  }
+ },
+ "height": 29
+}

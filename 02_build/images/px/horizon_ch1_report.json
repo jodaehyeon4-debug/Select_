@@ -1,0 +1,37 @@
+{
+ "input": "raw/horizon_ch1.jpg",
+ "size": [
+  1376,
+  768
+ ],
+ "key_color": [
+  140.0,
+  27.5,
+  158.5
+ ],
+ "errors": {},
+ "sizes": {
+  "snapper": [
+   290,
+   156
+  ],
+  "unfake": [
+   458,
+   256
+  ],
+  "ppa": [
+   490,
+   261
+  ],
+  "perfect": [
+   1376,
+   768
+  ]
+ },
+ "picked": "ppa",
+ "final_size": [
+  490,
+  261
+ ],
+ "colors_used": 24
+}

@@ -1,0 +1,414 @@
+{
+ "fw": 44,
+ "fh": 40,
+ "foot": [
+  20,
+  39
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "walk": {
+   "from": 4,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "talk": {
+   "from": 12,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "walk_sad": {
+   "from": 14,
+   "n": 8,
+   "fps": 8,
+   "loop": true,
+   "stride": 3
+  },
+  "stop": {
+   "from": 22,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "look_up": {
+   "from": 23,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "look_down": {
+   "from": 24,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "hesitate": {
+   "from": 26,
+   "n": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "step_back": {
+   "from": 30,
+   "n": 3,
+   "fps": 7,
+   "loop": false
+  },
+  "sigh": {
+   "from": 33,
+   "n": 4,
+   "fps": 5,
+   "loop": false
+  },
+  "cough": {
+   "from": 37,
+   "n": 4,
+   "fps": 9,
+   "loop": true
+  },
+  "rub_eyes": {
+   "from": 41,
+   "n": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "peek": {
+   "from": 45,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "surprise": {
+   "from": 47,
+   "n": 2,
+   "fps": 8,
+   "loop": false
+  },
+  "reach": {
+   "from": 49,
+   "n": 2,
+   "fps": 5,
+   "loop": false
+  },
+  "push": {
+   "from": 51,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "call": {
+   "from": 53,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "brush": {
+   "from": 54,
+   "n": 2,
+   "fps": 8,
+   "loop": true
+  },
+  "turn": {
+   "from": 56,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "turn_away": {
+   "from": 57,
+   "n": 2,
+   "fps": 6,
+   "loop": false
+  },
+  "stumble": {
+   "from": 59,
+   "n": 3,
+   "fps": 7,
+   "loop": false
+  },
+  "fix_muffler": {
+   "from": 62,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "give_bill": {
+   "from": 64,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "bow": {
+   "from": 65,
+   "n": 3,
+   "fps": 5,
+   "loop": false
+  },
+  "hold_cd": {
+   "from": 68,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "phone": {
+   "from": 69,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "fidget": {
+   "from": 71,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "sit_chair": {
+   "from": 73,
+   "n": 4,
+   "fps": 2,
+   "loop": true
+  },
+  "write": {
+   "from": 77,
+   "n": 2,
+   "fps": 5,
+   "loop": true
+  },
+  "erase": {
+   "from": 79,
+   "n": 4,
+   "fps": 10,
+   "loop": true
+  },
+  "sit_eat": {
+   "from": 83,
+   "n": 3,
+   "fps": 3,
+   "loop": true
+  },
+  "spoon_down": {
+   "from": 86,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "sit_phone": {
+   "from": 88,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "sit_type": {
+   "from": 90,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "reach_desk": {
+   "from": 92,
+   "n": 3,
+   "fps": 5,
+   "loop": false
+  },
+  "insert_cd": {
+   "from": 95,
+   "n": 2,
+   "fps": 5,
+   "loop": false
+  },
+  "sit_glow": {
+   "from": 97,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "peek_back": {
+   "from": 99,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "stand": {
+   "from": 100,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "hold_watch": {
+   "from": 101,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "palms": {
+   "from": 103,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "sit_palms": {
+   "from": 105,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "reach_coin": {
+   "from": 106,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "walk_snow": {
+   "from": 108,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "walk_snow2": {
+   "from": 116,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "brace": {
+   "from": 124,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "pull": {
+   "from": 126,
+   "n": 4,
+   "fps": 9,
+   "loop": false
+  },
+  "drop": {
+   "from": 130,
+   "n": 2,
+   "fps": 4,
+   "loop": false
+  },
+  "crouch": {
+   "from": 132,
+   "n": 4,
+   "fps": 5,
+   "loop": false
+  },
+  "curl": {
+   "from": 136,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "curl_look": {
+   "from": 138,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "hold_lamp": {
+   "from": 140,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "lamp_look": {
+   "from": 142,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "lamp_low": {
+   "from": 143,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "walk_lamp": {
+   "from": 145,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "kneel_lamp": {
+   "from": 153,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "kneel": {
+   "from": 154,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "kneel_push": {
+   "from": 156,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "kneel_take": {
+   "from": 158,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "lift_weight": {
+   "from": 159,
+   "n": 3,
+   "fps": 3,
+   "loop": false
+  },
+  "hold_weight": {
+   "from": 162,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "walk_cup": {
+   "from": 164,
+   "n": 8,
+   "fps": 9,
+   "loop": true,
+   "stride": 3
+  },
+  "tiptoe_cup": {
+   "from": 172,
+   "n": 8,
+   "fps": 7,
+   "loop": true,
+   "stride": 3
+  },
+  "stand_cup": {
+   "from": 180,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "listen_cup": {
+   "from": 182,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "grip_cup": {
+   "from": 184,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  }
+ },
+ "height": 36
+}

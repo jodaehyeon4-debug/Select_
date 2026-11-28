@@ -1,0 +1,54 @@
+{
+ "fw": 44,
+ "fh": 40,
+ "foot": [
+  20,
+  39
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "walk": {
+   "from": 4,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 3
+  },
+  "talk": {
+   "from": 12,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "point": {
+   "from": 14,
+   "n": 2,
+   "fps": 5,
+   "loop": true
+  },
+  "pack_papers": {
+   "from": 16,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "sulk": {
+   "from": 18,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "stand": {
+   "from": 19,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  }
+ },
+ "height": 36
+}

@@ -1,0 +1,25 @@
+{
+ "input": "raw/v4/v4_meadow.jpg",
+ "size": [
+  1376,
+  768
+ ],
+ "key_color": [
+  182.5,
+  83.5,
+  175.5
+ ],
+ "errors": {},
+ "sizes": {
+  "unfake": [
+   458,
+   255
+  ]
+ },
+ "picked": "unfake",
+ "final_size": [
+  458,
+  255
+ ],
+ "colors_used": 30
+}

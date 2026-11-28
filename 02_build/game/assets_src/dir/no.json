@@ -1,0 +1,103 @@
+{
+ "fw": 44,
+ "fh": 40,
+ "foot": [
+  20,
+  39
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "wave": {
+   "from": 4,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "talk": {
+   "from": 6,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "point": {
+   "from": 8,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "tap": {
+   "from": 10,
+   "n": 2,
+   "fps": 6,
+   "loop": false
+  },
+  "smile": {
+   "from": 12,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "walk": {
+   "from": 13,
+   "n": 8,
+   "fps": 9,
+   "loop": true,
+   "stride": 3
+  },
+  "stand": {
+   "from": 21,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "walk_bag": {
+   "from": 22,
+   "n": 8,
+   "fps": 12,
+   "loop": true,
+   "stride": 3
+  },
+  "sit_curb": {
+   "from": 30,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "curb_talk": {
+   "from": 32,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  },
+  "curb_hand": {
+   "from": 34,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  },
+  "curb_offer": {
+   "from": 35,
+   "n": 2,
+   "fps": 3,
+   "loop": false
+  },
+  "sit_phone": {
+   "from": 37,
+   "n": 2,
+   "fps": 1,
+   "loop": true
+  },
+  "sit_talk": {
+   "from": 39,
+   "n": 2,
+   "fps": 4,
+   "loop": true
+  }
+ },
+ "height": 36
+}

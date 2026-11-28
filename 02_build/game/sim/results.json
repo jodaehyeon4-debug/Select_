@@ -1,0 +1,686 @@
+{
+ "source": "1장 data/chapter1.json + 2~5장 계획서 뼈대",
+ "chapters": 5,
+ "tests": [
+  {
+   "name": "원형 플레이: 40판 모두 그 철학자가 1위",
+   "ok": true,
+   "detail": "40/40"
+  },
+  {
+   "name": "무작위 5000회(kid): 10유형 모두 나옴",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "무작위 5000회(kid): 어느 유형도 20% 이하",
+   "ok": true,
+   "detail": "bentham 14.6%, sartre 12.4%, confucius 11.0%, mill 11.0%, kant 10.6%, gilligan 9.9%, rawls 9.0%, aristotle 8.7%, singer 7.4%, mencius 5.2%, drawing 0.2%"
+  },
+  {
+   "name": "루트 비율(kid) 4:6~6:4",
+   "ok": false,
+   "detail": "별길 60.6% / 달길 39.4% (경계 3)"
+  },
+  {
+   "name": "무작위 5000회(adult): 10유형 모두 나옴",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "무작위 5000회(adult): 어느 유형도 20% 이하",
+   "ok": true,
+   "detail": "sartre 14.3%, kant 13.3%, mill 13.0%, bentham 12.7%, confucius 10.5%, gilligan 8.8%, rawls 8.4%, aristotle 7.7%, mencius 5.9%, singer 5.1%, drawing 0.2%"
+  },
+  {
+   "name": "루트 비율(adult) 4:6~6:4",
+   "ok": false,
+   "detail": "별길 68.2% / 달길 31.8% (경계 3)"
+  },
+  {
+   "name": "축 균형(kid/star) 13~22%",
+   "ok": false,
+   "detail": "결 23.6% 의 22.4% 덕 12.6% 돌 16.1% 공 16.1% 자 9.2%"
+  },
+  {
+   "name": "축 균형(kid/moon) 13~22%",
+   "ok": false,
+   "detail": "결 22.2% 의 21.6% 덕 14.2% 돌 16.5% 공 15.9% 자 9.7%"
+  },
+  {
+   "name": "축 균형(adult/star) 13~22%",
+   "ok": false,
+   "detail": "결 26.4% 의 21.9% 덕 11.9% 돌 14.4% 공 15.4% 자 10.0%"
+  },
+  {
+   "name": "축 균형(adult/moon) 13~22%",
+   "ok": false,
+   "detail": "결 25.1% 의 21.2% 덕 13.3% 돌 14.8% 공 15.3% 자 10.3%"
+  },
+  {
+   "name": "피아제: 자율1+옮겨0.5 → r=0.75 자율",
+   "ok": true,
+   "detail": "{\"r\":0.75,\"weight\":10,\"band\":\"auto\",\"detail\":[[\"w9-1\",\"auto\",5],[\"w9-2\",\"trans\",5]]}"
+  },
+  {
+   "name": "피아제: r=0.5 옮겨 가는 중",
+   "ok": true,
+   "detail": "{\"r\":0.5,\"weight\":10,\"band\":\"trans\",\"detail\":[[\"w9-1\",\"trans\",5],[\"w9-2\",\"trans\",5]]}"
+  },
+  {
+   "name": "피아제: r=0.25 타율",
+   "ok": true,
+   "detail": "{\"r\":0.25,\"weight\":10,\"band\":\"het\",\"detail\":[[\"w9-1\",\"het\",5],[\"w9-2\",\"trans\",5]]}"
+  },
+  {
+   "name": "피아제: '모르겠다'는 분모에서 빠짐 → 가중치 5(<6) '아직 적음'",
+   "ok": true,
+   "detail": "{\"r\":1,\"weight\":5,\"band\":\"few\",\"detail\":[[\"w9-2\",\"auto\",5]]}"
+  },
+  {
+   "name": "피아제 경계: r=0.70 정확히 → 자율",
+   "ok": true,
+   "detail": "0.700"
+  },
+  {
+   "name": "피아제 경계: r=0.30 → 타율",
+   "ok": true,
+   "detail": "0.300"
+  },
+  {
+   "name": "피아제: r=0.15 → 타율",
+   "ok": true,
+   "detail": "0.150"
+  },
+  {
+   "name": "피아제 경계: 0.5/0.5/0.2/0.3/0.7",
+   "ok": true,
+   "detail": "0.50trans 0.50trans 0.20het 0.30het 0.70auto"
+  },
+  {
+   "name": "피아제(kid) 전부 자율 → 자율, 전부 타율 → 타율, 총 가중치",
+   "ok": true,
+   "detail": "자율 r=1.00 가중치 18 / 타율 r=0 (계획: 어린이 18·어른 12, 어린이 이유는 4지)"
+  },
+  {
+   "name": "피아제(adult) 전부 자율 → 자율, 전부 타율 → 타율, 총 가중치",
+   "ok": true,
+   "detail": "자율 r=1.00 가중치 12 / 타율 r=0 (계획: 어린이 18·어른 12, 어린이 이유는 4지)"
+  },
+  {
+   "name": "전부 망설임(kid): 쉼표 엔딩·망설임 많음",
+   "ok": true,
+   "detail": "hes=35, top1=drawing"
+  },
+  {
+   "name": "대합실 포함 축 점수 0(kid): '아직 그리는 중' 특별 결과",
+   "ok": true,
+   "detail": "top1=drawing"
+  },
+  {
+   "name": "순위 결정성(kid)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "전부 망설임(adult): 쉼표 엔딩·망설임 많음",
+   "ok": true,
+   "detail": "hes=35, top1=singer"
+  },
+  {
+   "name": "대합실 포함 축 점수 0(adult): '아직 그리는 중' 특별 결과",
+   "ok": true,
+   "detail": "top1=drawing"
+  },
+  {
+   "name": "순위 결정성(adult)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "동점: 판단 일치 문항 수가 많은 쪽이 앞",
+   "ok": true,
+   "detail": "y,x,bentham"
+  },
+  {
+   "name": "엔딩 갈래 4종이 무작위에서 모두 나옴(쉼표 제외 가능)",
+   "ok": true,
+   "detail": "{\"moon\":2733,\"lamp\":3349,\"star\":3754,\"pause\":164}"
+  },
+  {
+   "name": "조사 자동 처리 11건",
+   "ok": true,
+   "detail": "OK"
+  },
+  {
+   "name": "빈 변수 문장 통째로 빼기",
+   "ok": true,
+   "detail": "칸트가 먼저 왔다. 끝."
+  },
+  {
+   "name": "따옴표 안 변수·호격",
+   "ok": true,
+   "detail": "\"별아, 잘 잤어?\" 달비가 말했다."
+  },
+  {
+   "name": "Cond 객체: pick·answered·differ·all·any·not",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CB1: 레버는 당기고 육교는 안 밂 → pullNotPush",
+   "ok": true,
+   "detail": "{\"id\":\"CB1\",\"variant\":\"pullNotPush\",\"key\":\"cb.CB1.pullNotPush\",\"ending\":false}"
+  },
+  {
+   "name": "같은 콜백은 한 번만",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "한 판 6개 넘으면 콜백 안 나옴(엔딩 제외)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "글 고르기: 키 → 모듈 id",
+   "ok": true,
+   "detail": "scene.c1-1.A.kid"
+  },
+  {
+   "name": "글 고르기: 슬롯+조건(prio) → 기본 모듈",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "글 고르기: 아무것도 없으면 fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "screenLint: 첫 낱말 겹침·괜찮 2회 잡기",
+   "ok": true,
+   "detail": "첫 낱말 겹침: 또르가 / '괜찮' 2회"
+  }
+ ],
+ "random": {
+  "dist": {
+   "kid": {
+    "gilligan": 494,
+    "aristotle": 437,
+    "mill": 548,
+    "sartre": 621,
+    "confucius": 551,
+    "singer": 371,
+    "kant": 530,
+    "bentham": 728,
+    "mencius": 262,
+    "rawls": 449,
+    "drawing": 9
+   },
+   "adult": {
+    "gilligan": 440,
+    "kant": 665,
+    "bentham": 637,
+    "mill": 648,
+    "aristotle": 387,
+    "mencius": 294,
+    "confucius": 527,
+    "sartre": 717,
+    "rawls": 422,
+    "singer": 253,
+    "drawing": 10
+   }
+  },
+  "routeCnt": {
+   "kid": {
+    "star": 3028,
+    "moon": 1972
+   },
+   "adult": {
+    "star": 3408,
+    "moon": 1592
+   }
+  },
+  "endCnt": {
+   "moon": 2733,
+   "lamp": 3349,
+   "star": 3754,
+   "pause": 164
+  },
+  "piagetCnt": {
+   "kid:het": 1419,
+   "adult:trans": 3194,
+   "kid:trans": 3401,
+   "adult:het": 1288,
+   "kid:auto": 180,
+   "adult:auto": 518
+  }
+ },
+ "balance": [
+  {
+   "mode": "kid",
+   "route": "star",
+   "M": [
+    41,
+    39,
+    22,
+    28,
+    28,
+    16
+   ],
+   "share": [
+    23.6,
+    22.4,
+    12.6,
+    16.1,
+    16.1,
+    9.2
+   ]
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "M": [
+    39,
+    38,
+    25,
+    29,
+    28,
+    17
+   ],
+   "share": [
+    22.2,
+    21.6,
+    14.2,
+    16.5,
+    15.9,
+    9.7
+   ]
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "M": [
+    53,
+    44,
+    24,
+    29,
+    31,
+    20
+   ],
+   "share": [
+    26.4,
+    21.9,
+    11.9,
+    14.4,
+    15.4,
+    10
+   ]
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "M": [
+    51,
+    43,
+    27,
+    30,
+    31,
+    21
+   ],
+   "share": [
+    25.1,
+    21.2,
+    13.3,
+    14.8,
+    15.3,
+    10.3
+   ]
+  }
+ ],
+ "routeSweep": {
+  "2": {
+   "kid": 85.8,
+   "adult": 90.5
+  },
+  "3": {
+   "kid": 58.1,
+   "adult": 68
+  },
+  "4": {
+   "kid": 29.4,
+   "adult": 38.9
+  },
+  "5": {
+   "kid": 9.4,
+   "adult": 13.9
+  }
+ },
+ "proto": [
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "bentham",
+   "top1": "bentham",
+   "top2": "mill",
+   "cos": 0.967
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "mill",
+   "top1": "mill",
+   "top2": "bentham",
+   "cos": 0.923
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "singer",
+   "top1": "singer",
+   "top2": "rawls",
+   "cos": 0.948
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "kant",
+   "top1": "kant",
+   "top2": "rawls",
+   "cos": 0.954
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "aristotle",
+   "top1": "aristotle",
+   "top2": "mencius",
+   "cos": 0.897
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "confucius",
+   "top1": "confucius",
+   "top2": "mencius",
+   "cos": 0.928
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "mencius",
+   "top1": "mencius",
+   "top2": "confucius",
+   "cos": 0.919
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "rawls",
+   "top1": "rawls",
+   "top2": "kant",
+   "cos": 0.931
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "gilligan",
+   "top1": "gilligan",
+   "top2": "mencius",
+   "cos": 0.865
+  },
+  {
+   "mode": "kid",
+   "route": "star",
+   "pid": "sartre",
+   "top1": "sartre",
+   "top2": "gilligan",
+   "cos": 0.745
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "bentham",
+   "top1": "bentham",
+   "top2": "mill",
+   "cos": 0.971
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "mill",
+   "top1": "mill",
+   "top2": "bentham",
+   "cos": 0.932
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "singer",
+   "top1": "singer",
+   "top2": "rawls",
+   "cos": 0.96
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "kant",
+   "top1": "kant",
+   "top2": "rawls",
+   "cos": 0.947
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "aristotle",
+   "top1": "aristotle",
+   "top2": "mencius",
+   "cos": 0.953
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "confucius",
+   "top1": "confucius",
+   "top2": "mencius",
+   "cos": 0.948
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "mencius",
+   "top1": "mencius",
+   "top2": "confucius",
+   "cos": 0.931
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "rawls",
+   "top1": "rawls",
+   "top2": "kant",
+   "cos": 0.934
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "gilligan",
+   "top1": "gilligan",
+   "top2": "mencius",
+   "cos": 0.88
+  },
+  {
+   "mode": "kid",
+   "route": "moon",
+   "pid": "sartre",
+   "top1": "sartre",
+   "top2": "gilligan",
+   "cos": 0.746
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "bentham",
+   "top1": "bentham",
+   "top2": "mill",
+   "cos": 0.959
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "mill",
+   "top1": "mill",
+   "top2": "bentham",
+   "cos": 0.913
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "singer",
+   "top1": "singer",
+   "top2": "rawls",
+   "cos": 0.921
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "kant",
+   "top1": "kant",
+   "top2": "rawls",
+   "cos": 0.974
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "aristotle",
+   "top1": "aristotle",
+   "top2": "mencius",
+   "cos": 0.863
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "confucius",
+   "top1": "confucius",
+   "top2": "mencius",
+   "cos": 0.927
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "mencius",
+   "top1": "mencius",
+   "top2": "confucius",
+   "cos": 0.97
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "rawls",
+   "top1": "rawls",
+   "top2": "kant",
+   "cos": 0.915
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "gilligan",
+   "top1": "gilligan",
+   "top2": "mencius",
+   "cos": 0.91
+  },
+  {
+   "mode": "adult",
+   "route": "star",
+   "pid": "sartre",
+   "top1": "sartre",
+   "top2": "gilligan",
+   "cos": 0.787
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "bentham",
+   "top1": "bentham",
+   "top2": "mill",
+   "cos": 0.965
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "mill",
+   "top1": "mill",
+   "top2": "bentham",
+   "cos": 0.922
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "singer",
+   "top1": "singer",
+   "top2": "rawls",
+   "cos": 0.932
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "kant",
+   "top1": "kant",
+   "top2": "rawls",
+   "cos": 0.976
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "aristotle",
+   "top1": "aristotle",
+   "top2": "mencius",
+   "cos": 0.916
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "confucius",
+   "top1": "confucius",
+   "top2": "mencius",
+   "cos": 0.939
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "mencius",
+   "top1": "mencius",
+   "top2": "confucius",
+   "cos": 0.975
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "rawls",
+   "top1": "rawls",
+   "top2": "kant",
+   "cos": 0.916
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "gilligan",
+   "top1": "gilligan",
+   "top2": "mencius",
+   "cos": 0.91
+  },
+  {
+   "mode": "adult",
+   "route": "moon",
+   "pid": "sartre",
+   "top1": "sartre",
+   "top2": "gilligan",
+   "cos": 0.792
+  }
+ ],
+ "summary": {
+  "fails": 6,
+  "total": 40
+ }
+}

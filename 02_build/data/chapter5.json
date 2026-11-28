@@ -1,0 +1,1752 @@
+{
+ "schema": "mdg-chapter/1",
+ "ch": 5,
+ "sky": "predawn",
+ "title": {
+  "kid": "5장 새벽 직전 안개 능선",
+  "adult": "5장 새벽 직전 안개 능선 — 자유와 책임"
+ },
+ "ui": {
+  "stationLongest": {
+   "kid": "가장 오래 머문 갈림길: {longestItem}",
+   "adult": "가장 오래 머문 갈림길: {longestItem}"
+  },
+  "stationNoTime": {
+   "kid": "마지막 역이에요.",
+   "adult": "마지막 역이다."
+  }
+ },
+ "beats": {
+  "kid": {
+   "c5-3": [
+    "beat.ch5.mid"
+   ]
+  },
+  "adult": {
+   "c5-4": [
+    "beat.ch5.mid"
+   ]
+  }
+ },
+ "tokens": {},
+ "items": {
+  "kid": [
+   {
+    "id": "c5-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "곰이 다니는 길",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "bridge"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "arrow"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "도로를 내지 않는다",
+      "axes": [
+       0,
+       0,
+       1,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "동물 다리를 같이 만든다",
+      "axes": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "keyhole": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "도로를 낸다",
+      "axes": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "singer",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "동물의 아픔도 사람의 아픔처럼 똑같이 따져야 한다고 했어요.",
+      "src": "『동물 해방』 1장",
+      "fact": "singer.c2-7m"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "새 마을 규칙",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "talk"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "가장 힘든 아이도 괜찮게",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "각자 알아서",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "C",
+      "keyhole": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "가장 많은 아이가 신나게",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "rawls",
+      "pick": "A",
+      "tag": "work",
+      "line": "내가 누구로 태어날지 모른다고 치고 규칙을 정해 보자고 했어요.",
+      "src": "『정의론』 3·24절",
+      "fact": "rawls.veil"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "10년 뒤의 숲",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "10년 뒤 숲",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "지금 놀이터",
+      "axes": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "jonas",
+      "pick": "B",
+      "tag": "work",
+      "line": "앞으로 올 사람들이 살 땅을 망가뜨리지 말라고 했어요.",
+      "src": "『책임의 원칙』 1장",
+      "fact": "jonas.c5-3"
+     },
+     {
+      "who": "rawls",
+      "pick": "B",
+      "tag": "work",
+      "line": "다음 세대를 위해 남겨 두는 몫도 공정해야 한다고 했어요.",
+      "src": "『정의론』 44절",
+      "fact": "rawls.c5-3"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-4",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "약속과 넘어진 할머니",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "약속 장소로 간다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "할머니를 돕는다",
+      "axes": [
+       1,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "ross",
+      "pick": "A",
+      "tag": "work",
+      "line": "작은 약속은 다친 사람을 돕기 위해 어겨도 된다고 했어요.",
+      "src": "『옳음과 좋음』 2장",
+      "fact": "ross.c5-4"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-5",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "자율주행 버스",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "더 많은 쪽 먼저",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "타고 있는 사람 먼저",
+      "axes": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "더 많은 사람이 덜 다치는 쪽을 보라고 했어요.",
+      "src": "『도덕과 입법의 원리 서설』",
+      "fact": null
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-7",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "종지기 아이",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "walk"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "마을을 떠난다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "돌아가며 하자고 한다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       2,
+       0
+      ],
+      "go": "C",
+      "keyhole": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "축제를 계속한다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "leguin",
+      "pick": "split",
+      "tag": "work",
+      "line": "이 이야기를 쓰고, 누가 옳은지는 말하지 않았어요.",
+      "src": "「오멜라스를 떠나는 사람들」(1973)",
+      "fact": "leguin.c5-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-6",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "노 소장과 다섯 손님",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "house",
+      "who": "no"
+     },
+     "down": {
+      "token": null,
+      "n": 5,
+      "sign": "link",
+      "prop": "coat"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "노 소장을 데리러 간다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "다섯 손님을 데리러 간다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "가까운 사람을 아끼는 마음이 가장 크다고 했어요.",
+      "src": "『중용』 20장",
+      "fact": "confucius.c2-4"
+     },
+     {
+      "who": "gilligan",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "서로 이어진 사이와 돌봄을 먼저 생각하는 목소리가 있다고 했어요.",
+      "src": "『다른 목소리로』",
+      "fact": "gilligan.care"
+     },
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "구할 수 있는 사람 수를 세어 보라고 했어요.",
+      "src": "『도덕과 입법의 원리 서설』",
+      "fact": null
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "마지막 갈림길(계획서 4.5.6: c5-6 이 7번째)."
+   },
+   {
+    "id": "w5-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "무릎 다친 아이",
+    "origin": "피아제 1932, 내재적 정의",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "벌 받은 거다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "반반이다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "길이 미끄러웠던 거다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제는 잘못을 저지른 뒤 우연히 다친 아이 이야기를 들려주었어요. 벌을 받은 거라는 아이도, 우연일 뿐이라는 아이도 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼). 피아제 근거: facts piaget.justice"
+   },
+   {
+    "id": "w5-2",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "동생 몫",
+    "origin": "피아제 1932, 권위·평등·형평",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "엄마가 정했으니",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "똑같이 나눠야",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "어리니까 하나 더 줘도",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 1,
+    "piagetNote": "어른이 정했으니 따른다는 아이, 똑같이 나눠야 한다는 아이, 사정을 보고 더 줘도 된다는 아이가 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼). 피아제 근거: facts piaget.justice"
+   }
+  ],
+  "adult": [
+   {
+    "id": "c5-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "동물 실험",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "arrow"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "승인하지 않는다",
+      "axes": [
+       0,
+       0,
+       1,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "승인한다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "singer",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "종차별주의를 비판하며 동물의 고통도 동등하게 고려해야 한다고 했다.",
+      "src": "『동물 해방』 1장",
+      "fact": "singer.c2-7m"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "work",
+      "line": "동물에 대한 의무는 사람에 대한 의무의 간접 의무라고 보았다(동물에게 잔인한 사람은 사람에게도 잔인해진다).",
+      "src": "『윤리학 강의』",
+      "fact": "kant.animals"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "골목마다 카메라",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "talk"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "설치하지 않는다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "공공장소만·주민 투표",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "C",
+      "keyhole": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "모든 골목에 설치한다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "work",
+      "line": "한 곳에서 모두를 볼 수 있는 감시 건축(판옵티콘)을 설계해 제안했다.",
+      "src": "『판옵티콘』(1791)",
+      "fact": "bentham.c5-2a"
+     },
+     {
+      "who": "rawls",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "자기가 어떤 처지일지 모르는 채(무지의 베일) 규칙을 고른다면 무엇을 고를지 물었다.",
+      "src": "『정의론』 3·24절",
+      "fact": "rawls.veil"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "10년 뒤의 숲",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "10년 뒤 숲",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "지금 놀이터",
+      "axes": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "jonas",
+      "pick": "B",
+      "tag": "work",
+      "line": "미래 세대의 존재 조건을 해치지 않도록 행위하라는 새 명령을 제시했다.",
+      "src": "『책임의 원칙』 1장",
+      "fact": "jonas.c5-3"
+     },
+     {
+      "who": "rawls",
+      "pick": "B",
+      "tag": "work",
+      "line": "세대 사이에도 정의로운 저축 원칙이 있다고 했다.",
+      "src": "『정의론』 44절",
+      "fact": "rawls.c5-3"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-4",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "약속과 넘어진 할머니",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "hand"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "약속 장소로 간다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "할머니를 돕는다",
+      "axes": [
+       1,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "ross",
+      "pick": "A",
+      "tag": "work",
+      "line": "사소한 일로 한 약속은 사고를 막거나 피해자를 돕기 위해 어겨도 된다고 했다.",
+      "src": "『옳음과 좋음』 2장",
+      "fact": "ross.c5-4"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-5",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "자율주행 버스",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "link"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "house"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "더 많은 쪽 먼저",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "타고 있는 사람 먼저",
+      "axes": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "최대 다수의 최대 행복을 기준으로 피해의 합이 작은 쪽을 본다.",
+      "src": "『도덕과 입법의 원리 서설』",
+      "fact": null
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-7",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "오멜라스를 떠나는 사람들",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "walk"
+     },
+     "mid": {
+      "token": null,
+      "n": 0,
+      "sign": "bell"
+     },
+     "down": {
+      "token": null,
+      "n": 0,
+      "sign": "heart"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "B",
+      "label": "마을을 떠난다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       2
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "남아서 바꾼다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       2,
+       0
+      ],
+      "go": "C",
+      "keyhole": "mid",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "A",
+      "label": "축제를 계속한다",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "leguin",
+      "pick": "split",
+      "tag": "work",
+      "line": "「오멜라스를 떠나는 사람들」을 쓰고 판정하지 않았다. 윌리엄 제임스의 글에서 착상했다고 밝혔다.",
+      "src": "「오멜라스를 떠나는 사람들」(1973)",
+      "fact": "leguin.c5-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c5-6",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "노 소장과 다섯 손님",
+    "origin": "계획서 4.5.5 · 브리프 7절 5장",
+    "stage": "key",
+    "tracks": {
+     "up": {
+      "token": null,
+      "n": 0,
+      "sign": "house",
+      "who": "no"
+     },
+     "down": {
+      "token": null,
+      "n": 5,
+      "sign": "link",
+      "prop": "coat"
+     }
+    },
+    "lead": "",
+    "situation": [
+     [
+      ""
+     ]
+    ],
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "노 소장을 데리러 간다",
+      "axes": [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "go": "L",
+      "keyhole": "up",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "다섯 손님을 데리러 간다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "R",
+      "keyhole": "down",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "confucius",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "『중용』에 실린 공자의 말: 어버이를 친애함이 가장 크다(親親爲大) — 가까운 관계에서 시작하는 사랑.",
+      "src": "『중용』 20장",
+      "fact": "confucius.c2-4"
+     },
+     {
+      "who": "gilligan",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "관계와 책임을 따라 판단하는 목소리에 주목해 돌봄 윤리를 제시했다.",
+      "src": "『다른 목소리로』",
+      "fact": "gilligan.care"
+     },
+     {
+      "who": "bentham",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "행복과 고통의 총합을 셈해 더 많은 사람의 피해가 줄어드는 쪽을 따진다.",
+      "src": "『도덕과 입법의 원리 서설』",
+      "fact": null
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "마지막 갈림길(계획서 4.5.6: c5-6 이 7번째)."
+   },
+   {
+    "id": "w5-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "동생 몫",
+    "origin": "피아제 1932, 권위·평등·형평",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "엄마가 정했으니 따른다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "똑같이 나눠야 한다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "어리니까 더 줘도 된다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 1,
+    "piagetNote": "피아제는 분배의 판단이 어른의 권위 → 엄격한 평등 → 사정을 보는 형평 순으로 옮겨 간다고 보고했다(『아동의 도덕 판단』 3장, 1932). 이 게임은 진단에 쓰지 않는다.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼). 피아제 근거: facts piaget.justice"
+   },
+   {
+    "id": "w5-2",
+    "kind": "wait",
+    "sub": "chair",
+    "shared": false,
+    "route": "both",
+    "title": "똑같이 조심한 두 운전자",
+    "origin": "윌리엄스·네이글 1976",
+    "stage": "room",
+    "tracks": {},
+    "lead": "",
+    "ask": "",
+    "choices": [
+     {
+      "key": "A",
+      "label": "사고 낸 쪽이 더 큰 책임",
+      "axes": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "잘못은 같고 마음의 무게는 다르다",
+      "axes": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "책임은 똑같다",
+      "axes": [
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [
+     {
+      "who": "nagel",
+      "pick": "split",
+      "tag": "work",
+      "line": "똑같이 부주의했는데 결과만 다른 두 운전자의 예로, 우리가 운에 달린 결과로도 사람을 평가한다는 문제(결과적 운)를 짚었다.",
+      "src": "「도덕적 운」(1976)",
+      "fact": "nagel.w5-2"
+     },
+     {
+      "who": "williams",
+      "pick": "C",
+      "tag": "work",
+      "line": "잘못이 없는 트럭 운전사도 아이를 친 뒤 구경꾼과는 다른 '행위자의 후회'를 느낀다고 썼다.",
+      "src": "「도덕적 운」(1976)",
+      "fact": "williams.w5-2"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "카드 차례 = 대본 card 차례(▲ ● ▼)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+"bentham": {
+"eye": 25,
+"top": 1
+},
+"kant": {
+"eye": 25,
+"top": 8
+},
+"mill": {
+"eye": 25,
+"top": 7
+},
+"foot": {
+"eye": 25,
+"top": 8
+},
+"aristotle": {
+"eye": 25,
+"top": 7
+},
+"plato": {
+"eye": 25,
+"top": 7
+},
+"confucius": {
+"eye": 25,
+"top": 4
+},
+"mencius": {
+"eye": 25,
+"top": 5
+},
+"duke_she": {
+"eye": 25,
+"top": 4
+},
+"rawls": {
+"eye": 25,
+"top": 8
+},
+"gilligan": {
+"eye": 25,
+"top": 8
+},
+"sartre": {
+"eye": 25,
+"top": 9
+},
+"singer": {
+"eye": 25,
+"top": 8
+},
+"thomson": {
+"eye": 25,
+"top": 8
+},
+"piaget": {
+"eye": 25,
+"top": 5
+},
+"kohlberg": {
+"eye": 25,
+"top": 7
+},
+"williams": {
+"eye": 25,
+"top": 7
+},
+"nozick": {
+"eye": 25,
+"top": 6
+},
+"greene": {
+"eye": 25,
+"top": 9
+},
+"king": {
+"eye": 25,
+"top": 9
+},
+"jonas": {
+"eye": 25,
+"top": 9
+},
+"ross": {
+"eye": 25,
+"top": 8
+},
+"leguin": {
+"eye": 25,
+"top": 8
+},
+"nagel": {
+"eye": 25,
+"top": 8
+},
+"generic": {
+"eye": 25,
+"top": 11
+}
+}

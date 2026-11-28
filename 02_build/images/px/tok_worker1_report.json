@@ -1,0 +1,37 @@
+{
+ "input": "raw/tok_worker1.jpg",
+ "size": [
+  896,
+  1200
+ ],
+ "key_color": [
+  247.0,
+  27.5,
+  243.5
+ ],
+ "errors": {},
+ "sizes": {
+  "snapper": [
+   60,
+   80
+  ],
+  "unfake": [
+   58,
+   79
+  ],
+  "ppa": [
+   64,
+   80
+  ],
+  "perfect": [
+   61,
+   80
+  ]
+ },
+ "picked": "ppa",
+ "final_size": [
+  64,
+  80
+ ],
+ "colors_used": 43
+}

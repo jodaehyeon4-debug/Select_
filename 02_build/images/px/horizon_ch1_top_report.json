@@ -1,0 +1,25 @@
+{
+ "input": "/tmp/horizon_top.png",
+ "size": [
+  1376,
+  382
+ ],
+ "key_color": [
+  129.5,
+  15.0,
+  151.0
+ ],
+ "errors": {},
+ "sizes": {
+  "ppa": [
+   488,
+   131
+  ]
+ },
+ "picked": "ppa",
+ "final_size": [
+  488,
+  131
+ ],
+ "colors_used": 23
+}

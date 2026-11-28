@@ -1,0 +1,25 @@
+{
+ "input": "raw/v4/v4_footbridge.jpg",
+ "size": [
+  1376,
+  768
+ ],
+ "key_color": [
+  249.0,
+  7.0,
+  245.0
+ ],
+ "errors": {},
+ "sizes": {
+  "unfake": [
+   228,
+   127
+  ]
+ },
+ "picked": "unfake",
+ "final_size": [
+  228,
+  127
+ ],
+ "colors_used": 29
+}

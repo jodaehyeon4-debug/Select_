@@ -1,0 +1,60 @@
+{
+ "fw": 48,
+ "fh": 34,
+ "foot": [
+  24,
+  33
+ ],
+ "anims": {
+  "idle": {
+   "from": 0,
+   "n": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "from": 4,
+   "n": 8,
+   "fps": 10,
+   "loop": true,
+   "stride": 2
+  },
+  "talk": {
+   "from": 12,
+   "n": 2,
+   "fps": 6,
+   "loop": true
+  },
+  "peek": {
+   "from": 14,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "torch": {
+   "from": 16,
+   "n": 2,
+   "fps": 2,
+   "loop": true
+  },
+  "tug": {
+   "from": 18,
+   "n": 2,
+   "fps": 3,
+   "loop": true
+  },
+  "wave": {
+   "from": 20,
+   "n": 2,
+   "fps": 5,
+   "loop": true
+  },
+  "look_up": {
+   "from": 22,
+   "n": 1,
+   "fps": 1,
+   "loop": false
+  }
+ },
+ "height": 26
+}

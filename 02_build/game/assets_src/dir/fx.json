@@ -1,0 +1,766 @@
+{
+ "emote_bubble": {
+  "fw": 18,
+  "fh": 16,
+  "n": 3,
+  "fps": 24,
+  "loop": false,
+  "bubble": false
+ },
+ "emote_tangle": {
+  "fw": 18,
+  "fh": 16,
+  "n": 8,
+  "fps": 10,
+  "loop": false,
+  "bubble": false,
+  "hold": [
+   6,
+   7
+  ]
+ },
+ "emote_question": {
+  "fw": 18,
+  "fh": 16,
+  "n": 4,
+  "fps": 6,
+  "loop": true,
+  "bubble": true
+ },
+ "emote_exclaim": {
+  "fw": 18,
+  "fh": 16,
+  "n": 4,
+  "fps": 10,
+  "loop": true,
+  "bubble": true
+ },
+ "emote_dots": {
+  "fw": 18,
+  "fh": 16,
+  "n": 4,
+  "fps": 4,
+  "loop": true,
+  "bubble": true
+ },
+ "emote_sparkle": {
+  "fw": 18,
+  "fh": 16,
+  "n": 4,
+  "fps": 8,
+  "loop": true,
+  "bubble": true
+ },
+ "emote_cloud": {
+  "fw": 18,
+  "fh": 16,
+  "n": 4,
+  "fps": 6,
+  "loop": true,
+  "bubble": true
+ },
+ "emote_heartbreak": {
+  "fw": 18,
+  "fh": 16,
+  "n": 4,
+  "fps": 6,
+  "loop": false,
+  "bubble": true
+ },
+ "emote_sweat": {
+  "fw": 10,
+  "fh": 12,
+  "n": 4,
+  "fps": 6,
+  "loop": false,
+  "bubble": false
+ },
+ "emote_sigh": {
+  "fw": 16,
+  "fh": 12,
+  "n": 5,
+  "fps": 7,
+  "loop": false,
+  "bubble": false
+ },
+ "emote_cough": {
+  "fw": 16,
+  "fh": 12,
+  "n": 4,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "emote_music": {
+  "fw": 18,
+  "fh": 16,
+  "n": 2,
+  "fps": 4,
+  "loop": true,
+  "bubble": true
+ },
+ "prop_door": {
+  "fw": 26,
+  "fh": 54,
+  "n": 5,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_bell": {
+  "fw": 9,
+  "fh": 9,
+  "n": 4,
+  "fps": 12,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_pendulum": {
+  "fw": 9,
+  "fh": 14,
+  "n": 8,
+  "fps": 8,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_leaf": {
+  "fw": 5,
+  "fh": 5,
+  "n": 4,
+  "fps": 6,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_cd": {
+  "fw": 10,
+  "fh": 10,
+  "n": 3,
+  "fps": 6,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_sign": {
+  "fw": 14,
+  "fh": 16,
+  "n": 4,
+  "fps": 4,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_puff": {
+  "fw": 16,
+  "fh": 10,
+  "n": 4,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_cat": {
+  "fw": 16,
+  "fh": 13,
+  "n": 6,
+  "fps": 4,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_cls_door": {
+  "fw": 28,
+  "fh": 56,
+  "n": 5,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_teacher_door": {
+  "fw": 28,
+  "fh": 56,
+  "n": 2,
+  "fps": 3,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_map": {
+  "fw": 30,
+  "fh": 7,
+  "n": 2,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_notebook": {
+  "fw": 10,
+  "fh": 6,
+  "n": 4,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_pencilcase": {
+  "fw": 10,
+  "fh": 5,
+  "n": 2,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_steam": {
+  "fw": 8,
+  "fh": 14,
+  "n": 4,
+  "fps": 4,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_clock_night": {
+  "fw": 12,
+  "fh": 12,
+  "n": 4,
+  "fps": 2,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_room_door": {
+  "fw": 28,
+  "fh": 56,
+  "n": 3,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_cd_case": {
+  "fw": 12,
+  "fh": 8,
+  "n": 3,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_pc_tower": {
+  "fw": 18,
+  "fh": 26,
+  "n": 4,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_monitor": {
+  "fw": 30,
+  "fh": 26,
+  "n": 4,
+  "fps": 4,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_cap": {
+  "fw": 13,
+  "fh": 7,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_handcar": {
+  "fw": 64,
+  "fh": 34,
+  "n": 4,
+  "fps": 8,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_lever": {
+  "fw": 14,
+  "fh": 20,
+  "n": 3,
+  "fps": 4,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_watch_big": {
+  "fw": 44,
+  "fh": 48,
+  "n": 4,
+  "fps": 2,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_heroback": {
+  "fw": 72,
+  "fh": 68,
+  "n": 3,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_screen_big": {
+  "fw": 96,
+  "fh": 80,
+  "n": 3,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_jar_broken": {
+  "fw": 26,
+  "fh": 8,
+  "n": 2,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_cups_broken": {
+  "fw": 40,
+  "fh": 10,
+  "n": 2,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_tablecloth": {
+  "fw": 68,
+  "fh": 9,
+  "n": 2,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_broom_tip": {
+  "fw": 70,
+  "fh": 40,
+  "n": 3,
+  "fps": 6,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_reflect": {
+  "fw": 48,
+  "fh": 28,
+  "n": 2,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_shoes": {
+  "fw": 72,
+  "fh": 36,
+  "n": 4,
+  "fps": 3,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_drawing": {
+  "fw": 44,
+  "fh": 8,
+  "n": 2,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_scissors": {
+  "fw": 7,
+  "fh": 5,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_stone": {
+  "fw": 4,
+  "fh": 3,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_laptop": {
+  "fw": 30,
+  "fh": 20,
+  "n": 6,
+  "fps": 4,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_barrier": {
+  "fw": 80,
+  "fh": 40,
+  "n": 3,
+  "fps": 4,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_btnplate": {
+  "fw": 22,
+  "fh": 28,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_note": {
+  "fw": 9,
+  "fh": 6,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_coin": {
+  "fw": 6,
+  "fh": 6,
+  "n": 2,
+  "fps": 2,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_ring_big": {
+  "fw": 96,
+  "fh": 96,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_shadow_hand": {
+  "fw": 18,
+  "fh": 28,
+  "n": 8,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_shadow_wrap": {
+  "fw": 26,
+  "fh": 24,
+  "n": 6,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_book_fall": {
+  "fw": 14,
+  "fh": 20,
+  "n": 4,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_scale_mini": {
+  "fw": 40,
+  "fh": 32,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_curb": {
+  "fw": 80,
+  "fh": 6,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_ember": {
+  "fw": 16,
+  "fh": 16,
+  "n": 5,
+  "fps": 8,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_drawer": {
+  "fw": 22,
+  "fh": 22,
+  "n": 3,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_roll": {
+  "fw": 40,
+  "fh": 10,
+  "n": 5,
+  "fps": 6,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_signal3": {
+  "fw": 48,
+  "fh": 44,
+  "n": 4,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_tophand_u": {
+  "fw": 20,
+  "fh": 34,
+  "n": 18,
+  "fps": 6,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_tophand_d": {
+  "fw": 20,
+  "fh": 34,
+  "n": 18,
+  "fps": 6,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_pocketwatch": {
+  "fw": 9,
+  "fh": 11,
+  "n": 4,
+  "fps": 1,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_teacup": {
+  "fw": 7,
+  "fh": 7,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_tangerine": {
+  "fw": 12,
+  "fh": 11,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_can": {
+  "fw": 6,
+  "fh": 8,
+  "n": 1,
+  "fps": 1,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_wind_hand": {
+  "fw": 34,
+  "fh": 28,
+  "n": 4,
+  "fps": 4,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_wind_hand_a": {
+  "fw": 34,
+  "fh": 28,
+  "n": 4,
+  "fps": 4,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_notebook_black": {
+  "fw": 10,
+  "fh": 5,
+  "n": 4,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_book_fall_black": {
+  "fw": 14,
+  "fh": 20,
+  "n": 4,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_notebook_pick": {
+  "fw": 12,
+  "fh": 16,
+  "n": 4,
+  "fps": 6,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_screen_lap": {
+  "fw": 120,
+  "fh": 74,
+  "n": 4,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_heroback_a": {
+  "fw": 96,
+  "fh": 84,
+  "n": 3,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_reflect_a": {
+  "fw": 48,
+  "fh": 28,
+  "n": 2,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_mop_tip": {
+  "fw": 70,
+  "fh": 40,
+  "n": 3,
+  "fps": 6,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_shoes_a": {
+  "fw": 72,
+  "fh": 36,
+  "n": 4,
+  "fps": 3,
+  "loop": true,
+  "bubble": false
+ },
+ "prop_glass_door": {
+  "fw": 34,
+  "fh": 58,
+  "n": 5,
+  "fps": 10,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_sibling": {
+  "fw": 40,
+  "fh": 14,
+  "n": 3,
+  "fps": 3,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_timetable": {
+  "fw": 20,
+  "fh": 16,
+  "n": 2,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_appt": {
+  "fw": 8,
+  "fh": 6,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_medbag": {
+  "fw": 7,
+  "fh": 7,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_bag_tang": {
+  "fw": 11,
+  "fh": 13,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_postit": {
+  "fw": 7,
+  "fh": 7,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_phone_down": {
+  "fw": 7,
+  "fh": 3,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_redpaper": {
+  "fw": 14,
+  "fh": 6,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_pills": {
+  "fw": 6,
+  "fh": 4,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_crumple": {
+  "fw": 10,
+  "fh": 6,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_busstop": {
+  "fw": 14,
+  "fh": 56,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_bench": {
+  "fw": 40,
+  "fh": 12,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_fruitbox": {
+  "fw": 30,
+  "fh": 14,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_calendar": {
+  "fw": 12,
+  "fh": 11,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_lamp_mini": {
+  "fw": 13,
+  "fh": 16,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_desk_empty": {
+  "fw": 44,
+  "fh": 26,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ },
+ "prop_desk_empty_a": {
+  "fw": 44,
+  "fh": 26,
+  "n": 1,
+  "fps": 2,
+  "loop": false,
+  "bubble": false
+ }
+}

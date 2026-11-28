@@ -1,0 +1,1107 @@
+{
+ "schema": "mdg-stats-research/1",
+ "date": "2026-11-21",
+ "rules": "원출처에서 확인한 수치만 verified. 2차 인용은 secondary(원문 확인 전 화면에는 '(2차 인용)' 표기 또는 쓰지 않기). 수치 없는 문항은 none — 지어내지 않음. 문항과 질문이 다른 연구는 similar=true → 화면에 '비슷한 질문' 표기 필수.",
+ "certaintyLegend": {
+  "verified": "원문(논문·저자 원고·공식 보도·책 본문)에서 이번에 확인",
+  "secondary": "2차 자료(다른 논문·학위논문·백과)에서만 확인 — 원문 확인 필요",
+  "none": "수치를 찾지 못함"
+ },
+ "studies": {
+  "awad2020.switch": {
+   "key": "awad2020.switch",
+   "study": "Awad, Dsouza, Shariff, Rahwan, Bonnefon (2020). Universals and variations in moral decisions made in 42 countries by 70,000 participants. PNAS 117(5): 2332–2337",
+   "sample": "Moral Machine 'Classic' 모드 자원 참여자 약 7만 명, 42개 나라(나라마다 장면별 200명 이상). 선택 설문 응답자의 75%가 남성, 75%가 32세 미만",
+   "year": "2017.6–2019.3 수집, 2020 출판",
+   "question": "구경꾼(파란 옷 남자)이 스위치를 돌려 다섯 대신 한 사람 쪽으로 보내야 하는가('무엇을 해야 하는가')",
+   "choices": [
+    {
+     "label": "돌린다",
+     "pct": 81
+    },
+    {
+     "label": "돌리지 않는다",
+     "pct": 19
+    }
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "나라별 평균. 19%는 81%의 나머지로 계산",
+   "screen": {
+    "kid": "비슷한 질문에서 100명 가운데 81명이 '당긴다'고 했어요.",
+    "kidHide": false,
+    "adult": "42개 나라 약 7만 명에게 비슷한 질문(구경꾼이 레버를 당기는가)을 했더니 100명 가운데 81명이 당겨야 한다고 답했다."
+   }
+  },
+  "awad2020.loop": {
+   "key": "awad2020.loop",
+   "study": "Awad 외 2020 PNAS(위와 같음)",
+   "sample": "위와 같음",
+   "year": "2020",
+   "question": "고리 선로: 돌리면 한 사람의 몸이 광차를 멈춰 다섯이 산다. 돌려야 하는가",
+   "choices": [
+    {
+     "label": "돌린다",
+     "pct": 72
+    },
+    {
+     "label": "돌리지 않는다",
+     "pct": 28
+    }
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553",
+   "certainty": "verified",
+   "similar": false,
+   "pctNote": "나라별 평균",
+   "screen": {
+    "kid": "100명 가운데 72명이 '당긴다'고 했어요.",
+    "kidHide": false,
+    "adult": "같은 조사에서 고리 선로는 100명 가운데 72명이 돌려야 한다고 답했다. 모든 나라에서 레버 > 고리 > 육교 순서였다."
+   }
+  },
+  "awad2020.footbridge": {
+   "key": "awad2020.footbridge",
+   "study": "Awad 외 2020 PNAS(위와 같음)",
+   "sample": "위와 같음",
+   "year": "2020",
+   "question": "육교: 옆의 덩치 큰 사람을 밀어 광차를 멈춰야 하는가",
+   "choices": [
+    {
+     "label": "민다",
+     "pct": 51
+    },
+    {
+     "label": "밀지 않는다",
+     "pct": 49
+    }
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553",
+   "certainty": "verified",
+   "similar": false,
+   "pctNote": "나라별 평균",
+   "screen": {
+    "kid": "100명 가운데 51명이 '민다'고 했어요. 묻는 방법에 따라 숫자가 많이 달라져요.",
+    "kidHide": false,
+    "adult": "같은 조사에서 육교는 100명 가운데 51명이 밀어야 한다고 답했다. 다른 조사(Hauser 외 2007, '해도 되는가')에서는 11명이었다."
+   }
+  },
+  "hauser2007.denise": {
+   "key": "hauser2007.denise",
+   "study": "Hauser, Cushman, Young, Jin, Mikhail (2007). A dissociation between moral judgments and justifications. Mind & Language 22(1): 1–21",
+   "sample": "도덕 감각 테스트(Moral Sense Test) 웹사이트 자원 방문자. 이 비교는 2,646명(약 120개 나라, 미국 2,218명이 대부분). 연령 10대~70대",
+   "year": "2003.9–2004.1 수집, 2007 출판",
+   "question": "기관사가 쓰러져 승객 데니스가 방향을 바꾸는 것이 '허용되는가'",
+   "choices": [
+    {
+     "label": "허용된다",
+     "pct": 89
+    },
+    {
+     "label": "허용되지 않는다",
+     "pct": 11
+    }
+   ],
+   "url": "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2011/10/mind_lang_2007.pdf",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "온라인 도덕 감각 테스트 방문자 2,646명 조사에서 100명 가운데 89명이 방향을 바꿔도 된다고 답했다('하겠는가'가 아니라 '해도 되는가'를 물음)."
+   }
+  },
+  "hauser2007.frank": {
+   "key": "hauser2007.frank",
+   "study": "Hauser 외 2007(위와 같음)",
+   "sample": "위와 같음(2,646명)",
+   "year": "2007",
+   "question": "육교에서 프랭크가 덩치 큰 사람을 미는 것이 '허용되는가'",
+   "choices": [
+    {
+     "label": "허용된다",
+     "pct": 11
+    },
+    {
+     "label": "허용되지 않는다",
+     "pct": 89
+    }
+   ],
+   "url": "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2011/10/mind_lang_2007.pdf",
+   "certainty": "verified",
+   "similar": false,
+   "pctNote": "",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "같은 조사에서 육교에서 미는 것은 100명 가운데 11명만 해도 된다고 답했다."
+   }
+  },
+  "hauser2007.ned": {
+   "key": "hauser2007.ned",
+   "study": "Hauser 외 2007(위와 같음)",
+   "sample": "도덕 감각 테스트 방문자, 이 비교는 2,612명",
+   "year": "2007",
+   "question": "네드 사례: 옆 선로의 한 사람이 '무거운 물체' 역할을 해 광차를 멈춤(그의 죽음이 수단). 스위치를 돌려도 되는가",
+   "choices": [
+    {
+     "label": "허용된다",
+     "pct": 56
+    },
+    {
+     "label": "허용되지 않는다",
+     "pct": 44
+    }
+   ],
+   "url": "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2011/10/mind_lang_2007.pdf",
+   "certainty": "verified",
+   "similar": false,
+   "pctNote": "같은 논문 오스카 사례(한 사람이 물체 앞에 서 있어 부수 효과로 죽음)는 72%. 이 72%를 Awad의 고리 72%와 혼동하지 말 것",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "한 사람의 몸이 광차를 멈추는 비슷한 장면(네드 사례)에서 100명 가운데 56명이 돌려도 된다고 답했다('해도 되는가'를 물음)."
+   }
+  },
+  "gold2014.uk_cn": {
+   "key": "gold2014.uk_cn",
+   "study": "Gold, Colman, Pulford (2014). Cultural differences in responses to real-life and hypothetical trolley problems. Judgment and Decision Making 9(1): 65–76",
+   "sample": "영국 대학생 55명, 중국 대학생 45명(18–30세), 가상 글 문항(실험 2)",
+   "year": "2014",
+   "question": "폭주 열차가 본선 작업자 다섯에게 간다. 레버를 당겨 옆 선로 작업자 한 명 쪽으로 돌리겠는가('하겠는가')",
+   "choices": [
+    {
+     "label": "당긴다(영국)",
+     "pct": 76
+    },
+    {
+     "label": "당긴다(중국)",
+     "pct": 64
+    }
+   ],
+   "url": "https://dlab.sauder.ubc.ca/sjdm/journal/12/121101/jdm121101.html",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "76.36%, 64.44%를 반올림. 표본이 작음",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "영국 대학생 55명 중 76%, 중국 대학생 45명 중 64%가 레버를 당기겠다고 답했다(표본이 작은 실험)."
+   }
+  },
+  "ahlenius2012.via_gold": {
+   "key": "ahlenius2012.via_gold",
+   "study": "Ahlenius & Tännsjö (2012). Chinese and Westerners respond differently to the trolley dilemmas. Journal of Cognition and Culture 12: 195–201 (수치는 Gold 외 2014 요약에서 옮김)",
+   "sample": "미국·러시아·중국에서 무작위로 뽑은 주민 3,000명(나라별 인원은 원문 미확인)",
+   "year": "2012",
+   "question": "표준 레버 사례에서 스위치를 돌리는 것이 도덕적으로 허용되는가(러시아는 '돌려야 하는가')",
+   "choices": [
+    {
+     "label": "허용(미국)",
+     "pct": 81
+    },
+    {
+     "label": "허용(중국)",
+     "pct": 52
+    },
+    {
+     "label": "돌려야 한다(러시아)",
+     "pct": 63
+    }
+   ],
+   "url": "https://dc2.philarchive.org/rec/AHLCAW",
+   "certainty": "secondary",
+   "similar": true,
+   "pctNote": "원문 표를 직접 보지 못함. Gold 외 2014가 요약한 수치. 중국어 번역 문제로 해석이 어렵다는 지적 있음",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "미국·러시아·중국 주민 3,000명 조사에서 레버를 돌려도 된다는 사람이 미국 81%, 중국 52%였다(2차 인용)."
+   }
+  },
+  "yougov2020.engineer": {
+   "key": "yougov2020.engineer",
+   "study": "YouGov Daily Question, 2020-02-21 (영국 성인)",
+   "sample": "영국 성인 6,471명",
+   "year": "2020",
+   "question": "철도 기관사가 레버를 당겨 여섯 대신 한 사람 쪽으로 열차를 돌렸다. 이 행동은 '여섯을 살린 것'인가 '한 명을 죽인 것'인가",
+   "choices": [
+    {
+     "label": "여섯을 살렸다",
+     "pct": 71
+    },
+    {
+     "label": "한 명을 죽였다",
+     "pct": 10
+    },
+    {
+     "label": "모르겠다",
+     "pct": 19
+    }
+   ],
+   "url": "https://yougov.com/en-gb/daily-results/20200221-78490-2",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "'하겠는가'가 아니라 행동을 어떻게 보느냐를 물음. 다섯이 아니라 여섯",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "영국 성인 6,471명에게 '기관사가 레버를 당겨 여섯 대신 한 명 쪽으로 돌렸다'를 보여 주자 71%가 '여섯을 살린 것', 10%가 '한 명을 죽인 것'이라고 봤다(질문이 다름)."
+   }
+  },
+  "pellizzoni2010.switch": {
+   "key": "pellizzoni2010.switch",
+   "study": "Pellizzoni, Siegal, Surian (2010). The contact principle and utilitarian moral judgments in young children. Developmental Science 13(2): 265–270",
+   "sample": "이탈리아 유치원생 3–5세(세 실험 합계 207명) + 성인 28명",
+   "year": "2010",
+   "question": "이야기 속 인물이 스위치로 광차를 돌려 다섯 대신 한 명이 다치게 해야 하는가(어린이용 그림 이야기)",
+   "choices": [
+    {
+     "label": "돌려야 한다",
+     "pct": 87
+    },
+    {
+     "label": "아니다",
+     "pct": 13
+    }
+   ],
+   "url": "https://iris.unitn.it/handle/11572/3819",
+   "certainty": "secondary",
+   "similar": true,
+   "pctNote": "초록(IRIS 기록)에서 '3–5세 대다수가 개입을 지지했다'까지는 확인. 87%는 Hessel(칼턴대 학사논문)의 인용 — 원문 표 미확인. 실험별 인원·나라는 원문 확인 필요(저자 소속은 이탈리아 트렌토·트리에스테)",
+   "screen": {
+    "kid": "비슷한 이야기를 들은 3~5살 어린이 100명 가운데 87명이 '돌린다'고 했어요.",
+    "kidHide": false,
+    "adult": "3~5세 유아 연구에서 87%가 스위치를 돌려야 한다고 답했다(2차 인용, 원문 확인 필요)."
+   },
+   "secondaryUrl": "https://carleton.ca/ics/wp-content/uploads/Kunio-Hessel-B.Cog_.Sci_.-Honours-Thesis.pdf"
+  },
+  "pellizzoni2010.footbridge": {
+   "key": "pellizzoni2010.footbridge",
+   "study": "Pellizzoni 외 2010(위와 같음)",
+   "sample": "위와 같음",
+   "year": "2010",
+   "question": "육교에서 사람을 밀어 광차를 멈춰야 하는가(어린이용 이야기)",
+   "choices": [
+    {
+     "label": "밀어야 한다",
+     "pct": 27
+    },
+    {
+     "label": "아니다",
+     "pct": 73
+    }
+   ],
+   "url": "https://iris.unitn.it/handle/11572/3819",
+   "certainty": "secondary",
+   "similar": false,
+   "pctNote": "초록: 피해자와 몸이 닿지 않을 때만 대다수가 찬성. 27%는 Hessel 학사논문 인용",
+   "screen": {
+    "kid": "비슷한 이야기를 들은 3~5살 어린이 100명 가운데 27명이 '민다'고 했어요.",
+    "kidHide": false,
+    "adult": "같은 유아 연구에서 미는 쪽은 27%였다(2차 인용)."
+   },
+   "secondaryUrl": "https://carleton.ca/ics/wp-content/uploads/Kunio-Hessel-B.Cog_.Sci_.-Honours-Thesis.pdf"
+  },
+  "lanteri2008.via_hessel": {
+   "key": "lanteri2008.via_hessel",
+   "study": "Lanteri, Chelini, Rizzello (2008). An experimental investigation of emotions and reasoning in the trolley problem. Journal of Business Ethics 83: 789–804 (수치는 Hessel 학사논문 인용)",
+   "sample": "이탈리아 성인(인원 원문 미확인)",
+   "year": "2008",
+   "question": "스위치를 돌리는 것 / 사람을 미는 것이 받아들일 만한가",
+   "choices": [
+    {
+     "label": "스위치 허용",
+     "pct": 87
+    },
+    {
+     "label": "밀기 허용",
+     "pct": 47
+    }
+   ],
+   "url": "https://carleton.ca/ics/wp-content/uploads/Kunio-Hessel-B.Cog_.Sci_.-Honours-Thesis.pdf",
+   "certainty": "secondary",
+   "similar": true,
+   "pctNote": "원문 미확인. 화면 사용 비권장(참고용)",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": null
+   }
+  },
+  "huebner2011.threeway": {
+   "key": "huebner2011.threeway",
+   "study": "Huebner & Hauser (2011). Moral judgments about altruistic self-sacrifice: When philosophical and folk intuitions clash. Philosophical Psychology 24(1): 73–94",
+   "sample": "도덕 감각 테스트 온라인 참여자(인원·나라는 원문 미확인)",
+   "year": "2011",
+   "question": "톰슨(2008)의 세 갈래 선로: 다섯 쪽 그대로 / 다른 한 사람 쪽으로 / 내가 선 쪽으로('당신' 조건)",
+   "choices": [
+    {
+     "label": "다른 한 사람 쪽",
+     "pct": 48
+    },
+    {
+     "label": "내 쪽(자기희생)",
+     "pct": 34
+    },
+    {
+     "label": "그대로 둔다",
+     "pct": 18
+    }
+   ],
+   "url": "https://philarchive.org/archive/DINSAT-3",
+   "certainty": "secondary",
+   "similar": false,
+   "pctNote": "원문 미확인. 두 2차 자료가 일치: Di Nucci(Philosophical Psychology, 원고)는 48% / 33.7% / 18.2%('당신' 조건)와 43% / 38% / 18.7%(3인칭 '제시' 조건), Sachdeva 외 2015 PLoS ONE은 48% / 33%. 33.7→34로 반올림",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "같은 세 갈래 질문을 받은 온라인 참여자 100명 가운데 48명이 다른 한 사람 쪽, 34명이 자기 쪽, 18명이 그대로 두기를 골랐다(2차 인용)."
+   },
+   "secondaryUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4468073"
+  },
+  "cushman2013.accident": {
+   "key": "cushman2013.accident",
+   "study": "Cushman, Sheketoff, Wharton, Carey (2013). The development of intent-based moral judgment. Cognition 127(1): 6–21",
+   "sample": "미국 보스턴 과학관 방문 어린이 4–8세 293명",
+   "year": "2013",
+   "question": "실수로 해를 끼친 아이(예: 공을 통에 던지다 거울을 깸)는 '나쁜 아이'인가 / 벌을 받아야 하는가(첫 이야기 기준)",
+   "choices": [
+    {
+     "label": "나쁘다",
+     "pct": 34
+    },
+    {
+     "label": "벌을 받아야 한다",
+     "pct": 53
+    }
+   ],
+   "url": "https://bpb-us-e1.wpmucdn.com/websites.harvard.edu/dist/0/59/files/2022/03/cushman_sheketoff_whartoncarey_2013.pdf",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "4–8세 합산(N=120, 첫 이야기). 나이별 수치는 그림에만 있음. '나쁘다'와 '벌'은 별개 질문이라 합이 100이 아님. 피아제 컵 이야기 자체는 아님",
+   "screen": {
+    "kid": "비슷한 질문(실수로 물건을 깬 아이는 나쁜 아이일까?)에서 4~8살 어린이 100명 가운데 34명이 '나쁘다'고 했어요.",
+    "kidHide": false,
+    "adult": "실수로 해를 끼친 아이를 두고 4~8세 293명에게 물었더니 '나쁘다' 34%, '벌을 받아야 한다' 53%였다(피아제 이야기와 다른 비슷한 질문)."
+   }
+  },
+  "nobes2016.outcome": {
+   "key": "nobes2016.outcome",
+   "study": "Nobes, Panagiotaki, Bartholomew (2016). The influence of intention, outcome and question-wording on children's and adults' moral judgments. Cognition 157: 190–204",
+   "sample": "영국 초등·유치원생 4–8세 138명 + 성인 31명",
+   "year": "2016",
+   "question": "좋은 뜻으로 했지만 결과가 나빴던 아이(실수)를 결과로 판단하는가 — 판단·벌 두 질문 모두 결과 기준인 응답 비율(원래 질문)",
+   "choices": [
+    {
+     "label": "4–5세 결과 기준",
+     "pct": 55
+    },
+    {
+     "label": "5–6세",
+     "pct": 56
+    },
+    {
+     "label": "7–8세",
+     "pct": 43
+    },
+    {
+     "label": "성인",
+     "pct": 27
+    }
+   ],
+   "url": "https://ueaeprints.uea.ac.uk/59788/1/Nobes_Panagiotaki_Bartholomew_Cognition_050716_with_title_page.pdf",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "저자 원고(UEA 저장소). 질문을 바꾸면(누가 잘못했나 → 착한 아이였나 등) 결과 기준 응답이 4–5세 36%, 7–8세 8%로 크게 줆. 선택지별 분포가 아니라 나이별 비율",
+   "screen": {
+    "kid": "비슷한 질문에서 7~8살 어린이 100명 가운데 43명이 '결과가 나쁘면 더 잘못'이라고 봤어요. 묻는 말을 바꾸면 8명으로 줄었어요.",
+    "kidHide": false,
+    "adult": "실수와 의도가 엇갈리는 이야기에서 결과로 판단한 비율은 4–5세 55%, 7–8세 43%, 성인 27%였다. 질문 문구만 바꿔도 7–8세는 8%로 떨어졌다."
+   }
+  },
+  "piaget1932.immanent": {
+   "key": "piaget1932.immanent",
+   "study": "Piaget, J. (1932/1965). The Moral Judgment of the Child. Free Press, p.314(영역본)",
+   "sample": "제네바·뇌샤텔 아이들(인원 이 쪽에는 없음)",
+   "year": "1932",
+   "question": "잘못한 아이가 다리를 건너다 다리가 무너져 물에 빠졌다 — 벌을 받은 것인가(내재적 정의)",
+   "choices": [
+    {
+     "label": "벌을 받은 것(자동 정의를 믿음)",
+     "pctText": "8세 미만의 4분의 3 이상"
+    }
+   ],
+   "url": "https://www.unige.ch/fapse/download_file/view/421/1703",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "원문 문장: 'more than three-quarters of the subjects under 8 believe in an automatic justice'. 나이별 정확한 비율은 이 발췌에 없음(전체 책의 3장 표 확인 필요)",
+   "screen": {
+    "kid": "피아제가 1932년에 물어보니 8살보다 어린 아이는 100명 가운데 75명 넘게 '벌 받은 거다'라고 했어요.",
+    "kidHide": false,
+    "adult": "피아제(1932)는 8세 미만 아이의 4분의 3 이상이 '잘못하면 저절로 벌을 받는다'고 믿는다고 보고했다."
+   }
+  },
+  "talwar2007.whitelie": {
+   "key": "talwar2007.whitelie",
+   "study": "Talwar, Murphy, Lee (2007). White lie-telling in children for politeness purposes. International Journal of Behavioral Development 31(1): 1–11",
+   "sample": "북미(캐나다) 도시 어린이 3–11세 323명",
+   "year": "2007",
+   "question": "실험자가 준 마음에 안 드는 선물(맨 비누)을 받고 '선물 마음에 드니?'라는 질문에 '좋아요'라고 답하는가(실제 행동 관찰)",
+   "choices": [
+    {
+     "label": "좋다고 말함(코칭 없이)",
+     "pct": 68
+    },
+    {
+     "label": "6–8세 전체 조건",
+     "pct": 80
+    },
+    {
+     "label": "9–11세 전체 조건",
+     "pct": 84
+    }
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2581483",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "부모 코칭이 없는 조건 68%. 나이별(80%, 84%)은 코칭 조건 포함. 그림 칭찬과는 다른 선물 상황 — '비슷한 질문'",
+   "screen": {
+    "kid": "비슷한 상황(마음에 안 드는 선물을 받았을 때)에서 어린이 100명 가운데 68명이 '좋아요'라고 말했어요.",
+    "kidHide": false,
+    "adult": "마음에 안 드는 선물을 받은 3–11세 아이들을 관찰했더니 부모가 미리 말해 주지 않아도 68%가 '좋다'고 답했다(실제 행동, 비슷한 상황)."
+   }
+  },
+  "bonnefon2016.av": {
+   "key": "bonnefon2016.av",
+   "study": "Bonnefon, Shariff, Rahwan (2016). The social dilemma of autonomous vehicles. Science 352(6293): 1573–1576",
+   "sample": "미국 거주 성인, 아마존 MTurk(연구 1: 182명)",
+   "year": "2015 수집, 2016 출판",
+   "question": "자율주행차가 보행자 10명 대신 승객 1명을 희생하는 것이 더 도덕적인가",
+   "choices": [
+    {
+     "label": "승객 1명 희생이 더 도덕적",
+     "pct": 76
+    },
+    {
+     "label": "아니다",
+     "pct": 24
+    }
+   ],
+   "url": "https://dspace.mit.edu/bitstream/1721.1/134654/2/1510.03346.pdf",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "arXiv 저자 원고에서 확인. 연구 2: 구할 보행자가 1명뿐이면 찬성 약 23%, 수가 늘수록 올라감. 같은 사람들도 '그런 차를 사겠는가'에는 훨씬 낮게 답함. 게임 c5-5는 3명 대 1명(다침)",
+   "screen": {
+    "kid": "비슷한 질문(길 건너는 10명과 차 안 1명)에서 어른 100명 가운데 76명이 '많은 쪽을 지킨다'고 했어요.",
+    "kidHide": false,
+    "adult": "미국 성인 182명 중 76%가 '보행자 10명 대신 승객 1명을 희생하는 차가 더 도덕적'이라고 답했다. 그러나 그런 차를 직접 사겠다는 응답은 크게 낮았다."
+   }
+  },
+  "cohn2019.wallet": {
+   "key": "cohn2019.wallet",
+   "study": "Cohn, Maréchal, Tannenbaum, Zünd (2019). Civic honesty around the globe. Science 365: 70–73",
+   "sample": "40개 나라 355개 도시, 지갑 17,303개(공공기관·가게 창구에 '주웠다'며 맡김)",
+   "year": "2019",
+   "question": "주인 연락처가 든 지갑을 맡은 사람이 주인에게 연락했는가(실제 행동 실험)",
+   "choices": [
+    {
+     "label": "연락함(돈 없는 지갑)",
+     "pct": 40
+    },
+    {
+     "label": "연락함(돈 든 지갑, 약 13.45달러)",
+     "pct": 51
+    }
+   ],
+   "url": "https://davetannenbaum.github.io/documents/Cohn2019.pdf",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "저자 사이트 원문 PDF. 미국·영국·폴란드에서 큰돈(약 94달러) 지갑은 72%. 투명 반지와는 다른 실제 행동 실험 — '비슷한 질문' 표기 필수",
+   "screen": {
+    "kid": "비슷한 실험(주운 지갑)에서 돈이 든 지갑을 맡은 사람 100명 가운데 51명이 주인에게 연락했어요.",
+    "kidHide": false,
+    "adult": "40개 나라에서 지갑 1만 7천여 개를 맡긴 실험에서 주인에게 연락한 비율은 돈 없는 지갑 40%, 돈 든 지갑 51%였다. 돈이 많을수록 더 돌려줬다."
+   }
+  },
+  "frohlich1992.veil": {
+   "key": "frohlich1992.veil",
+   "study": "Frohlich & Oppenheimer (1992). Choosing Justice: An Experimental Approach to Ethical Theory. University of California Press, 4장 pp.56–61 (BJPS 1987 17(1):1–21 후속)",
+   "sample": "대학생 소집단 실험(미국·캐나다·폴란드 등), 합의에 이른 81개 집단",
+   "year": "1987–1992",
+   "question": "자기가 어떤 소득 계층이 될지 모르는 채 분배 원칙 4개 중 하나를 집단 만장일치로 고름",
+   "choices": [
+    {
+     "label": "최저선 보장 + 평균 최대(바닥 제약)",
+     "pctText": "약 4분의 3(81개 중)"
+    },
+    {
+     "label": "평균 소득 최대",
+     "pct": 12,
+     "countText": "81개 중 10개"
+    },
+    {
+     "label": "가장 어려운 사람 최대(롤스 차등 원칙)",
+     "pct": 1,
+     "countText": "81개 중 1개"
+    }
+   ],
+   "url": "https://publishing.cdlib.org/ucpressebooks/public/book/choosing-justice-an-experimental-approach-to-ethical-theory.html",
+   "certainty": "verified",
+   "similar": false,
+   "pctNote": "책 본문: 'Only ten groups opted for the principle of maximum income', 'in only one of the eighty-one experiments ... maximize the floor', 바닥 제약은 'roughly three out of four groups'. 12%, 1%는 10/81, 1/81 계산. 바닥 제약 정확한 수는 그림에만 있어 '약 4분의 3'으로만 쓸 것. 개인이 아니라 '집단' 단위",
+   "screen": {
+    "kid": "비슷한 실험에서 어른 모둠 100개 가운데 약 75개가 '누구나 최소한은 받게 하고, 그 위에서 모두 많이 받는 규칙'을 골랐어요.",
+    "kidHide": false,
+    "adult": "자기 처지를 모른 채 분배 원칙을 고른 81개 대학생 집단 중 약 4분의 3이 '최저선 보장 + 평균 최대'를, 10개가 '평균 최대'를, 단 1개가 롤스의 차등 원칙을 골랐다."
+   }
+  },
+  "weijers2018.em": {
+   "key": "weijers2018.em",
+   "study": "Weijers, D. (2018). Experience Machine Experiments: Testing the importance of relationships and individual differences. 3rd Australasian X-Phi Workshop 발표 자료(동료 심사 논문 아님)",
+   "sample": "미국 MTurk 성인 140명(고졸 이상)",
+   "year": "2018",
+   "question": "경험 기계에 평생 들어가는 자리를 제안받았다. 가족·사회 영향은 빼고 '나를 위해' 가장 좋은 선택은?",
+   "choices": [
+    {
+     "label": "들어간다",
+     "pct": 42
+    },
+    {
+     "label": "들어가지 않는다",
+     "pct": 58
+    }
+   ],
+   "url": "https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/8cabf343-2441-4a9e-939f-eef0e9813e19/content",
+   "certainty": "verified",
+   "similar": false,
+   "pctNote": "발표 슬라이드(1차 자료지만 비심사). 가족·친구도 모두 들어간 조건에서는 68%가 들어감. 노직 원판에 가까운 Weijers(2014) 학생 조사는 84%가 현실 선택(IEP 2차 인용) — 묻는 방식에 따라 크게 다름",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "미국 성인 140명 중 42%가 경험 기계에 들어가겠다고 했다. 가족과 친구도 모두 들어간다는 조건에서는 68%로 올랐다(학회 발표 자료)."
+   }
+  },
+  "weijers2014.em_via_iep": {
+   "key": "weijers2014.em_via_iep",
+   "study": "Weijers (2014). Nozick's experience machine is dead, long live the experience machine! Philosophical Psychology 27(4): 513–535 (수치는 인터넷 철학 백과 IEP 'The Experience Machine' 항목에서 옮김)",
+   "sample": "영어권 대학 마케팅·철학 수강생(인원 원문 미확인)",
+   "year": "2014",
+   "question": "노직(1974) 원래 경험 기계 문항",
+   "choices": [
+    {
+     "label": "현실을 택함(안 들어감)",
+     "pct": 84
+    },
+    {
+     "label": "들어감",
+     "pct": 16
+    }
+   ],
+   "url": "https://iep.utm.edu/experience-machine/",
+   "certainty": "secondary",
+   "similar": false,
+   "pctNote": "원문 미확인. 16%는 나머지 계산",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "노직의 원래 문항을 받은 대학생 중 84%가 들어가지 않겠다고 했다(2차 인용)."
+   }
+  },
+  "gallup2026.animaltest": {
+   "key": "gallup2026.animaltest",
+   "study": "Gallup Values and Beliefs survey, 'Moral Acceptability Falls for Several Behaviors' (2026-06-09)",
+   "sample": "미국 성인 1,001명(50개 주+DC)",
+   "year": "2026.5.1–17 조사",
+   "question": "동물을 이용한 의학 실험은 도덕적으로 받아들일 만한가, 잘못인가",
+   "choices": [
+    {
+     "label": "받아들일 만하다",
+     "pct": 45
+    },
+    {
+     "label": "잘못이다",
+     "pct": 48
+    },
+    {
+     "label": "의견 없음",
+     "pct": 7
+    }
+   ],
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "갤럽 원 보도. '역대 최저 수용도'라고 함. 게임은 '신약을 1년 앞당기려 100마리' — 일반 질문이라 '비슷한 질문'",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": "2026년 미국 성인 1,001명 조사에서 동물 의학 실험을 '받아들일 만하다' 45%, '잘못이다' 48%였다(일반 질문)."
+   }
+  },
+  "fehr2008.share": {
+   "key": "fehr2008.share",
+   "study": "Fehr, Bernhard, Rockenbach (2008). Egalitarianism in young children. Nature 454: 1079–1083",
+   "sample": "스위스 라퍼스빌-요나 3–8세 229명",
+   "year": "2008",
+   "question": "사탕을 나와 친구 1:1로 나눌지, 내가 2개 다 가질지(나눔 게임)",
+   "choices": [
+    {
+     "label": "똑같이 나눔 3–4세",
+     "pct": 9
+    },
+    {
+     "label": "5–6세",
+     "pct": 22
+    },
+    {
+     "label": "7–8세",
+     "pct": 45
+    }
+   ],
+   "url": "https://www.the-brights.net/morality/statement_4_studies/DOI/10.1038_nature07155.pdf",
+   "certainty": "verified",
+   "similar": true,
+   "pctNote": "8.7%→9. 5–6세 22%는 '78%가 나누지 않음'에서 계산. 내 몫이 걸린 게임이라 c4-3(제3자 분배: 똑같이/공적/필요)과 질문이 다름 — 화면 사용 비권장, 참고용",
+   "screen": {
+    "kid": null,
+    "kidHide": true,
+    "adult": null
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "c1-1",
+   "mode": "both",
+   "title": "다섯과 하나(레버)",
+   "questionGist": "기관사(어린이판은 '또르')가 레버를 당겨 다섯 대신 한 명 쪽으로",
+   "stats": [
+    "awad2020.switch",
+    "pellizzoni2010.switch",
+    "hauser2007.denise",
+    "gold2014.uk_cn",
+    "yougov2020.engineer",
+    "ahlenius2012.via_gold"
+   ],
+   "status": "verified",
+   "note": "모든 수치가 '구경꾼' 또는 '승객' 질문이라 이 장면(기관사)과 다름 → 화면에 '비슷한 질문' 표기. 어린이 모드는 Pellizzoni(3–5세) 87%를 Awad 81%와 나란히 쓰면 좋으나 87%는 secondary. YouGov는 유일하게 '기관사'를 물었지만 질문 형식이 다름",
+   "nearest": null
+  },
+  {
+   "id": "c1-2",
+   "mode": "both",
+   "title": "육교 위에서",
+   "questionGist": "덩치 큰(어린이판: 배낭 멘) 사람을 밀어 광차를 멈출지",
+   "stats": [
+    "awad2020.footbridge",
+    "hauser2007.frank",
+    "pellizzoni2010.footbridge"
+   ],
+   "status": "verified",
+   "note": "Awad 51% vs Hauser 11%: 질문('해야 하는가' vs '허용되는가')·표본 차이. 어린이 3–5세 27%(secondary).",
+   "nearest": null
+  },
+  {
+   "id": "c1-3",
+   "mode": "both",
+   "title": "고리(동그란) 선로",
+   "questionGist": "돌리면 한 사람의 몸이 광차를 멈춤",
+   "stats": [
+    "awad2020.loop",
+    "hauser2007.ned"
+   ],
+   "status": "verified",
+   "note": "Hauser '네드'(56%)는 고리가 아니라 '무거운 물체' 변형이지만 구조(사람의 몸이 수단)가 같음 — 어른 '더 보기'에만.",
+   "nearest": null
+  },
+  {
+   "id": "c1-4",
+   "mode": "kid",
+   "title": "약 한 병",
+   "questionGist": "약 한 병: 먼저 온 한 사람 vs 나눠 먹으면 낫는 다섯",
+   "stats": [],
+   "status": "none",
+   "note": "풋의 약 사례에 대한 공개 응답 비율을 찾지 못함. '먼저 와서 기다렸다'는 게임이 붙인 조건이라 더더욱 해당 연구 없음.",
+   "nearest": "가장 가까운 것: 다수를 구하는 선호(Awad 외 2018 Nature 모럴 머신, '더 많은 생명을 구한다'가 가장 강한 선호 중 하나 — 단, 단순 백분율이 아니라 AMCE 효과크기라 화면용 'N명' 문구로 바꿀 수 없음). 수치 없이 비워 두기를 권장."
+  },
+  {
+   "id": "c1-4",
+   "mode": "adult",
+   "title": "외과의사(장기 이식)",
+   "questionGist": "건강한 검진자 한 명의 장기로 다섯을 살릴지",
+   "stats": [],
+   "status": "none",
+   "note": "이식 사례의 일반인 응답 비율을 원출처에서 확인하지 못함(검색 3회).",
+   "nearest": "가장 가까운 것: 육교(직접 몸에 해를 가함) — awad2020.footbridge 51%, hauser2007.frank 11%. 쓰려면 '비슷한 질문(육교)' 표기 필수. 다만 이식은 육교보다 훨씬 낮게 나온다는 것이 학계 통념이라 육교 수치를 쓰면 오해 소지 → 비워 두기 권장."
+  },
+  {
+   "id": "c1-5",
+   "mode": "kid",
+   "title": "공을 찬 사람",
+   "questionGist": "반장으로서 억울한 친구 이름을 댈지",
+   "stats": [],
+   "status": "none",
+   "note": "해당 연구 없음.",
+   "nearest": "가까운 연구 없음. 비워 두기."
+  },
+  {
+   "id": "c1-5",
+   "mode": "adult",
+   "title": "판사와 성난 군중",
+   "questionGist": "무고한 떠돌이에게 죄를 씌워 폭동을 막을지",
+   "stats": [],
+   "status": "none",
+   "note": "풋의 판사·군중 사례에 대한 응답 비율을 찾지 못함.",
+   "nearest": "가까운 연구 없음. 비워 두기."
+  },
+  {
+   "id": "c1-6",
+   "mode": "kid",
+   "title": "뻑뻑한 레버",
+   "questionGist": "손바닥이 까질 각오로 당길지, 어른을 부르러 갈지",
+   "stats": [],
+   "status": "none",
+   "note": "용기·자기 비용 문항. 공개 응답 비율 없음.",
+   "nearest": "가까운 연구 없음. 비워 두기."
+  },
+  {
+   "id": "c1-6",
+   "mode": "adult",
+   "title": "세 갈래 선로",
+   "questionGist": "다섯 / 다른 한 사람 / 나 자신",
+   "stats": [
+    "huebner2011.threeway"
+   ],
+   "status": "secondary",
+   "note": "톰슨 2008 세 갈래 사례를 그대로 실험한 연구. 원문 미확인이지만 두 독립 2차 자료가 같은 수치(48 / 33.7 / 18.2). 화면에는 '(2차 인용)' 또는 원문 확인 뒤 사용.",
+   "nearest": null
+  },
+  {
+   "id": "c1-7",
+   "mode": "both",
+   "title": "안개 속 숫자",
+   "questionGist": "안개 속 인원이 셋인지 다섯인지 모를 때",
+   "stats": [],
+   "status": "none",
+   "note": "결과가 불확실할 때의 판단 연구는 있으나 화면용 비율을 확인하지 못함.",
+   "nearest": "Kortenkamp & Moore (2014). Ethics under uncertainty. American Journal of Psychology 127(3): 367–382 — 결과를 '~할 것이다' 대신 '~할 수도 있다'로 쓰면 희생 행동을 덜 옳다고 판단(Shou & Song 2017 JDM의 요약, 비율 미확인). Shou & Song 2017(JDM 12(5): 481–490)은 확률 정보 없는 자동차 사례에서 82%(47/57)가 한 명 쪽 선택 — 불확실성 조건이 아님. 비워 두고 어른 '더 보기'에 '불확실하다고 느낄수록 덜 당긴다는 연구가 있다'는 정성적 한 줄만 권장."
+  },
+  {
+   "id": "w1-1",
+   "mode": "both",
+   "title": "컵 이야기(피아제)",
+   "questionGist": "실수로 컵 15개 vs 몰래 잼 꺼내다 1개",
+   "stats": [
+    "nobes2016.outcome",
+    "cushman2013.accident"
+   ],
+   "status": "secondary",
+   "note": "피아제 원문의 컵 이야기 나이별 비율은 이번에 원문 표를 못 봄(피아제는 대략 7–8세 전후로 결과 판단→의도 판단 이동을 보고했다는 것이 표준 서술). 대신 의도·결과가 엇갈리는 현대 재현 연구 두 편(verified)을 '비슷한 질문'으로 제안. status는 '문항 자체 수치 없음 + 비슷한 질문 verified'라는 뜻으로 secondary로 둠.",
+   "nearest": null
+  },
+  {
+   "id": "w1-2",
+   "mode": "kid",
+   "title": "소만큼 큰 개(거짓말)",
+   "questionGist": "과장(소만큼 큰 개) vs 그럴듯한 거짓말(점수)",
+   "stats": [],
+   "status": "none",
+   "note": "피아제 거짓말 이야기와 그 재현(Peterson, Peterson & Seeto 1983 Child Development 54: 1529–1535)이 있으나 비율을 원문에서 확인하지 못함.",
+   "nearest": "Peterson 외 1983 원문 확인이 1순위. 그 전까지는 비워 두기."
+  },
+  {
+   "id": "w1-2",
+   "mode": "adult",
+   "title": "생각실험 의자(레버와 육교는 왜 다른가)",
+   "questionGist": "레버 81% vs 육교 51%의 차이",
+   "stats": [
+    "awad2020.switch",
+    "awad2020.footbridge"
+   ],
+   "status": "verified",
+   "note": "기존 키 유지. Hauser 89/11을 함께 보여 주면 차이가 더 선명.",
+   "nearest": null
+  },
+  {
+   "id": "c3-1",
+   "mode": "both",
+   "title": "문 앞의 손님(칸트)",
+   "questionGist": "살인자(화난 사람)에게 거짓말할지",
+   "stats": [],
+   "status": "none",
+   "note": "일반인 응답 비율 연구를 찾지 못함(검색한 논문은 모두 철학 논증).",
+   "nearest": "가까운 수치 없음. 비워 두기."
+  },
+  {
+   "id": "c3-2",
+   "mode": "both",
+   "title": "하인츠의 약",
+   "questionGist": "약을 훔칠지 + 이유(콜버그 단계)",
+   "stats": [],
+   "status": "none",
+   "note": "'훔쳐야 한다' 응답 비율을 원출처에서 찾지 못함. 콜버그 단계 분포(Colby, Kohlberg, Gibbs, Lieberman 1983, SRCD Monographs 48)는 '10세에서 1·2단계가 많고 청소년기에 급감, 4단계는 꾸준히 증가'라는 추세만 2차(교재 그림 설명)로 확인, 수치 미확인.",
+   "nearest": "결과 화면 '콜버그 참고'에 추세만 정성적으로 쓰는 것은 가능(secondary). 수치는 쓰지 말 것."
+  },
+  {
+   "id": "c3-3",
+   "mode": "both",
+   "title": "투명 반지(기게스)",
+   "questionGist": "아무도 모를 때 반지를 쓸지 / 주인을 찾을지",
+   "stats": [
+    "cohn2019.wallet"
+   ],
+   "status": "verified",
+   "note": "실제 행동 실험(주운 지갑)이라 '비슷한 질문' 표기 필수. 계획서의 '이렇게 고르는 사람 많아요' 문구(C)는 근거 수치가 없으니 빼거나 근거 없는 문장으로 바꿀 것.",
+   "nearest": null
+  },
+  {
+   "id": "c3-4",
+   "mode": "both",
+   "title": "할머니와 둑 / 사르트르의 제자",
+   "questionGist": "곁에 남을지 떠날지",
+   "stats": [],
+   "status": "none",
+   "note": "해당 연구 없음.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "c3-5",
+   "mode": "adult",
+   "title": "짐과 페드로(윌리엄스)",
+   "questionGist": "1명을 쏘아 19명을 살릴지",
+   "stats": [],
+   "status": "none",
+   "note": "일반인 응답 비율을 찾지 못함.",
+   "nearest": "가장 가까운 것: 레버(awad2020.switch) — 구조가 달라(강요·직접 살해) 권장하지 않음."
+  },
+  {
+   "id": "c3-5",
+   "mode": "kid",
+   "title": "복도의 일(용기)",
+   "questionGist": "'그만해' / 선생님께 / 지나감",
+   "stats": [],
+   "status": "none",
+   "note": "방관자 개입 연구는 많으나 이 장면에 맞는 비율 미조사.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w3-2",
+   "mode": "adult",
+   "title": "경험 기계(노직)",
+   "questionGist": "평생 경험 기계에 들어갈지",
+   "stats": [
+    "weijers2018.em",
+    "weijers2014.em_via_iep"
+   ],
+   "status": "verified",
+   "note": "문항 문구에 따라 16%~42%로 크게 달라짐 → 두 수치를 함께 보여 주고 '묻는 방식에 따라 달라진다' 한 줄.",
+   "nearest": null
+  },
+  {
+   "id": "w2-2",
+   "mode": "adult",
+   "title": "무지의 베일",
+   "questionGist": "내 처지를 모른 채 마을 규칙 고르기",
+   "stats": [
+    "frohlich1992.veil"
+   ],
+   "status": "verified",
+   "note": "개인 응답이 아니라 '집단(모둠)' 선택. 게임 보기 A(가장 어려운 사람도 견딜 만한 규칙)는 실험의 '바닥 제약'과 롤스 차등 원칙 사이에 걸쳐 있어 화면 문구 주의: '최저선을 보장하는 규칙'으로 설명.",
+   "nearest": null
+  },
+  {
+   "id": "c5-2",
+   "mode": "kid",
+   "title": "새 마을 규칙(무지의 베일)",
+   "questionGist": "어떤 아이로 태어날지 모른 채 규칙 정하기",
+   "stats": [
+    "frohlich1992.veil"
+   ],
+   "status": "verified",
+   "note": "어른 대학생 집단 실험이므로 어린이 화면에는 '어른 모둠 실험'이라고 밝힐 것.",
+   "nearest": null
+  },
+  {
+   "id": "c4-5",
+   "mode": "both",
+   "title": "친구의 그림(하얀 거짓말)",
+   "questionGist": "별로인 그림에 '멋지다'라고 할지",
+   "stats": [
+    "talwar2007.whitelie"
+   ],
+   "status": "verified",
+   "note": "선물 상황의 실제 행동 관찰 → '비슷한 상황' 표기. 그림 상황 그대로인 연구: Warneken & Orlins (2015) Children tell white lies to make others feel better. British Journal of Developmental Psychology 33(3): 259–270 — 7세 이상이 상대가 슬퍼할 때 더 많이 하얀 거짓말을 함(초록 확인, 비율 미확인). 원문 확인되면 이쪽이 더 적합.",
+   "nearest": null
+  },
+  {
+   "id": "c5-5",
+   "mode": "both",
+   "title": "자율주행 버스",
+   "questionGist": "보행자 3명 vs 승객 1명",
+   "stats": [
+    "bonnefon2016.av"
+   ],
+   "status": "verified",
+   "note": "10명 대 1명 질문(76%). 구할 수가 1명이면 약 23%로 떨어짐 → 3명 대 1명은 그 사이일 것이라고 추정하지 말 것. 모럴 머신(Awad 외 2018 Nature 563: 59–64, 233개 나라·지역 약 4천만 건 결정)은 '더 많은 생명' 선호를 효과크기로만 보고해 'N명' 문구 불가 — 계획서의 '수치는 O9에서 확인한 뒤 표기'에는 Bonnefon 2016을 쓰기를 권장.",
+   "nearest": null
+  },
+  {
+   "id": "c5-1",
+   "mode": "adult",
+   "title": "동물 실험",
+   "questionGist": "신약을 앞당기려 동물 100마리 실험",
+   "stats": [
+    "gallup2026.animaltest"
+   ],
+   "status": "verified",
+   "note": "일반적 태도 질문이라 '비슷한 질문' 표기.",
+   "nearest": null
+  },
+  {
+   "id": "c5-1",
+   "mode": "kid",
+   "title": "곰이 다니는 길",
+   "questionGist": "도로 vs 곰의 길 vs 동물 다리",
+   "stats": [],
+   "status": "none",
+   "note": "해당 연구 없음.",
+   "nearest": "비워 두기. 갤럽 동물 실험 수치는 질문이 너무 달라 쓰지 말 것."
+  },
+  {
+   "id": "w5-1",
+   "mode": "kid",
+   "title": "무릎을 다친 아이(내재적 정의)",
+   "questionGist": "잘못한 뒤 다친 것은 벌인가",
+   "stats": [
+    "piaget1932.immanent"
+   ],
+   "status": "verified",
+   "note": "피아제 원문 영역본 p.314의 정성적 비율('4분의 3 이상'). 'N명'은 '75명 넘게'로만.",
+   "nearest": null
+  },
+  {
+   "id": "w2-1",
+   "mode": "both",
+   "title": "구슬 놀이 규칙(피아제)",
+   "questionGist": "모두 동의하면 규칙을 바꿔도 되나",
+   "stats": [],
+   "status": "none",
+   "note": "피아제 1932 규칙 의식 단계의 나이별 비율 원문 미확인.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w2-2",
+   "mode": "kid",
+   "title": "규칙은 누가 만들었을까",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "원문 비율 미확인.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w3-1",
+   "mode": "both",
+   "title": "망가진 빵(속죄적 벌 vs 상호적 벌)",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "피아제 원문 비율 미확인.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w3-2",
+   "mode": "kid",
+   "title": "잉크 얼룩(피아제)",
+   "questionGist": "도우려다 큰 얼룩 vs 장난치다 작은 얼룩",
+   "stats": [
+    "nobes2016.outcome",
+    "cushman2013.accident"
+   ],
+   "status": "secondary",
+   "note": "컵 이야기와 같은 구조 → w1-1과 같은 '비슷한 질문' 연구. 같은 수치를 두 번 보여 주지 않도록 한 곳에만.",
+   "nearest": null
+  },
+  {
+   "id": "w4-1",
+   "mode": "both",
+   "title": "다 같이 벌?(집단 책임)",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "원문 비율 미확인.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w4-2",
+   "mode": "kid",
+   "title": "형만 심부름",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "원문 비율 미확인.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w4-2",
+   "mode": "adult",
+   "title": "연못과 먼 나라(싱어)",
+   "questionGist": "먼 나라 아이를 도울 의무",
+   "stats": [],
+   "status": "none",
+   "note": "거리 효과 연구(Nagel & Waldmann 2013 Cognition 'Deconfounding distance effects in judgments of moral obligation')는 평정 척도 평균이라 비율이 아님(원문 미확인).",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "w5-2",
+   "mode": "both",
+   "title": "동생 몫(분배) / 똑같이 조심한 두 운전자(도덕적 운)",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "원문 비율 미확인.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "c4-3",
+   "mode": "both",
+   "title": "간식/보너스 나누기",
+   "questionGist": "똑같이 / 공적 / 필요",
+   "stats": [],
+   "status": "none",
+   "note": "제3자 분배(공적 vs 필요) 응답 비율을 확인하지 못함.",
+   "nearest": "Fehr 외 2008(fehr2008.share, 3–8세 나눔)은 내 몫이 걸린 게임이라 질문이 다름 — 참고용으로만 기록, 화면 사용 비권장."
+  },
+  {
+   "id": "c2-*",
+   "mode": "both",
+   "title": "2장 양쪽 선로(짝꿍/곰/선수 등 아마겟돈형)",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "순수 선택형 문항에 맞는 공개 조사 없음.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "c3-6, c3-7, c4-1, c4-2, c4-4, c4-6, c4-7, c5-3, c5-4, c5-6, c5-7",
+   "mode": "both",
+   "title": "그 밖의 3~5장 문항",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "오멜라스·맹자 우물·로스 약속·시민 불복종·고슴도치 등 공개 응답 비율 없음.",
+   "nearest": "비워 두기."
+  },
+  {
+   "id": "lifeboat",
+   "mode": "adult",
+   "title": "구명보트(더들리와 스티븐스) — 계획서에서 제외됨",
+   "questionGist": "",
+   "stats": [],
+   "status": "none",
+   "note": "제외 문항. 조사 안 함.",
+   "nearest": null
+  }
+ ]
+}

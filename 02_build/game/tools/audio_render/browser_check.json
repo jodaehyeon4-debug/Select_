@@ -1,0 +1,80 @@
+{
+ "decode": {
+  "title": {
+   "length": 2514743,
+   "sr": 32000,
+   "duration": 78.58571875,
+   "ch": 2
+  },
+  "station": {
+   "length": 2057600,
+   "sr": 32000,
+   "duration": 64.3,
+   "ch": 2
+  },
+  "field_ch1": {
+   "length": 1641600,
+   "sr": 32000,
+   "duration": 51.3,
+   "ch": 2
+  },
+  "tension": {
+   "length": 1641600,
+   "sr": 32000,
+   "duration": 51.3,
+   "ch": 1
+  },
+  "calm": {
+   "length": 1177600,
+   "sr": 32000,
+   "duration": 36.8,
+   "ch": 2
+  },
+  "_sfx": {
+   "lever": 0.402,
+   "clack": 0.452,
+   "brake": 0.752,
+   "whoosh": 0.902,
+   "cursor": 0.072,
+   "confirm": 0.902,
+   "page": 0.302,
+   "stamp": 0.322
+  }
+ },
+ "api": {
+  "beforeUnlock": {
+   "ready": false,
+   "cur": null
+  },
+  "pendingBeforeGesture": null,
+  "afterGesture": {
+   "ready": true,
+   "cur": "title",
+   "state": "running",
+   "sr": 32000
+  },
+  "field": {
+   "cur": "field_ch1",
+   "pos": 1.4
+  },
+  "volume": {
+   "music": 0.5,
+   "sfx": 1,
+   "muted": false
+  },
+  "stored": "{\"music\":0.5,\"sfx\":1,\"muted\":false}",
+  "afterSwitches": "field_ch1",
+  "afterStop": null,
+  "sfxButtons": 8,
+  "errors": [],
+  "noAudioContext": {
+   "unlock": false,
+   "cur": null
+  },
+  "noAudioContextErrors": [],
+  "badData": {
+   "cur": null,
+   "errors": []
+  }
+ }
+}

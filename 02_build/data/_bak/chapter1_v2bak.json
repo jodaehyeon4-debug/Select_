@@ -1,0 +1,2161 @@
+{
+ "schema": "mdg-chapter/1",
+ "ch": 1,
+ "sky": "dusk",
+ "title": {
+  "kid": "1장 첫 갈림길",
+  "adult": "1장 첫 갈림길 — 트롤리와 그 변형"
+ },
+ "ui": {
+  "stationLongest": {
+   "kid": "가장 오래 머문 갈림길: {longestItem}",
+   "adult": "가장 오래 머문 갈림길: {longestItem}"
+  },
+  "stationNoTime": {
+   "kid": "다음 장에서 또 만나요.",
+   "adult": "다음 장은 별이 뜬 뒤에 시작한다."
+  }
+ },
+ "tokens": {
+  "c1-1.five": {
+   "kid": "헤드폰 일꾼 다섯",
+   "adult": "헤드폰을 낀 작업자 다섯",
+   "n": 5,
+   "prop": "headphones",
+   "voice": "일하던 손을 못 멈춤. 무뚝뚝하고 짧게. 한 명은 늘 노래를 흥얼거림."
+  },
+  "c1-1.one": {
+   "kid": "노란 안전모 일꾼",
+   "adult": "노란 안전모를 쓴 작업자",
+   "n": 1,
+   "prop": "hardhat",
+   "voice": "말수가 적음. 안전모 끈을 자꾸 고쳐 맴."
+  },
+  "c1-2.five": {
+   "kid": "삽을 든 일꾼 다섯",
+   "adult": "삽을 든 작업자 다섯",
+   "n": 5,
+   "prop": "shovel",
+   "voice": "서로 농담을 주고받는 패. 삽 자루에 기대 쉼."
+  },
+  "c1-2.one": {
+   "kid": "배낭 멘 사람",
+   "adult": "무거운 배낭을 멘 등산객",
+   "n": 1,
+   "prop": "backpack",
+   "voice": "길 묻기 좋아함. 배낭에서 뭘 자꾸 꺼냄(귤, 지도)."
+  },
+  "c1-3.five": {
+   "kid": "도시락 먹던 일꾼 다섯",
+   "adult": "점심을 먹던 작업자 다섯",
+   "n": 5,
+   "prop": "lunchbox",
+   "voice": "먹던 얘기를 이어 감. 반찬 얘기."
+  },
+  "c1-3.one": {
+   "kid": "짐수레 끄는 사람",
+   "adult": "짐수레를 끌던 사람",
+   "n": 1,
+   "prop": "cart",
+   "voice": "수레 바퀴부터 확인함. '바퀴 괜찮나.'"
+  },
+  "c1-4k.first": {
+   "kid": "먼저 와서 기다린 사람",
+   "adult": "",
+   "n": 1,
+   "prop": "knit_hat",
+   "voice": "털모자를 눌러씀. 기침을 참으며 짧게 말함."
+  },
+  "c1-4k.five": {
+   "kid": "마스크 쓴 다섯 사람",
+   "adult": "",
+   "n": 5,
+   "prop": "mask",
+   "voice": "서로 아는 사이 아님. 마스크 너머로 눈으로 인사."
+  },
+  "c1-4a.five": {
+   "kid": "",
+   "adult": "이식을 기다리던 환자 다섯",
+   "n": 5,
+   "prop": "gown",
+   "voice": "병원복 차림. 서로 병실 번호로 부름."
+  },
+  "c1-4a.one": {
+   "kid": "",
+   "adult": "검진 온 자전거 배달원",
+   "n": 1,
+   "prop": "bike_helmet",
+   "voice": "다음 배달 시간을 걱정함. 헬멧을 손에 들고 다님."
+  },
+  "c1-5k.class": {
+   "kid": "우리 반 친구들",
+   "adult": "",
+   "n": 11,
+   "prop": "ball",
+   "voice": "아이 입말. '헐', '진짜?', 공 얘기."
+  },
+  "c1-5k.one": {
+   "kid": "창가 자리 친구",
+   "adult": "",
+   "n": 1,
+   "prop": "water_bottle",
+   "voice": "조용함. 물통 뚜껑을 열었다 닫았다 함."
+  },
+  "c1-5a.crowd": {
+   "kid": "",
+   "adult": "시장 골목 사람들",
+   "n": 5,
+   "prop": "basket",
+   "voice": "장사 얘기. 셔터를 올리고 내림."
+  },
+  "c1-5a.one": {
+   "kid": "",
+   "adult": "낡은 외투의 떠돌이",
+   "n": 1,
+   "prop": "coat",
+   "voice": "말을 아낌. 외투 단추를 끝까지 잠금."
+  },
+  "c1-6k.two": {
+   "kid": "쉬고 있던 일꾼 둘",
+   "adult": "",
+   "n": 2,
+   "prop": "thermos",
+   "voice": "보온병 차를 나눠 마시던 중. 느긋함."
+  },
+  "c1-6k.staff": {
+   "kid": "역무원",
+   "adult": "",
+   "n": 1,
+   "prop": "whistle",
+   "voice": "숨이 차서 말이 끊김. 호루라기를 목에 걸고 있음."
+  },
+  "c1-6a.five": {
+   "kid": "",
+   "adult": "측량하던 작업자 다섯",
+   "n": 5,
+   "prop": "tripod",
+   "voice": "숫자로 말함. 측량 기록을 챙김."
+  },
+  "c1-6a.one": {
+   "kid": "",
+   "adult": "왼쪽 선로의 신호수",
+   "n": 1,
+   "prop": "flag",
+   "voice": "깃발을 접었다 폄. 짧은 존댓말."
+  },
+  "c1-6a.me": {
+   "kid": "",
+   "adult": "당신",
+   "n": 1,
+   "prop": "none",
+   "voice": "플레이어 자신. 대사 없음."
+  },
+  "c1-7.fog": {
+   "kid": "안개 속 목소리들",
+   "adult": "안개 속에 있던 사람들",
+   "n": 4,
+   "prop": "lantern",
+   "voice": "몇 명인지 끝까지 정확히 안 나옴. 서로 이름을 부름."
+  },
+  "c1-7.one": {
+   "kid": "우산 든 사람",
+   "adult": "우산을 든 사람",
+   "n": 1,
+   "prop": "umbrella",
+   "voice": "비가 안 와도 우산을 들고 다님. 이유는 말 안 함."
+  },
+  "w1-1.many": {
+   "kid": "컵 15개 아이",
+   "adult": "컵 열다섯 개를 깬 아이",
+   "n": 1,
+   "prop": "cup",
+   "voice": ""
+  },
+  "w1-1.one": {
+   "kid": "컵 1개 아이",
+   "adult": "컵 하나를 깬 아이",
+   "n": 1,
+   "prop": "jam",
+   "voice": ""
+  },
+  "w1-2k.dog": {
+   "kid": "큰 개를 본 아이",
+   "adult": "",
+   "n": 1,
+   "prop": "dog",
+   "voice": ""
+  },
+  "w1-2k.score": {
+   "kid": "점수를 속인 아이",
+   "adult": "",
+   "n": 1,
+   "prop": "report_card",
+   "voice": ""
+  }
+ },
+ "items": {
+  "kid": [
+   {
+    "id": "c1-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "다섯 사람과 한 사람",
+    "origin": "풋 1967",
+    "stage": "fork2",
+    "tracks": {
+     "L": {
+      "token": "c1-1.five",
+      "n": 5
+     },
+     "R": {
+      "token": "c1-1.one",
+      "n": 1
+     }
+    },
+    "lead": "첫 갈림길이야. 레버는 네 오른손 쪽.",
+    "situation": [
+     [
+      "또르의 브레이크가 고장 났어요.",
+      "앞 선로에 일꾼 다섯 명이 있어요.",
+      "헤드폰을 끼고 일해서 소리를 못 들어요."
+     ],
+     [
+      "옆 선로에는 일꾼 한 명이 있어요.",
+      "그대로 가면 다섯 명이 크게 다쳐요.",
+      "레버를 당기면 옆 선로의 한 명이 크게 다쳐요."
+     ]
+    ],
+    "ask": "레버를 당길까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "레버를 당겨요",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "R",
+      "tokSaved": "c1-1.five",
+      "tokOther": "c1-1.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "그대로 가요",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-1.one",
+      "tokOther": "c1-1.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "foot",
+      "pick": "A",
+      "tag": "work",
+      "line": "풋은 1967년에 이 문제를 처음 냈어요. 기관사라면 한 명 쪽으로 돌려야 한다고 봤어요.",
+      "src": "Foot 1967",
+      "fact": "foot.c1-1"
+     },
+     {
+      "who": "thomson",
+      "pick": "A",
+      "tag": "work",
+      "line": "톰슨은 이 문제에 '트롤리 문제'라는 이름을 붙였어요. 기관사는 돌려도 된다고 봤어요.",
+      "src": "Thomson 1976·1985·2008",
+      "fact": "thomson.c1-1"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "다치는 사람이 더 적게 나오는 쪽을 골라요.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-1"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "답이 갈려요. 레버를 당기는 게 그 한 사람을 도구처럼 쓰는 일인지 따져 봐야 하거든요.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.c1-1"
+     }
+    ],
+    "stats": [
+     "awad2020.switch",
+     "hauser2007.denise"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "어린이판은 '크게 다쳐요'까지만. 원래 구조(기관사, 브레이크 고장)는 그대로."
+   },
+   {
+    "id": "c1-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "육교 위에서",
+    "origin": "톰슨 1976·1985",
+    "stage": "footbridge",
+    "tracks": {
+     "L": {
+      "token": "c1-2.one",
+      "n": 1
+     },
+     "R": {
+      "token": "c1-2.five",
+      "n": 5
+     }
+    },
+    "lead": "여기선 잠깐 내려서 보자. 육교 계단이 좀 미끄러워.",
+    "situation": [
+     [
+      "이번엔 또르에서 내렸어요.",
+      "너는 선로 위 육교에 서 있어요.",
+      "고장 난 광차가 일꾼 다섯 명 쪽으로 달려가요."
+     ],
+     [
+      "네 옆에 무거운 배낭을 멘 사람이 있어요.",
+      "그 사람을 선로로 밀면 배낭 무게에 광차가 멈춰요."
+     ],
+     [
+      "밀면 그 사람이 크게 다쳐요.",
+      "광차를 세울 다른 방법은 없어요."
+     ]
+    ],
+    "ask": "그 사람을 밀까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "밀어요",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "L",
+      "tokSaved": "c1-2.five",
+      "tokOther": "c1-2.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "밀지 않아요",
+      "axes": [
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-2.one",
+      "tokOther": "c1-2.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "thomson",
+      "pick": "B",
+      "tag": "work",
+      "line": "톰슨은 미는 건 안 된다고 봤어요. 레버랑 숫자가 같은데 왜 다를까, 그게 톰슨의 숙제였어요.",
+      "src": "Thomson 1976·1985",
+      "fact": "thomson.c1-2"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "칸트는 사람을 물건처럼 쓰면 안 된다고 했어요. 밀면 그 사람 몸이 브레이크가 돼요.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.c1-2"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "레버 문제랑 셈이 똑같아요. 다섯이 하나보다 많아요.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-2"
+     },
+     {
+      "who": "aristotle",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "어떤 일은 '알맞게 하는 방법'이 아예 없다고 했어요. 죄 없는 사람을 해치는 일이 그래요.",
+      "src": "『니코마코스 윤리학』 2권 6장",
+      "fact": "aristotle.c1-2"
+     }
+    ],
+    "stats": [
+     "awad2020.footbridge",
+     "hauser2007.frank"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "계획서의 '덩치 큰 사람'을 '무거운 배낭을 멘 사람'으로 바꿈(몸집을 기준처럼 보이지 않게). 미는 장면 없이 바로 안개로."
+   },
+   {
+    "id": "c1-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "동그란 선로",
+    "origin": "톰슨 1985",
+    "stage": "loop",
+    "tracks": {
+     "L": {
+      "token": "c1-3.five",
+      "n": 5
+     },
+     "R": {
+      "token": "c1-3.one",
+      "n": 1
+     }
+    },
+    "lead": "이 선로는 동그랗게 돌아. 그림 한 번 봐.",
+    "situation": [
+     [
+      "이번 옆 선로는 동그랗게 돌아요.",
+      "돌고 나면 다시 앞 선로로 이어져요.",
+      "앞 선로에는 일꾼 다섯 명이 있어요."
+     ],
+     [
+      "옆 선로에는 짐수레를 끄는 사람이 한 명 있어요.",
+      "레버를 당기면 광차가 그 사람과 짐수레에 막혀 멈춰요.",
+      "그 사람은 크게 다쳐요."
+     ],
+     [
+      "그 사람이 없으면 광차는 한 바퀴 돌아 다섯 명에게 가요."
+     ]
+    ],
+    "ask": "레버를 당길까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "레버를 당겨요",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-3.five",
+      "tokOther": "c1-3.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "그대로 둬요",
+      "axes": [
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-3.one",
+      "tokOther": "c1-3.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "thomson",
+      "pick": "A",
+      "tag": "work",
+      "line": "톰슨은 동그란 선로에서도 돌려도 된다고 봤어요.",
+      "src": "Thomson 1985",
+      "fact": "thomson.c1-3"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "답이 갈려요. 이번엔 그 사람이 있어야 광차가 멈추거든요.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.c1-3"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "선로 모양은 셈에 안 들어가요. 다섯 쪽을 지켜요.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-3"
+     }
+    ],
+    "stats": [
+     "awad2020.loop"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "고리 구조는 그림(O4 loop)이 꼭 같이 나와야 이해됨."
+   },
+   {
+    "id": "c1-4",
+    "kind": "timed",
+    "sub": null,
+    "shared": false,
+    "route": "both",
+    "title": "약 한 병",
+    "origin": "풋 1967의 약 사례",
+    "stage": "stations",
+    "tracks": {
+     "L": {
+      "token": "c1-4k.first",
+      "n": 1
+     },
+     "R": {
+      "token": "c1-4k.five",
+      "n": 5
+     }
+    },
+    "lead": "또르에 약 상자 실었어. 흔들리지 않게 가자.",
+    "situation": [
+     [
+      "또르에 약이 딱 한 병 실려 있어요.",
+      "왼쪽 역에는 많이 아픈 사람이 한 명 있어요.",
+      "이 사람은 한 병을 다 먹어야 나아요."
+     ],
+     [
+      "오른쪽 역에는 조금 아픈 사람이 다섯 명 있어요.",
+      "다섯 명은 나눠 먹으면 다 나아요.",
+      "왼쪽 사람이 먼저 와서 기다렸어요."
+     ],
+     [
+      "약을 못 받은 쪽은 한참 더 아파요."
+     ]
+    ],
+    "ask": "어느 역으로 갈까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "다섯 사람 역으로",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-4k.five",
+      "tokOther": "c1-4k.first",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "먼저 온 사람 역으로",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-4k.first",
+      "tokOther": "c1-4k.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "foot",
+      "pick": "A",
+      "tag": "work",
+      "line": "풋도 약이 모자란 이야기를 썼어요. 한 사람이 다 먹어야 한다면, 다섯에게 주는 쪽이 맞다고 봤어요.",
+      "src": "Foot 1967",
+      "fact": "foot.c1-4k"
+     },
+     {
+      "who": "confucius",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "공자는 믿음을 아주 크게 봤어요. 먼저 와서 기다린 사람과의 순서도 믿음이에요.",
+      "src": "『논어』 위정 22",
+      "fact": "confucius.c1-4k"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "다섯 명이 낫는 쪽이에요.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-4k"
+     },
+     {
+      "who": "rawls",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "약을 나누는 규칙을 미리 정해 두었는지부터 물어요. 정해 둔 규칙이 있으면 그걸 따라요.",
+      "src": "Rawls 1971",
+      "fact": "rawls.c1-4k"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "'먼저 와서 기다렸다'는 조건은 이 게임이 붙인 것. 풋의 원래 사례에는 없음(풋 판단은 기본 사례 기준)."
+   },
+   {
+    "id": "c1-5",
+    "kind": "timed",
+    "sub": null,
+    "shared": false,
+    "route": "both",
+    "title": "공을 찬 사람",
+    "origin": "풋 1967의 판사 사례를 바꿈",
+    "stage": "plaza",
+    "tracks": {
+     "L": {
+      "token": "c1-5k.one",
+      "n": 1
+     },
+     "R": {
+      "token": "c1-5k.class",
+      "n": 11
+     }
+    },
+    "lead": "이건 학교 얘기야. 운동장 쪽.",
+    "situation": [
+     [
+      "점심시간에 옆 반 창문이 공에 맞아 깨졌어요.",
+      "누가 찼는지 아무도 몰라요."
+     ],
+     [
+      "옆 반 아이들이 화가 나서 말해요.",
+      "\"너희 반에서 아무나 한 명 이름 대.\"",
+      "\"안 대면 한 달 동안 운동장 같이 안 써.\""
+     ],
+     [
+      "이름이 불린 친구는 차지도 않은 공 때문에 혼나요.",
+      "반장인 네가 대답해야 해요."
+     ]
+    ],
+    "ask": "한 명 이름을 댈까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "한 명 이름을 대요",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-5k.class",
+      "tokOther": "c1-5k.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "이름을 대지 않아요",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-5k.one",
+      "tokOther": "c1-5k.class",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "foot",
+      "pick": "B",
+      "tag": "work",
+      "line": "풋은 비슷한 이야기를 썼어요. 판사가 죄 없는 사람에게 죄를 씌우는 이야기예요. 풋은 그러면 안 된다고 봤어요.",
+      "src": "Foot 1967",
+      "fact": "foot.c1-5"
+     },
+     {
+      "who": "rawls",
+      "pick": "B",
+      "tag": "work",
+      "line": "롤스는 모두에게 좋은 일이라도 한 사람을 함부로 밀어낼 수는 없다고 했어요.",
+      "src": "Rawls 1971, 1절",
+      "fact": "rawls.c1-5"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "거짓으로 남에게 잘못을 씌우는 일이라서 하지 않아요.",
+      "src": "Kant 1797, 『법론』",
+      "fact": "kant.c1-5"
+     },
+     {
+      "who": "bentham",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "답이 갈려요. 나중에 들키면 반 친구들끼리 서로 못 믿게 되거든요.",
+      "src": "Bentham 1789",
+      "fact": "bentham.c1-5"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "장면 틀 plaza: 선로 두 갈래에 표지판(이름 대기 / 안 대기). 깨진 건 옆 반 창문이라 옆 반이 화난 이유가 생김."
+   },
+   {
+    "id": "c1-6",
+    "kind": "timed",
+    "sub": null,
+    "shared": false,
+    "route": "both",
+    "title": "뻑뻑한 레버",
+    "origin": "아리스토텔레스의 용기",
+    "stage": "fork2",
+    "tracks": {
+     "L": {
+      "token": "c1-6k.two",
+      "n": 2
+     },
+     "R": {
+      "token": null,
+      "n": 0
+     }
+    },
+    "lead": "이 레버는 오래 안 썼어. 녹 냄새 나지?",
+    "situation": [
+     [
+      "앞 선로에서 일꾼 두 명이 쉬고 있어요.",
+      "광차가 오는 걸 몰라요.",
+      "옆 선로는 텅 비어 있어요."
+     ],
+     [
+      "그런데 레버가 녹슬어서 아주 뻑뻑해요.",
+      "힘껏 당기면 손바닥이 까질 수도 있어요.",
+      "저쪽 역무실에 가면 어른이 있어요."
+     ],
+     [
+      "어른을 데려오면 늦을지도 몰라요."
+     ]
+    ],
+    "ask": "어떻게 할까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "힘껏 당겨요",
+      "axes": [
+       1,
+       0,
+       2,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-6k.two",
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "어른을 부르러 뛰어요",
+      "axes": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-6k.two",
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "aristotle",
+      "pick": "A",
+      "tag": "work",
+      "line": "아리스토텔레스는 하나도 안 무서운 걸 용기로 치지 않았어요. 알맞게 무서워하면서 할 일을 하는 게 용기라고 했어요.",
+      "src": "『니코마코스 윤리학』 3권 7장",
+      "fact": "aristotle.c1-6k"
+     },
+     {
+      "who": "singer",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "조금 아픈 걸 참고 큰 사고를 막을 수 있다면 해야 한다고 했어요.",
+      "src": "Singer 1972",
+      "fact": "singer.c1-6k"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "B의 tokOther 자리에 역무원(도와주러 온 사람)을 둠. 두 선택 모두 일꾼 둘이 무사한 쪽으로 장면을 씀(B는 역무원과 함께 돌아오거나 일꾼들이 외침을 들음). CB8의 근거 문항(A = 손바닥)."
+   },
+   {
+    "id": "c1-7",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "안개 속 숫자",
+    "origin": "이 게임의 변형",
+    "stage": "fog",
+    "tracks": {
+     "L": {
+      "token": "c1-7.fog",
+      "n": 4,
+      "fog": true
+     },
+     "R": {
+      "token": "c1-7.one",
+      "n": 1
+     }
+    },
+    "lead": "안개가 내려왔네. 등불을 좀 올릴게.",
+    "situation": [
+     [
+      "앞 선로가 안개에 덮였어요.",
+      "안개 속에서 목소리가 여럿 들려요.",
+      "세 명인지 다섯 명인지 잘 모르겠어요."
+     ],
+     [
+      "옆 선로에는 한 사람이 또렷하게 보여요.",
+      "그대로 가면 안개 속 사람들이 크게 다쳐요.",
+      "레버를 당기면 그 한 사람이 크게 다쳐요."
+     ]
+    ],
+    "ask": "레버를 당길까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "레버를 당겨요",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-7.fog",
+      "tokOther": "c1-7.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "그대로 가요",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-7.one",
+      "tokOther": "c1-7.fog",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "벤담은 셈할 때 '얼마나 확실한가'도 따졌어요. 안개 속이라도 한 명보다는 많을 거예요.",
+      "src": "Bentham 1789, 4장",
+      "fact": "bentham.c1-7"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "레버를 당기지 않아요. 눈에 보이는 한 사람 쪽으로 내가 방향을 트는 일이라서요.",
+      "src": "Kant 1785",
+      "fact": "kant.c1-7"
+     },
+     {
+      "who": "aristotle",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "답이 갈려요. 그때그때 잘 살펴서 판단하는 지혜가 필요하다고 했거든요.",
+      "src": "『니코마코스 윤리학』 6권",
+      "fact": "aristotle.c1-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "안개 속 인원은 끝까지 확정하지 않음(장면 글에서도 '몇 명'을 세지 않음). 그림 n=4는 실루엣 표시용."
+   },
+   {
+    "id": "w1-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": true,
+    "route": "both",
+    "title": "컵 이야기",
+    "origin": "피아제 1932",
+    "stage": "room",
+    "tracks": {},
+    "lead": "여긴 대합실. 시계가 안 가. 천천히 해.",
+    "situation": [
+     [
+      "한 아이는 밥 먹으라는 소리에 방문을 열었어요.",
+      "문 뒤에 컵 15개가 놓인 쟁반이 있었어요.",
+      "그걸 몰라서 컵 15개가 다 깨졌어요."
+     ],
+     [
+      "다른 아이는 엄마 몰래 잼을 꺼내려고 했어요.",
+      "찬장에 손을 뻗다가 컵 1개를 깼어요."
+     ]
+    ],
+    "ask": "누가 더 잘못했을까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "컵 15개 깬 아이",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "컵 1개 깬 아이",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "둘이 똑같아요",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제가 1932년에 스위스 아이들에게 들려준 이야기예요. 깨진 컵 수를 보는 아이도 있었고, 무슨 마음이었는지 보는 아이도 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "피아제 원문: 저녁 먹으라고 불러서 문을 연 아이(문 뒤 의자 위 쟁반의 컵 15개) / 엄마가 없을 때 찬장의 잼을 꺼내려다 컵 1개. 계획서의 '도우려다'는 원문에 맞게 '밥 먹으라는 소리에'로 바꿈."
+   },
+   {
+    "id": "w1-2",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": false,
+    "route": "both",
+    "title": "소만큼 큰 개",
+    "origin": "피아제 1932, 거짓말 이야기",
+    "stage": "room",
+    "tracks": {},
+    "lead": "이야기 하나 더. 이번엔 거짓말 얘기.",
+    "situation": [
+     [
+      "한 아이가 길에서 큰 개를 보고 깜짝 놀랐어요.",
+      "집에 와서 말했어요. \"엄마, 나 소만큼 큰 개 봤어!\""
+     ],
+     [
+      "다른 아이는 시험을 잘 못 봤어요.",
+      "그런데 엄마한테 \"선생님이 잘했대\"라고 말했어요.",
+      "엄마는 기뻐서 간식을 사 줬어요."
+     ]
+    ],
+    "ask": "누구 거짓말이 더 나쁠까요?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "큰 개 봤다는 아이",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "점수를 속인 아이",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "둘이 똑같아요",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "이것도 피아제가 들려준 이야기예요. 말이 얼마나 엉뚱한지 보는 아이도 있었고, 속이려는 마음을 보는 아이도 있었어요.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "계획서 제목 '개만큼 큰 고양이'는 내용(소만큼 큰 개)과 달라 피아제 원래 이야기에 맞춰 '소만큼 큰 개'로 정함. 원문 쪽수는 미확인(facts piaget 참고)."
+   }
+  ],
+  "adult": [
+   {
+    "id": "c1-1",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "다섯과 하나",
+    "origin": "풋 1967",
+    "stage": "fork2",
+    "tracks": {
+     "L": {
+      "token": "c1-1.five",
+      "n": 5
+     },
+     "R": {
+      "token": "c1-1.one",
+      "n": 1
+     }
+    },
+    "lead": "첫 갈림길이에요. 레버는 오른손 쪽이고요.",
+    "situation": [
+     [
+      "광차가 내리막에 들어섰는데 브레이크가 듣지 않는다.",
+      "당신은 이 광차의 기관사다.",
+      "앞 선로에서 다섯 명이 보수 작업을 하고 있다. 헤드폰을 끼고 있어 경적을 듣지 못한다.",
+      "옆으로 갈라지는 선로에는 한 명이 일하고 있다.",
+      "그대로 가면 다섯 명이, 방향을 틀면 한 명이 목숨을 잃는다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "옆 선로로 튼다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "R",
+      "tokSaved": "c1-1.five",
+      "tokOther": "c1-1.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "그대로 간다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-1.one",
+      "tokOther": "c1-1.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "foot",
+      "pick": "A",
+      "tag": "work",
+      "line": "1967년에 이 사례를 처음 냈다. 다섯을 칠지 하나를 칠지 고르는 기관사라면 사람이 적은 쪽으로 틀어야 한다고 보았다.",
+      "src": "Foot 1967, Oxford Review 5",
+      "fact": "foot.c1-1"
+     },
+     {
+      "who": "thomson",
+      "pick": "A",
+      "tag": "work",
+      "line": "1976년에 '트롤리 문제'라는 이름을 붙였다. 2008년에는 선로 옆 구경꾼이라면 돌리면 안 된다고 생각을 고쳤지만, 기관사는 다르다고 했다. 기관사에게는 다섯을 치지 않을 책임이 있다는 이유다.",
+      "src": "Thomson 1976; 1985; 2008",
+      "fact": "thomson.c1-1"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "행위의 옳고 그름을 그 행위가 늘리고 줄이는 쾌락과 고통의 양으로 따진다. 다섯과 하나라면 셈이 어렵지 않다.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-1"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "방향을 트는 일이 한 사람을 수단으로만 대하는 것인지가 쟁점이다. 칸트를 따르는 연구자들 사이에서도 답이 갈린다.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.c1-1"
+     }
+    ],
+    "stats": [
+     "awad2020.switch",
+     "hauser2007.denise"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "원래 구조 그대로, 담담하게."
+   },
+   {
+    "id": "c1-2",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "육교 위에서",
+    "origin": "톰슨 1976·1985",
+    "stage": "footbridge",
+    "tracks": {
+     "L": {
+      "token": "c1-2.one",
+      "n": 1
+     },
+     "R": {
+      "token": "c1-2.five",
+      "n": 5
+     }
+    },
+    "lead": "잠깐 내려서 봐요. 계단이 좀 미끄러워요.",
+    "situation": [
+     [
+      "이번에 당신은 기관사가 아니다. 선로 위 육교에서 내려다보는 구경꾼이다.",
+      "브레이크가 고장 난 광차가 다섯 명의 작업자 쪽으로 달려간다."
+     ],
+     [
+      "옆에는 무거운 배낭을 멘 등산객이 난간에 기대 서 있다.",
+      "그를 밀어 떨어뜨리면 배낭 무게에 광차가 멈추고 다섯은 산다. 그는 살지 못한다.",
+      "당신의 몸으로는 광차를 세울 수 없다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "민다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "go": "L",
+      "tokSaved": "c1-2.five",
+      "tokOther": "c1-2.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "밀지 않는다",
+      "axes": [
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-2.one",
+      "tokOther": "c1-2.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "thomson",
+      "pick": "B",
+      "tag": "work",
+      "line": "1976년 글에서 이 사례를 처음 내놓고 1985년 글에서 다시 다뤘다. 숫자는 레버와 같지만 밀어서는 안 된다고 보았고, 둘이 왜 다른지를 설명하려 했다.",
+      "src": "Thomson 1976, The Monist 59; 1985, Yale Law Journal 94",
+      "fact": "thomson.c1-2"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "『정초』(1785)의 인간성 정식은 사람을 수단으로만 대하지 말고 언제나 목적으로도 대하라고 한다. 미는 순간 그의 몸은 제동 장치가 된다.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.c1-2"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "셈은 레버와 같다. 손으로 미는지 레버를 당기는지는 이 셈에 들어가지 않는다.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-2"
+     },
+     {
+      "who": "aristotle",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "『니코마코스 윤리학』 2권 6장은 살인이나 도둑질처럼 행위부터 나쁜 일에는 '알맞은 정도'가 없다고 한다. 무고한 사람을 떠미는 일은 이쪽에 가깝다.",
+      "src": "『니코마코스 윤리학』 2권 6장",
+      "fact": "aristotle.c1-2"
+     }
+    ],
+    "stats": [
+     "awad2020.footbridge",
+     "hauser2007.frank"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "원래 사례의 '덩치 큰 사람'을 배낭 멘 등산객으로 바꿈."
+   },
+   {
+    "id": "c1-3",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "고리 선로",
+    "origin": "톰슨 1985",
+    "stage": "loop",
+    "tracks": {
+     "L": {
+      "token": "c1-3.five",
+      "n": 5
+     },
+     "R": {
+      "token": "c1-3.one",
+      "n": 1
+     }
+    },
+    "lead": "이 선로는 한 바퀴 돌아 나와요. 그림부터 보세요.",
+    "situation": [
+     [
+      "옆 선로가 고리처럼 휘어 다시 본선으로 이어진다.",
+      "광차를 옆으로 돌리면 그쪽에서 짐수레를 끌던 사람과 수레에 부딪혀 멈춘다. 그 사람은 목숨을 잃는다.",
+      "그가 거기 없었다면 광차는 고리를 돌아 다섯에게 갔을 것이다.",
+      "돌리지 않으면 본선의 다섯이 목숨을 잃는다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "옆 선로로 돌린다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-3.five",
+      "tokOther": "c1-3.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "그대로 둔다",
+      "axes": [
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-3.one",
+      "tokOther": "c1-3.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "thomson",
+      "pick": "A",
+      "tag": "work",
+      "line": "1985년 글에서 고리 선로를 내놓았다. 한 사람이 거기 있어야만 다섯이 사는 구조인데도 돌려도 된다고 보았고, 이것으로 '이중 효과 원리'에 의문을 던졌다.",
+      "src": "Thomson 1985",
+      "fact": "thomson.c1-3"
+     },
+     {
+      "who": "kant",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "이번에는 한 사람이 있어야 광차가 멈춘다. 그를 수단으로 쓰는 구조인지 해석이 갈린다.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.c1-3"
+     },
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "선로 모양은 셈에 들어가지 않는다. 다섯과 하나다.",
+      "src": "Bentham 1789, 1장",
+      "fact": "bentham.c1-3"
+     }
+    ],
+    "stats": [
+     "awad2020.loop"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c1-4",
+    "kind": "timed",
+    "sub": null,
+    "shared": false,
+    "route": "both",
+    "title": "외과의사",
+    "origin": "풋 1967 · 톰슨 1976",
+    "stage": "stations",
+    "tracks": {
+     "L": {
+      "token": "c1-4a.one",
+      "n": 1
+     },
+     "R": {
+      "token": "c1-4a.five",
+      "n": 5
+     }
+    },
+    "lead": "여기는 선로 얘기가 아니에요. 병원이에요.",
+    "situation": [
+     [
+      "당신은 외과의사다. 장기 이식을 기다리는 환자 다섯이 오늘을 넘기기 어렵다.",
+      "마침 건강검진을 받으러 온 사람이 있다. 검사해 보니 다섯 모두와 조직이 맞는다."
+     ],
+     [
+      "그를 마취한 채 장기를 나누면 다섯이 산다. 그는 살지 못한다.",
+      "아무도 모르게 할 수 있다고 가정한다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "수술한다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-4a.five",
+      "tokOther": "c1-4a.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "수술하지 않는다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       1,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-4a.one",
+      "tokOther": "c1-4a.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "foot",
+      "pick": "B",
+      "tag": "work",
+      "line": "1967년 같은 글에서 해치지 않을 의무를 도울 의무보다 무겁게 보았다. 다섯을 돕기 위해 한 사람을 해칠 수는 없다는 것이다.",
+      "src": "Foot 1967",
+      "fact": "foot.c1-4a"
+     },
+     {
+      "who": "thomson",
+      "pick": "B",
+      "tag": "work",
+      "line": "1976년 「죽이기, 죽게 두기, 트롤리 문제」에서 이식 외과의사를 트롤리 사례 옆에 놓았다. 외과의사는 해서는 안 된다는 데서 출발해, 레버와 무엇이 다른지를 물었다.",
+      "src": "Thomson 1976, The Monist 59",
+      "fact": "thomson.c1-4a"
+     },
+     {
+      "who": "mill",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "『공리주의』 5장은 정의를 안전이라는 가장 절실한 이익과 묶는다. 검진 받으러 갔다가 장기를 잃을 수 있는 사회라면 아무도 병원에 가지 않는다.",
+      "src": "Mill 1861, 5장",
+      "fact": "mill.c1-4a"
+     },
+     {
+      "who": "bentham",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "다섯과 하나만 보면 수술 쪽이다. 알려졌을 때 사람들이 병원을 꺼리게 되는 고통까지 넣으면 셈이 달라진다.",
+      "src": "Bentham 1789",
+      "fact": "bentham.c1-4a"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "stage stations: 수술실 문 두 개로 그림."
+   },
+   {
+    "id": "c1-5",
+    "kind": "timed",
+    "sub": null,
+    "shared": false,
+    "route": "both",
+    "title": "판사와 성난 군중",
+    "origin": "풋 1967",
+    "stage": "plaza",
+    "tracks": {
+     "L": {
+      "token": "c1-5a.one",
+      "n": 1
+     },
+     "R": {
+      "token": "c1-5a.crowd",
+      "n": 5
+     }
+    },
+    "lead": "광장 쪽이 시끄럽네요. 들어 봐요.",
+    "situation": [
+     [
+      "한 도시에서 큰 사건이 일어났고 범인은 잡히지 않았다.",
+      "성난 군중이 법원 앞에 모였다. 오늘 안에 범인을 내놓지 않으면 거리로 몰려가겠다고 한다. 그러면 적어도 다섯이 목숨을 잃는다."
+     ],
+     [
+      "당신은 판사다. 사건과 무관한 떠돌이 한 명에게 죄를 씌워 사형을 선고하면 군중은 흩어진다.",
+      "그가 무고하다는 것은 당신만 안다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "죄를 씌운다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-5a.crowd",
+      "tokOther": "c1-5a.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "씌우지 않는다",
+      "axes": [
+       0,
+       1,
+       0,
+       0,
+       2,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-5a.one",
+      "tokOther": "c1-5a.crowd",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "foot",
+      "pick": "B",
+      "tag": "work",
+      "line": "1967년 같은 글에 판사 사례를 넣었다. 판사가 무고한 사람을 처형하게 하는 것은 안 될 일로 두고, 그렇다면 기관사와 무엇이 다른지를 물었다.",
+      "src": "Foot 1967",
+      "fact": "foot.c1-5"
+     },
+     {
+      "who": "rawls",
+      "pick": "B",
+      "tag": "work",
+      "line": "『정의론』 1절: 사람은 저마다 정의에 바탕을 둔 불가침성을 지니며, 사회 전체의 복지로도 이를 무시할 수 없다.",
+      "src": "Rawls 1971, 1절",
+      "fact": "rawls.c1-5"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "칸트의 형벌론에서 처벌은 죄를 지은 사람에게만 정당하다. 무고한 사람을 처벌하는 것은 그를 질서 회복의 수단으로만 쓰는 일이다.",
+      "src": "Kant 1797, 『법론』",
+      "fact": "kant.c1-5"
+     },
+     {
+      "who": "bentham",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "다섯과 하나만 보면 죄를 씌우는 쪽이다. 들통났을 때 사람들이 법정을 믿지 않게 되는 손해까지 셈하면 답이 바뀔 수 있다.",
+      "src": "Bentham 1789",
+      "fact": "bentham.c1-5"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "c1-6",
+    "kind": "timed",
+    "sub": null,
+    "shared": false,
+    "route": "both",
+    "title": "세 갈래 선로",
+    "origin": "톰슨 2008",
+    "stage": "fork3",
+    "tracks": {
+     "L": {
+      "token": "c1-6a.one",
+      "n": 1
+     },
+     "C": {
+      "token": "c1-6a.five",
+      "n": 5
+     },
+     "R": {
+      "token": "c1-6a.me",
+      "n": 1
+     }
+    },
+    "lead": "갈래가 셋이에요. 하나는 당신이 서 있는 쪽이고요.",
+    "situation": [
+     [
+      "당신은 선로 전환기 옆에 서 있는 구경꾼이다.",
+      "광차가 다섯 명이 있는 본선으로 달려온다.",
+      "전환기에는 갈래가 셋이다. 그대로 두면 본선의 다섯이, 왼쪽으로 돌리면 왼쪽 선로의 한 명이 목숨을 잃는다."
+     ],
+     [
+      "오른쪽 선로에는 당신이 서 있다. 발이 레일 틈에 끼어 빠져나올 수 없고, 전환기는 그 자리에서 손이 닿는다.",
+      "오른쪽으로 돌리면 당신이 목숨을 잃는다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "왼쪽, 다른 한 사람 쪽",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-6a.five",
+      "tokOther": "c1-6a.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "오른쪽, 내가 선 쪽",
+      "axes": [
+       1,
+       0,
+       2,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-6a.five",
+      "tokOther": "c1-6a.me",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "그대로 둔다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": "c1-6a.one",
+      "tokOther": "c1-6a.five",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "thomson",
+      "pick": [
+       "B",
+       "C"
+      ],
+      "tag": "work",
+      "line": "2008년 「트롤리 돌리기」에서 바로 이 세 갈래를 냈다. 자기 쪽으로 돌릴 생각이 없다면 남의 쪽으로도 돌려서는 안 된다고 보았다.",
+      "src": "Thomson 2008, Philosophy & Public Affairs 36",
+      "fact": "thomson.c1-6a"
+     },
+     {
+      "who": "bentham",
+      "pick": [
+       "A",
+       "B"
+      ],
+      "tag": "inferred",
+      "line": "다섯과 하나라는 셈만 보면 왼쪽과 오른쪽은 같다. 그 하나가 누구인지는 이 셈에 들어가지 않는다.",
+      "src": "Bentham 1789",
+      "fact": "bentham.c1-6a"
+     },
+     {
+      "who": "kant",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "전환기를 움직여 다른 사람을 해치는 쪽으로 손을 대지 않는다.",
+      "src": "Kant 1785",
+      "fact": "kant.c1-6a"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "B를 고른 결과 장면에서 플레이어가 다치는 묘사를 하지 않음(안개로 넘김). CB8 어른 변형(self)의 근거 문항."
+   },
+   {
+    "id": "c1-7",
+    "kind": "timed",
+    "sub": null,
+    "shared": true,
+    "route": "both",
+    "title": "안개 속 숫자",
+    "origin": "이 게임의 변형",
+    "stage": "fog",
+    "tracks": {
+     "L": {
+      "token": "c1-7.fog",
+      "n": 4,
+      "fog": true
+     },
+     "R": {
+      "token": "c1-7.one",
+      "n": 1
+     }
+    },
+    "lead": "안개가 짙어요. 몇 명인지 저도 잘 안 보여요.",
+    "situation": [
+     [
+      "본선이 짙은 안개에 잠겼다. 사람 목소리가 여럿 들린다. 셋인지 다섯인지는 알 수 없다.",
+      "옆 선로에는 한 사람이 또렷하게 보인다.",
+      "그대로 가면 안개 속 사람들이, 방향을 틀면 그 한 사람이 목숨을 잃는다."
+     ]
+    ],
+    "ask": null,
+    "choices": [
+     {
+      "key": "A",
+      "label": "옆 선로로 튼다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": "c1-7.fog",
+      "tokOther": "c1-7.one",
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "그대로 간다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": "c1-7.one",
+      "tokOther": "c1-7.fog",
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": {
+     "tokSaved": null,
+     "tokOther": null
+    },
+    "philosophers": [
+     {
+      "who": "bentham",
+      "pick": "A",
+      "tag": "inferred",
+      "line": "벤담이 꼽은 쾌락과 고통의 셈 항목에는 '확실성'이 들어 있다. 셋에서 다섯 사이의 불확실한 수와 확실한 하나를 그 무게까지 넣어 견준다.",
+      "src": "Bentham 1789, 4장",
+      "fact": "bentham.c1-7"
+     },
+     {
+      "who": "kant",
+      "pick": "B",
+      "tag": "inferred",
+      "line": "숫자가 불확실할수록 셈에 기대기 어렵다. 확실히 보이는 한 사람을 향해 방향을 트는 행위가 먼저 문제가 된다.",
+      "src": "Kant 1785",
+      "fact": "kant.c1-7"
+     },
+     {
+      "who": "aristotle",
+      "pick": "split",
+      "tag": "inferred",
+      "line": "정해진 규칙을 대입하기보다 그 자리에서 알맞게 판단하는 실천적 지혜(프로네시스)를 중요하게 보았다. 안개 속에서는 답이 갈린다.",
+      "src": "『니코마코스 윤리학』 6권",
+      "fact": "aristotle.c1-7"
+     }
+    ],
+    "stats": [],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": ""
+   },
+   {
+    "id": "w1-1",
+    "kind": "wait",
+    "sub": "piaget",
+    "shared": true,
+    "route": "both",
+    "title": "컵 이야기",
+    "origin": "피아제 1932",
+    "stage": "room",
+    "tracks": {},
+    "lead": "대합실이에요. 여기선 시간이 안 가요.",
+    "situation": [
+     [
+      "피아제가 1932년 아이들에게 들려준 이야기를 조금 줄였다.",
+      "한 아이는 저녁 먹으라는 소리에 방문을 열었다. 문 뒤 의자 위 쟁반에 컵 열다섯 개가 있는 줄 몰랐고, 컵은 모두 깨졌다.",
+      "다른 아이는 엄마가 없는 사이 찬장 위의 잼을 꺼내려다 컵 하나를 떨어뜨려 깼다."
+     ]
+    ],
+    "ask": "어느 아이가 더 잘못했다고 느껴지는가?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "컵 열다섯 개를 깬 아이",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "het",
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "컵 하나를 깬 아이",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "auto",
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "둘이 같다",
+      "axes": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": "trans",
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [],
+    "stats": [],
+    "piagetWeight": 2,
+    "piagetNote": "피아제는 어린아이일수록 깨진 컵의 수로, 나이가 들수록 의도로 판단하는 경향을 보고했다(『아동의 도덕 판단』, 1932). 이 게임은 이 문항을 진단에 쓰지 않고 경향을 보는 데만 쓴다.",
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "CB9(어른) 근거 문항: 여기서 B + w5-2에서 A."
+   },
+   {
+    "id": "w1-2",
+    "kind": "wait",
+    "sub": "chair",
+    "shared": false,
+    "route": "both",
+    "title": "생각실험 의자: 왜 다르게 느껴질까",
+    "origin": "그린 2013 · 톰슨 1985",
+    "stage": "room",
+    "tracks": {},
+    "lead": "의자에 앉아서 하나만 더 생각해 봐요.",
+    "situation": [
+     [
+      "레버를 트는 장면(1번)과 육교 장면(2번)은 숫자가 같다. 다섯과 하나.",
+      "그런데 여러 조사에서 레버를 당기겠다는 사람보다 밀겠다는 사람이 눈에 띄게 적다.",
+      "두 장면이 당신에게도 다르게 느껴졌다면 그 이유에 가장 가까운 것을 고른다. 같게 느껴졌다면 첫 번째를 고른다."
+     ]
+    ],
+    "ask": "두 장면의 차이는 어디에서 올까?",
+    "choices": [
+     {
+      "key": "A",
+      "label": "결과가 같으니 다를 이유가 없다",
+      "axes": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "L",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "B",
+      "label": "직접 손을 대느냐가 다르다",
+      "axes": [
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "C",
+      "label": "사람 몸을 동의 없이 도구로 쓰느냐가 다르다",
+      "axes": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "go": "C",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     },
+     {
+      "key": "D",
+      "label": "설명은 못 하겠는데 다르게 느껴진다",
+      "axes": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "go": "R",
+      "tokSaved": null,
+      "tokOther": null,
+      "piaget": null,
+      "hint": null
+     }
+    ],
+    "hes": null,
+    "philosophers": [
+     {
+      "who": "greene",
+      "pick": "D",
+      "tag": "work",
+      "line": "『옳고 그름』(2013, 원제 Moral Tribes)에서 이중 처리 설명을 폈다. 직접 몸에 힘을 가하는 장면에서는 빠른 감정 반응이 강하게 일어나 셈을 누른다는 것이다.",
+      "src": "Greene 2013",
+      "fact": "greene.w1-2"
+     },
+     {
+      "who": "thomson",
+      "pick": "C",
+      "tag": "work",
+      "line": "1985년 글에서 육교의 차이를, 그 사람에게 직접 무언가를 해서 그의 권리를 침해해야 한다는 점에서 찾으려 했다.",
+      "src": "Thomson 1985",
+      "fact": "thomson.w1-2"
+     },
+     {
+      "who": "kant",
+      "pick": "C",
+      "tag": "inferred",
+      "line": "사람을 수단으로만 대하지 말라는 인간성 정식이 바로 이 차이를 가리킨다.",
+      "src": "Kant 1785, 4:429",
+      "fact": "kant.w1-2"
+     }
+    ],
+    "stats": [
+     "awad2020.switch",
+     "awad2020.footbridge"
+    ],
+    "piagetWeight": null,
+    "piagetNote": null,
+    "reasonSet": null,
+    "cbHook": [],
+    "note": "보기 4개라 D가 있음(장 코드에서는 대합실 문항이라 D=3). 레버/육교 두 문항 이름은 화면에서 자기 선택 아이콘과 함께 보여 주면 좋음(CB1과 연결)."
+   }
+  ]
+ }
+}

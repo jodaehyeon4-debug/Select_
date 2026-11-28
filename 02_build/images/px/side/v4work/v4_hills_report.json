@@ -1,0 +1,25 @@
+{
+ "input": "raw/v4/v4_hills.jpg",
+ "size": [
+  1376,
+  768
+ ],
+ "key_color": [
+  141.0,
+  27.5,
+  156.5
+ ],
+ "errors": {},
+ "sizes": {
+  "unfake": [
+   195,
+   109
+  ]
+ },
+ "picked": "unfake",
+ "final_size": [
+  195,
+  109
+ ],
+ "colors_used": 24
+}

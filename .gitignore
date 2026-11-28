@@ -1,0 +1,6 @@
+shots*/
+**/shots*/
+*.wav
+__pycache__/
+node_modules/
+pub/

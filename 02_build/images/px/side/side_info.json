@@ -1,0 +1,372 @@
+{
+ "bg": {
+  "size": [
+   458,
+   255
+  ]
+ },
+ "handcar": {
+  "w": 106,
+  "h": 61,
+  "deckY": 44,
+  "pivot": [
+   58,
+   24
+  ],
+  "bottom": 58
+ },
+ "v_basket": [
+  14,
+  38
+ ],
+ "v_cane": [
+  15,
+  38
+ ],
+ "v_ball": [
+  14,
+  34
+ ],
+ "v_apron": [
+  14,
+  38
+ ],
+ "v_pack": [
+  14,
+  35
+ ],
+ "p_doctor": [
+  18,
+  38
+ ],
+ "p_judge": [
+  18,
+  38
+ ],
+ "p_nurse": [
+  17,
+  37
+ ],
+ "p_master": [
+  18,
+  38
+ ],
+ "footbridge": {
+  "w": 176,
+  "h": 80,
+  "scale": 0.9072164948453608
+ },
+ "waiting_room": [
+  458,
+  255
+ ],
+ "wheels": {
+  "c": [
+   [
+    32,
+    50
+   ],
+   [
+    75,
+    50
+   ]
+  ],
+  "r": 9
+ },
+ "handcar_s": {
+  "w": 91,
+  "h": 52,
+  "deckY": 38,
+  "k": 0.8571428571428571
+ },
+ "wheels_s": {
+  "c": [
+   [
+    27,
+    43
+   ],
+   [
+    64,
+    43
+   ]
+  ],
+  "r": 8
+ },
+ "driverH": 36,
+ "driverOk": true,
+ "scale": {
+  "HA": 36,
+  "people": {
+   "w1": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "w2": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "dalbi": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "v_basket": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "v_cane": {
+    "kind": "elder",
+    "target": 34,
+    "h": 34,
+    "ok": true
+   },
+   "v_ball": {
+    "kind": "kid",
+    "target": 29,
+    "h": 29,
+    "ok": true
+   },
+   "v_apron": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "v_pack": {
+    "kind": "kid",
+    "target": 29,
+    "h": 29,
+    "ok": true
+   },
+   "p_doctor": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "p_judge": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "p_nurse": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   },
+   "p_master": {
+    "kind": "adult",
+    "target": 36,
+    "h": 36,
+    "ok": true
+   }
+  }
+ },
+ "handcar_v2": {
+  "w": 69,
+  "h": 39,
+  "deckY": 29,
+  "k": 0.1141732283464567,
+  "wheels": {
+   "c": [
+    [
+     20,
+     33
+    ],
+    [
+     50,
+     33
+    ]
+   ],
+   "r": 6
+  },
+  "driverH": 29,
+  "eyes": 0
+ },
+ "bridge_v2": {
+  "w": 240,
+  "h": 73,
+  "k": 0.2058319039451115
+ },
+ "room_v2": {
+  "w": 161,
+  "h": 90,
+  "k": 0.11688311688311688,
+  "floorY": 82
+ },
+ "people_v2": {
+  "v_basket": {
+   "target": 36,
+   "h": 36,
+   "w": 13,
+   "eyes": 2,
+   "ok": true
+  },
+  "v_cane": {
+   "target": 34,
+   "h": 34,
+   "w": 14,
+   "eyes": 2,
+   "ok": true
+  },
+  "v_ball": {
+   "target": 29,
+   "h": 29,
+   "w": 12,
+   "eyes": 2,
+   "ok": true
+  },
+  "v_apron": {
+   "target": 36,
+   "h": 36,
+   "w": 14,
+   "eyes": 2,
+   "ok": true
+  },
+  "v_pack": {
+   "target": 29,
+   "h": 29,
+   "w": 12,
+   "eyes": 2,
+   "ok": true
+  },
+  "p_doctor": {
+   "target": 36,
+   "h": 36,
+   "w": 17,
+   "eyes": 2,
+   "ok": true
+  },
+  "p_judge": {
+   "target": 36,
+   "h": 36,
+   "w": 17,
+   "eyes": 2,
+   "ok": true
+  },
+  "p_nurse": {
+   "target": 36,
+   "h": 36,
+   "w": 17,
+   "eyes": 2,
+   "ok": true
+  },
+  "p_master": {
+   "target": 36,
+   "h": 36,
+   "w": 17,
+   "eyes": 2,
+   "ok": true
+  },
+  "w1": {
+   "target": 36,
+   "h": 36,
+   "w": 18,
+   "eyes": 2,
+   "ok": true
+  },
+  "w2": {
+   "target": 36,
+   "h": 36,
+   "w": 18,
+   "eyes": 2,
+   "ok": true
+  },
+  "jisu": {
+   "target": 36,
+   "h": 36,
+   "w": 23,
+   "eyes": 2,
+   "ok": true
+  }
+ },
+ "HA": 36,
+ "KID": 29,
+ "OLD": 34,
+ "v4_sky": {
+  "w": 196,
+  "h": 109,
+  "top": 0
+ },
+ "v4_hills": {
+  "w": 195,
+  "h": 109,
+  "top": 40
+ },
+ "v4_meadow": {
+  "w": 458,
+  "h": 255,
+  "top": 54
+ },
+ "v4_footbridge": {
+  "w": 228,
+  "h": 88,
+  "deckTop": 0,
+  "deckBot": 40,
+  "feetY": 14,
+  "fasciaTop": 13,
+  "fasciaBot": 37,
+  "openTop": 40
+ },
+ "v4_room": {
+  "w": 240,
+  "h": 134,
+  "k": 0.17419354838709677,
+  "floorY": 96,
+  "note": "\ubc14\ub2e5 \uc904 \u2248 \uc6d0\ubcf8 y 1050(\uc2b9\uac15\uc7a5 \ud310)"
+ },
+ "props_v4": {
+  "pr_halt": [
+   125,
+   74
+  ],
+  "pr_wall": [
+   220,
+   34
+  ],
+  "pr_window": [
+   31,
+   34
+  ],
+  "pr_court": [
+   105,
+   78
+  ],
+  "pr_clinic": [
+   83,
+   72
+  ],
+  "pr_buffer": [
+   15,
+   14
+  ],
+  "pr_lever0": [
+   15,
+   28
+  ],
+  "pr_lever1": [
+   18,
+   28
+  ],
+  "pr_lever2": [
+   22,
+   28
+  ],
+  "pr_lever3": [
+   22,
+   28
+  ]
+ },
+ "argue": [
+  "kant"
+ ]
+}

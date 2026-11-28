@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>선택: 마음이 머무는 갈래</title>
+<!-- 글꼴: Galmuri by Lee Minseo (quiple), SIL Open Font License 1.1 — https://github.com/quiple/galmuri -->
+<style>
+/*FONT*/
+html,body{margin:0;padding:0;background:#141A2B;overflow:hidden;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#px{touch-action:none}
+#px{display:block;position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
+.sr{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+#nickIn{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body>
+<canvas id="px" aria-label="선택: 마음이 머무는 갈래 게임 화면"></canvas>
+<div class="sr" id="srLive" aria-live="polite"></div>
+<div class="sr" id="srBtns"></div>
+<input id="nickIn" maxlength="8" autocomplete="off" aria-label="별명">
+<script type="application/json" id="game-data">/*DATA*/</script>
+<script>/*CORE*/</script>
+<script>/*ATLAS*/</script>
+<script>/*AUDIO_DATA*/</script>
+<script>/*AUDIO*/</script>
+<script>/*PX*/</script>
+</body>
+</html>

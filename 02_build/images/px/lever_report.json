@@ -1,0 +1,37 @@
+{
+ "input": "/home/claude/pipeline/moral-dilemma/02_build/game/tools/../../images/raw/lever.jpg",
+ "size": [
+  848,
+  1264
+ ],
+ "key_color": [
+  250.0,
+  30.0,
+  245.5
+ ],
+ "errors": {},
+ "sizes": {
+  "snapper": [
+   33,
+   48
+  ],
+  "unfake": [
+   30,
+   46
+  ],
+  "ppa": [
+   67,
+   96
+  ],
+  "perfect": [
+   33,
+   49
+  ]
+ },
+ "picked": "perfect",
+ "final_size": [
+  33,
+  49
+ ],
+ "colors_used": 12
+}

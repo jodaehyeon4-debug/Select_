@@ -1,0 +1,20 @@
+{
+ "input": "raw/bg_platform_dusk.jpg",
+ "size": [
+  1200,
+  896
+ ],
+ "errors": {},
+ "sizes": {
+  "unfake": [
+   300,
+   223
+  ]
+ },
+ "picked": "unfake",
+ "final_size": [
+  300,
+  223
+ ],
+ "colors_used": 40
+}
