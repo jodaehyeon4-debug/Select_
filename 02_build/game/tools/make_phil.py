@@ -12,16 +12,23 @@ _out = glob.glob(os.path.join(_I, "px", "phil_face", "*.png")) + glob.glob(os.pa
 _meta = os.path.join(_G, "portrait_meta.json")
 if not _out or not os.path.exists(_meta) or os.path.getmtime(os.path.join(_G, "draw_portraits.py")) > min(map(os.path.getmtime, _out + [_meta])):
     subprocess.run([sys.executable, os.path.join(_G, "draw_portraits.py")], check=True, stdout=subprocess.DEVNULL)
-# 제작자 결정(11/22 12:1x): 원래 초상이 있던 사람은 옛 초상(v5, 닮음 우선)으로 되돌림. 손 도트는 옛 초상이 없던 사람만.
+# 제작자 결정(11/29): 철학자 초상은 맨 처음 일러스트(11/19 원화 → 80×90 도트, _v1)로 되돌림. 원화가 없던 11명만 손 도트(48×54)를 80×90으로 키워 씀.
 import shutil, json as _json
+from PIL import Image as _Im
 _keep = []
 for _sub in ("phil_face", "phil_argue"):
-    _v5 = os.path.join(_I, "px", _sub + "_v5")
-    if os.path.isdir(_v5):
-        for _f in os.listdir(_v5):
+    _v1 = os.path.join(_I, "px", _sub + "_v1")
+    if os.path.isdir(_v1):
+        for _f in os.listdir(_v1):
             if _f.endswith(".png"):
-                shutil.copyfile(os.path.join(_v5, _f), os.path.join(_I, "px", _sub, _f))
+                shutil.copyfile(os.path.join(_v1, _f), os.path.join(_I, "px", _sub, _f))
                 if _sub == "phil_face": _keep.append(_f[:-4])
+    _d = os.path.join(_I, "px", _sub)
+    for _f in os.listdir(_d):
+        if not _f.endswith(".png"): continue
+        _p = os.path.join(_d, _f); _a = _Im.open(_p).convert("RGBA")
+        if _a.size[0] < 70:  # 손 도트(48×54) → 80×90(아래 가운데, 가장 가까운 칸)
+            _b = _a.resize((80, 90), _Im.NEAREST); _b.save(_p)
 _json.dump(sorted(_keep), open(os.path.join(_G, "portrait_v5_keep.json"), "w"))
 sys.exit(0)
 sys.path.insert(0, '/home/claude/pixtools')

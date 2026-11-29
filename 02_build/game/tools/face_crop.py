@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(G, '..', 'images', 'px', 'phil_face')
-C = 38  # v5: 초상 48×54(옛 80×90의 64칸 → 38칸)
+C = 64  # 11/29: 초상을 맨 처음 80×90 일러스트로 되돌림(64칸)
 # v6(11/22): 초상은 손 도트(tools/draw_portraits.py) — 눈 높이는 그 도구가 쓴 tools/portrait_meta.json 에서 읽음(사진 축소판의 눈금 표 EYE 는 버림)
 _MP = os.path.join(G, 'tools', 'portrait_meta.json')
 EYE = {k: v['eye'] for k, v in (json.load(open(_MP)) if os.path.exists(_MP) else {}).items()}
@@ -23,11 +23,11 @@ for f in sorted(glob.glob(os.path.join(D, '*.png'))):
     top = int(np.nonzero(al.any(1))[0][0])
     cols = np.nonzero(al[top:top + 18].any(0))[0]; cx = int(round((cols[0] + cols[-1]) / 2))
     # 눈 높이: draw_portraits.py 가 그린 눈 줄(살색 찾기는 실루엣 자리 초상에서 IndexError 가 나서 뺌). 표에 없으면 기본 25
-    eye = EYE.get(n, 25)
+    eye = int(round(EYE.get(n, 25) * W / 48))
     if n in KEEP:  # 옛 초상(v5)으로 되돌린 사람: 살색 영역에서 가장 어두운 가로줄(살색 없으면 기본값 유지)
         r, g_, b = a[:, :, 0].astype(int), a[:, :, 1].astype(int), a[:, :, 2].astype(int)
         skin = al & (r > 150) & (r > g_) & (g_ > b)
-        rows = [y for y in range(top + 12, min(H, top + 26)) if skin[y].sum() >= 4]
+        rows = [y for y in range(top + 20, min(H, top + 44)) if skin[y].sum() >= 4]
         if rows:
             lum = {y: (r[y][skin[y]] + g_[y][skin[y]] + b[y][skin[y]]).mean() for y in rows}
             eye = int(min(lum, key=lum.get))

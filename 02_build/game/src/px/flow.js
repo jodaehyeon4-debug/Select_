@@ -940,14 +940,14 @@
   }
   const face = id => P.F['phil_' + id] ? 'phil_' + id : (P.F.phil_generic ? 'phil_generic' : null); // 초상이 아직 없는 철학자 = 자리 초상(실루엣)
   /** 액자(대합실 벽 액자): 얼굴 그림이 있으면 얼굴(2배 촘촘), 없으면 메달 */
-  // v5: 초상은 48×54 도트(tools/portrait_px.py). 화면에서 한 칸은 언제나 u(대화창 얼굴창 밀도) 이상 — 작은 칸은 얼굴만 잘라 보여 줌
-  const PW = 48, PH = 54;
-  const ARGCROP = { x: 4, y: 2, c: 40, eye: 24 };
+  // 11/29: 초상은 맨 처음 일러스트(80×90, 2배 촘촘). 액자 칸 수는 40×45, 그림 한 칸 = 액자 칸의 절반
+  const PW = 40, PH = 45;
+  const ARGCROP = { x: 7, y: 3, c: 66, eye: 40 };
   /** 초상 정사각형(inner×inner, 화면 px)에 얼굴: 배율 k ≥ u. 칸이 작으면 눈 둘레만 잘라 냄 */
   function drawFaceSq(c, nm, id, x, y, inner, flip, lean) {
     const fr = P.F[nm]; if (!fr) return; const u = P.u; lean = lean || 0;
     const cr = nm.startsWith('arg_') ? ARGCROP : ((window.FACE_CROP || {})[id] || { x: 5, y: 3, c: 38, eye: 24 });
-    const k = Math.max(u, Math.floor(inner / cr.c)); const reg = Math.min(fr[2], Math.floor(inner / k));
+    const k = Math.max(u / 2, Math.floor(2 * inner / cr.c) / 2); const reg = Math.min(fr[2], Math.floor(inner / k));
     let sx = Math.round(cr.x + cr.c / 2 - reg / 2), sy = reg >= cr.c ? cr.y - Math.round((reg - cr.c) * 0.35) : Math.round((cr.eye || cr.y + cr.c * 0.5) - reg * 0.48);
     sx = Math.max(0, Math.min(fr[2] - reg, sx)); sy = Math.max(0, Math.min(fr[3] - reg, sy));
     const rh = Math.min(reg, fr[3] - sy); const off = Math.floor((inner - reg * k) / 2);
@@ -967,7 +967,7 @@
     P.board(c, x, y, w, h, u); P.rect(c, x + b - u, y + b - u, PW * fk + 2 * u, PH * fk + 2 * u, C.n2); P.rect(c, x + b, y + b, PW * fk, PH * fk, C.pl0);
     for (let yy = 0; yy < PH * fk; yy += 2 * u) for (let xx = ((yy / u) % 4 ? 0 : u); xx < PW * fk; xx += 4 * u) P.rect(c, x + b + xx, y + b + yy, u, u, C.pl1);
     const f = face(id);
-    if (f) { const fr = P.F[f]; c.drawImage(P.img, fr[0], fr[1], fr[2], fr[3], x + b + Math.floor((PW - fr[2]) * fk / 2), y + b + (PH - fr[3]) * fk, fr[2] * fk, fr[3] * fk); }
+    if (f) { const fr = P.F[f]; const hk = fk / 2; c.drawImage(P.img, fr[0], fr[1], fr[2], fr[3], x + b + Math.floor((PW * fk - fr[2] * hk) / 2), y + b + PH * fk - fr[3] * hk, fr[2] * hk, fr[3] * hk); }
     else medal(c, x + Math.floor(w / 2), y + Math.floor(h / 2), Math.floor(Math.min(PW, PH) * fk / 2) - 6 * u, BADGE[id] || 'star');
     return { w, h };
   }
