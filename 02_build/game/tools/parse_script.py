@@ -52,6 +52,18 @@ EXP = re.compile(r'\[체험:\s*([^\]]*(?:\[[^\]]*\][^\]]*)*)\]')
 EXP_OUT = os.path.join(B, 'text', 'ch3_experiences.json')
 EXP_OUT_N = {4: os.path.join(B, 'text', 'ch4_experiences.json'), 5: os.path.join(B, 'text', 'ch5_experiences.json')}
 REAL_SRC = {'kid': os.path.join(B, 'script', 'neon', 'ch1_real_kid.md'), 'adult': os.path.join(B, 'script', 'neon', 'ch1_real_adult.md')}
+# 11/29: Neon 검수본이 있으면 그것을 씀(3차 아이 말투 _r3 > 2차 입말 _r2 > 원본). 키·쪽 구조는 원본과 같음(대조 완료)
+def _rev(stem, cur):
+    for suf in ('_r3.md', '_r2.md'):
+        q = os.path.join(B, 'script', 'neon', stem + suf)
+        if os.path.exists(q): return q
+    return cur
+SRC = {m: _rev('ch1_' + m, SRC[m]) for m in SRC}
+CH2_SRC = {m: _rev('ch2_' + m, CH2_SRC[m]) for m in CH2_SRC}
+CH3_SRC = {m: _rev('ch3_' + m, CH3_SRC[m]) for m in CH3_SRC}
+CH4_SRC = {m: _rev('ch4_' + m, CH4_SRC[m]) for m in CH4_SRC}
+CH5_SRC = {m: _rev('ch5_' + m, CH5_SRC[m]) for m in CH5_SRC}
+REAL_SRC = {m: _rev('ch1_real_' + m, REAL_SRC[m]) for m in REAL_SRC}
 
 
 def fix(mode, s, used):
