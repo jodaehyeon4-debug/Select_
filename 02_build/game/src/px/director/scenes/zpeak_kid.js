@@ -160,7 +160,7 @@
     insOff(), { cam: { zoom: { lv: 2, at: { x: 222, y: 144 }, port: 1 }, dark: 0 } },
     { actor: { id: 'seoyun', anim: 'grip' }, sfx: 'clack', cam: { shake: { amp: 1, ms: 160 } }, wait: 300 },   // 쇠자를 전지에 탁
     { actor: { id: 'jaemin', anim: 'grip' }, sfx: 'rustle', wait: 300 },                                        // 자기 빈칸을 손바닥으로 확 덮음
-    Sy('seoyun', '시간이 없어. 지금 선을 그어야 해.', { actor: { id: 'seoyun', anim: 'point' } }),
+    Sy('seoyun', '시간 없단 말이야! 지금 선을 그어야 해.', { actor: { id: 'seoyun', anim: 'point' } }),
     Sy('jaemin', '내 그림 크기도 안 보고 어떻게 그어!', { actor: { id: 'jaemin', anim: 'plead' } }),
     // 쇠자가 끼익 미끄러지며 전지 한가운데로 진한 선 — 손이 동시에 딱 멈춤
     { mark: 'k1.skid', ...{} }, ins('ruler', { k: 0 }), smp('ruler_skid', 0.6), insK(520, 0, 1),
@@ -176,12 +176,12 @@
   inject('dir.b12_morning', 'end', (ctx) => [
     { mark: 'k2.burst', actor: { id: 'hero', anim: 'stop' }, emote: { who: 'hero', icon: 'exclaim', ms: 800 }, sfx: 'heart', wait: 300 },   // 두 주먹을 꽉, 고개를 번쩍
     { cam: { zoom: { lv: 2, at: 'hero', port: 1 } }, ambient: 'room', wait: 200 },
-    Sy('hero', '엄마는 왜 기준이 맨날 달라져요!', { actor: { id: 'hero', anim: 'talk' }, cam: { shake: { amp: 1, ms: 200 } } }, { shake: true }),
+    Sy('hero', '엄마는 왜 기준이 맨날 바뀌어요!', { actor: { id: 'hero', anim: 'talk' }, cam: { shake: { amp: 1, ms: 200 } } }, { shake: true }),
     Sy('hero', '어젯밤이랑 오늘이랑 말이 정반대잖아요!', null, { shake: true }),
     { actor: { id: 'mom', anim: 'stand' }, wait: 500 },                                                  // 빗자루가 잠깐 멈춤
     N('엄마의 손에서 빗자루가 잠깐 멈춰 서요.'),
     { emote: { who: 'mom', icon: 'sweat', ms: 700 }, sfx: 'cloth', wait: 250 },                            // 파스 쪽이 당기는 듯 미간을 찌푸림
-    Sy('mom', '아침부터 말대꾸하지 말고 가방을 챙겨.', { actor: { id: 'mom', anim: 'scold' } }, { talk: 'scold', after: 'scold' }),
+    Sy('mom', '아침부터 말대꾸하지 말고 얼른 가방 챙겨.', { actor: { id: 'mom', anim: 'scold' } }, { talk: 'scold', after: 'scold' }),
     { actor: { id: 'hero', face: -1, walk: { to: -30, speed: 1.3, anim: 'walk' } }, cam: { zoom: { lv: 1, at: { x: 200, y: 124 } } } },
     // 쾅! — 화면이 크게 흔들리고 부엌 소리가 뚝 끊김
     { actor: { id: 'hero', show: false }, ...smp('door_slam', 0.8), cam: { shake: { amp: 3, ms: 420 } }, flash: 0.14 },
@@ -203,7 +203,7 @@
     { trans: { type: 'fade', out: false, ms: 700 } },
     N('재민이에게 따로 보낸다고 생각하며 적어요.'),
     { phone: true, call: S => { if (S.phone) S.phone.title = '우리 동네 지도 3모둠 (3)'; } },
-    Sy('hero', '서윤이가 자꾸 자르자고 해서 나도 너무 곤란해', null, { phone: true, me: true }),
+    Sy('hero', '서윤이가 자꾸 자르자고 해서 나도 진짜 답답해', null, { phone: true, me: true }),
     { phone: false, wait: 200 },
     N('전송을 누른 순간 방 제목이 눈에 들어와요.'),
     { ...PK().dudung('hero', 2)[0] },
@@ -213,12 +213,12 @@
     // 체험: 말풍선을 길게 눌러 지우기 — 꿈쩍도 안 함 → 해명 고르기 → 보내기 직전 서윤의 답장이 먼저
     { mark: 'k3.delete', hold: { label: '길게 눌러 메시지 지우기', ms: 1300, decay: 0.01, at: { actor: 'hero' } } },
     { caption: { text: '이미 모두가 읽은 메시지입니다', ms: 1600 }, cam: { shake: { amp: 1, ms: 200 } }, sfx: 'exclaim', wait: 900 },
-    { choice: { id: 'pk3', prompt: '무엇이라고 보낼까?', items: [{ label: '서윤아, 나쁜 뜻이 아니라…', value: 'a' }, { label: '재민이한테 보내려던 게…', value: 'b' }] } },
+    { choice: { id: 'pk3', prompt: '뭐라고 보낼까?', items: [{ label: '서윤아, 나쁜 뜻이 아니라…', value: 'a' }, { label: '재민이한테 보내려던 게…', value: 'b' }] } },
     { phone: true, call: S => { if (S.phone) S.phone.title = '우리 동네 지도 3모둠 (3)'; } }, smp('phone_buzz', 0.6),
-    Sy('seoyun', '그래. 내가 유난을 떨어서 미안하네.', null, { phone: true, name: '한서윤' }),
-    Sy('seoyun', '내일 병원에 가니까 너희 둘이 알아서 해.', null, { phone: true, name: '한서윤' }),
+    Sy('seoyun', '그래. 내가 유난 떨어서 미안하네.', null, { phone: true, name: '한서윤' }),
+    Sy('seoyun', '내일 병원 가니까 너희 둘이 알아서 해.', null, { phone: true, name: '한서윤' }),
     { phone: false, wait: 300 }, ...PK().heart(2),
-    N('재민이는 글을 읽고도 아무 답을 안 해요.'),
+    N('재민이는 메시지를 읽고도 아무 답을 안 해요.'),
     { tint: { col: '#141626', a: 0.55, ms: 900 }, sfx: 'thump' },   // 휴대폰을 엎어 둠 · 화면 불빛이 꺼짐
     N('화면 불빛이 꺼지며 어두운 방에 침묵이 차요.'),
     { trans: { type: 'fade', out: true, ms: 600 }, tint: { col: '#141626', a: 0 } },
@@ -228,7 +228,7 @@
   inject('dir.b23_school', { mark: '4.jaemin' }, (ctx) => [
     { mark: 'k4.alarm', prop: { id: 'plate', show: true }, tint: { col: '#1E2A4A', a: 0.55 }, ...smp('crossing_bell', 0.45), cam: { zoom: { lv: 2, at: { x: 232, y: 112 } } } },
     ticks(1600, 1.3), { prop: { id: 'plate', show: false }, tint: { col: '#1E2A4A', a: 0.15, ms: 300 } },
-    Th('(가위부터 치워야 해. 자르면 안 돼.)'),
+    Th('(가위부터 치워야 해… 자르면 안 되는데…)'),
     N('떨리는 손이 책상 위 가위 쪽으로 뻗어요.', { actor: { id: 'hero', anim: 'reach_desk' } }),
     // 찌익! — 소매 끝에 가위 손잡이가 걸려 날 끝이 모서리를 스침 → 화면 0.3초 정지
     ins('tear', { k: 0 }), smp('paper_tear', 0.7), insK(260, 0, 1), { cam: { shake: { amp: 1, ms: 160 } }, wait: 250 },
@@ -236,7 +236,7 @@
     { hero: 'sit_chair', emote: { who: 'hero', icon: 'exclaim', ms: 900 }, sfx: 'heart', wait: 300 },
     N('가위 끝에 걸려 문방구 골목 모서리가 찢겨요.'),
   ]);
-  inject('dir.b23_school', { say: '서윤이 말대로 자르려 했지?' }, () => [
+  inject('dir.b23_school', { say: '너 지금 서윤이 말대로 자르려 했지?' }, () => [
     N('바로 그 순간 교실 문이 드르륵 열려 버려요.'),
     { ...PK().dudung({ x: 190, y: 112 }, 2)[0] },
     N('재민이의 눈이 찢긴 종이와 가위에 딱 멎어요.'),
@@ -275,7 +275,7 @@
         actor: [{ id: 'hero', x: 30, face: 1, anim: 'hesitate' }, { id: 'jaemin', x: 300, face: 1, anim: 'talk' }, { id: 'seoyun', show: false }],
         prop: { id: 'doorA', frame: 2 }, cam: { x: 0, zoom: { lv: 1, at: { x: 120, y: 118 } } }, ambient: 'room', trans: { type: 'fade', out: false, ms: 700 } },
       { wait: 500 },
-      Th('(오늘은 꼭 먼저 미안하다고 말해야지.)', { emote: { who: 'hero', icon: 'dots', ms: 1000 } }),
+      Th('(오늘은 꼭 먼저 미안하다고 말해야지…)', { emote: { who: 'hero', icon: 'dots', ms: 1000 } }),
       N('뒷문 손잡이에 손을 올린 순간 목소리가 들려요.', { actor: { id: 'hero', anim: 'reach' } }),
       { ambient: null, wait: 400 },   // 복도 소음이 훅 줄어듦
       Sy('jaemin', NK(n, '…어차피 {N}[이/] 때문에 다 망가졌잖아.')),
@@ -299,8 +299,8 @@
   inject('dir.b34_school', { mark: '2.choice' }, () => [
     { mark: 'k7.teacher', sfx: 'step', wait: 380 }, { sfx: 'step', wait: 380 }, { sfx: 'step', wait: 500 },
     { cam: { zoom: { lv: 1, at: { x: 214, y: 112 } } }, actor: [{ id: 'hero', face: -1 }, { id: 'jaemin', face: -1 }, { id: 'seoyun', face: -1 }], wait: 300 },
-    Sy('teacher', '어, 3모둠은 내일이 발표인데 비었네?'),
-    Sy('teacher', '무슨 일이 있어? 아직 그림을 못 붙였니?'),
+    Sy('teacher', '어, 3모둠은 내일이 발표인데 아직 비었네?'),
+    Sy('teacher', '무슨 일 있어? 아직 그림 못 붙였니?'),
     hush(500),
     N('주변 모둠의 웅성거림이 한순간에 잦아들어요.'),
     N('재민이와 서윤이의 고개가 동시에 아래로 숙여져요.', { actor: [{ id: 'jaemin', anim: 'look_away' }, { id: 'seoyun', anim: 'look_away' }] }),
@@ -313,7 +313,7 @@
     Sy('jaemin', '제 그림은 찢어져서 그냥 빼고 내도 된대요.', { actor: { id: 'jaemin', anim: 'talk' } }, { cps: 24 }),
     Sy('teacher', '셋이 먼저 얘기를 좀 더 해 보렴.'),
     { sfx: 'step', wait: 400 }, { sfx: 'step', wait: 400 }, hush(600),
-    N('선생님이 지나간 자리에 칼 같은 침묵이 내려요.'),
+    N('선생님이 지나간 자리에 무거운 침묵이 내려앉아요.'),
     { actor: [{ id: 'jaemin', anim: 'arms_cross', face: -1 }, { id: 'seoyun', anim: 'sulk', face: -1 }, { id: 'hero', face: 1 }], sfx: 'chair' },
   ]);
 
@@ -334,7 +334,7 @@
     N('찌익 소리와 함께 수첩 종이에 구멍이 나요.'),
     N('엎어진 물통의 물이 전지 귀퉁이로 번져 가요.'),
     N('주인공이 휴지로 꾹 누르지만 선이 더 흐려져요.', { actor: { id: 'hero', anim: 'brush_crumbs' } }),
-    Th('(지우려고 할수록 다 망가지고 있잖아.)', { actor: { id: 'hero', anim: 'sit_desk' }, emote: { who: 'hero', icon: 'cloud', ms: 2600 } }),
+    Th('(지우려고 할수록 더 망가지잖아…)', { actor: { id: 'hero', anim: 'sit_desk' }, emote: { who: 'hero', icon: 'cloud', ms: 2600 } }),
     { tint: { col: '#141626', a: 0.4, ms: 1200 }, wait: 600 },
   ]);
 
@@ -347,7 +347,7 @@
       ins('clock', { insTxt: '4:50' }), ticks(1600),
       N('제출 마감까지 이제 딱 십 분밖에 안 남았어요.'), insOff(),
       { cam: { zoom: { lv: 2, at: { x: 220, y: 144 }, port: 1 } }, caption: { text: '마감까지 10분', ms: 4000 }, actor: [{ id: 'jaemin', walk: { to: 194, speed: 0.5, nowait: true } }, { id: 'seoyun', walk: { to: 244, speed: 0.5, nowait: true } }] },
-      Sy('seoyun', NK(n, '시간이 없어! 자를지 말지 {N}[아/야], 네가 정해!'), { actor: { id: 'seoyun', anim: 'point' } }),
+      Sy('seoyun', NK(n, '시간 없단 말이야! 자를지 말지 {N}[아/야], 네가 정해!'), { actor: { id: 'seoyun', anim: 'point' } }),
       Sy('jaemin', '내 그림을 자르라고? 너도 서윤이 편이야?', { actor: { id: 'jaemin', anim: 'plead' } }),
       N('두 친구의 목소리가 벽시계 초침과 겹쳐 울려요.'),
       { call: S => { S.insFast = true; } }, ins('clock', { insTxt: '4:51' }), ticks(1400, 1.4), insOff(),
@@ -355,7 +355,7 @@
       { choice: { id: 'pk9', prompt: '두 친구 사이에서…', items: [{ label: '잠깐만, 나도 생각 좀…', value: 'wait' }, { label: '그만 좀 해!', value: 'stop' }] } },
       { cam: { dark: 0, darkMs: 100, shake: { amp: 3, ms: 420 } }, flash: 0.2, actor: { id: 'hero', anim: 'talk' } },
       Sy('hero', '그만 좀 해! 둘 다 자기 사정만 말하잖아!', null, { shake: true }),
-      Sy('hero', '나도 이제 지쳤어! 둘 다 도저히 못 맞추겠어!', null, { shake: true }),
+      Sy('hero', '나도 이제 지쳤단 말이야! 둘 다 도저히 못 맞추겠어!', null, { shake: true }),
       // 뚝. — 초침까지 멎는 절대 정적, 두 친구가 두 걸음 물러섬, 입을 틀어막음
       { call: S => { if (S.props.clock) { S.props.clock.fps = 0; S.props.clock.anim = null; } }, ...hush(1500) },
       { actor: [{ id: 'jaemin', anim: 'flinch' }, { id: 'seoyun', anim: 'flinch' }], emote: [{ who: 'jaemin', icon: 'exclaim', ms: 900 }, { who: 'seoyun', icon: 'exclaim', ms: 900 }] },
@@ -392,7 +392,7 @@
       const h = S.actors.hero; const nx = Math.round(150 + 90 * k); if (nx > h.x) { if (h.anim !== 'walk_tube') api.anim(h, 'walk_tube'); h.x = nx; if (Math.random() < 0.08) api.sfx('snow_step', { v: 0.5 + k }); } else if (h.anim !== 'hold_tube') api.anim(h, 'hold_tube');
       S.tint = { col: '#E8EEF8', a: 0.26 * k }; S.cam.dark = 0.3 * k; S.cam.darkR = 0.7; } } },
     { actor: { id: 'hero', anim: 'hold_tube' }, sfx: 'heart', ...{} },
-    Th('(내가 뱉은 말도, 고른 길도 못 지워.)'),
+    Th('(내가 뱉은 말도, 고른 길도 못 지우는데…)'),
     N('발밑의 보도블록이 끝없는 눈길로 바뀌어요.', { tint: { col: '#E8EEF8', a: 0.36, ms: 900 } }),
     { sfx: 'wind', gust: 1, cam: { shake: { amp: 1, ms: 400 } }, wait: 500 },
   ], (def) => {

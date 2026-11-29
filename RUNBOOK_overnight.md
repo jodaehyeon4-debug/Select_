@@ -117,3 +117,8 @@ G. 진행 상황은 SendUserMessage로 짧게(아침에 볼 수 있게).
   → tools/posture_fix.py: 컷신 인물 18시트 서 있는 칸의 상체를 1~3칸 앞으로(가슴이 엉덩이 위로) — 원본 assets_src/dir/_preposture/.
 - 22:03 1차 검수 전부 완료(5장·사정·고조 포함) → 로컬. 2차 입말 1장 d1de·2장 9eb2 시작.
 - 22:26 2차 입말 1·2장 완료(키 같음). 3장 12cf·4장 69ca 시작.
+
+## ▶ 11/29(일) 14:20~ 
+- 제작자: 철학자 초상 = 맨 처음 일러스트(11/19 원화→80×90 도트)로 되돌림 → images/px/phil_face_v1·phil_argue_v1, make_phil.py가 _v1 복원, flow.js PW/PH 40×45(2배 촘촘), face_crop C=64. 게임 1795929962-579a, GitHub d72e923.
+- 제작자: "이 화풍대로 전수검토" → 원화 없던 11명(plato king leguin kohlberg nozick nagel williams ross jonas greene duke_she)+thomson 새로 생성 예정: Higgsfield nano_banana_pro(무료 무제한, 제작자 승인), 참고 media kant 37c7e024 / mill 4d935b97 / sartre 24ce83b7 / gilligan eee8345b, 프롬프트 /tmp/philgen.json. 동시 8건 한도로 대기 중.
+- 제작자: 아이 말투 꼼꼼히(예: '금요일에 하면 다 늦는단 말이야!', 속마음 '(재민이 말을 들으면... 서윤이가...)') → neon_review2_rule.md 추가 절. 컷신 어린이판 715줄 dir_kid_lines.md → job 20261129-143145-68c0(→dir_kid_r.md), 5장 2차 job -3eaf. 3·4장 r2 회수·키 일치.

@@ -55,12 +55,12 @@
   D.scenes['dir.b34_school'] = function (ctx) {
     const T = {
       cap: '[목요일 · 5학년 교실]',
-      n1: '한서윤이 구르는 연필을 줍지도 않고 입술을 깨물어요.', sy1: '약속이랑 다르잖아. 내 몫만 따로 낼까?', // 스토리 보강 B
-      jm1: '그래, 나도 내 그림을 뺄게.', n2: '재민이가 의자를 드르륵 밀고 창밖으로 등을 돌려요.',
+      n1: '서윤이가 굴러가는 연필을 줍지도 않고 입술을 깨물어요.', sy1: '약속이랑 다르잖아… 그냥 내 몫만 따로 낼까?', // 스토리 보강 B
+      jm1: '그래, 그럼 나도 내 그림 뺄게.', n2: '재민이가 의자를 드르륵 밀고 창밖으로 등을 돌려요.',
       ask: '누구에게 먼저 말할까?', oJ: '재민이에게 먼저 말한다', oS: '서윤이에게 먼저 말한다',
-      h1: '잠깐만, 나 어제 자르려던 게 아니라…', n3: '대답 없이 필통 지퍼 닫는 소리만 드르륵 울려요.',
-      n4: '하루 종일 모둠 책상에 말소리가 끊겨요.', n5: '쉬는 시간, 주인공이 창가 책상 밑에 수첩을 펴요.',
-      t1: '어제 바로 말했더라면… 아니, 똑같았나.', t2: '게임도 숨겼는데 왜 하나도 안 풀려.', rub: '연타해서 지우개로 문지르기',
+      h1: '아니, 잠깐만… 나 어제 자르려던 게 아니라…', n3: '대답 없이 필통 지퍼 닫는 소리만 드르륵 울려요.',
+      n4: '하루 종일 모둠 책상에서 아무도 말을 안 해요.', n5: '쉬는 시간, 주인공이 창가 책상 밑에 수첩을 펴요.',
+      t1: '어제 바로 말했더라면… 아니, 그래도 똑같았을까…', t2: '게임도 숨겼는데 왜 하나도 안 풀리는 거야…', rub: '연타해서 지우개로 문지르기',
     };
     const cls = ST().cls(); cls.props.notebook = { sheet: 'prop_notebook', x: 120, y: 127, z: 11, frame: 0, show: false };
     cls.layers = [{ img: 'bg_cls_sky_day', par: 0.15 }, { img: 'bg_cls_room', par: 1 }, { img: 'bg_cls_fg', par: 1.25, front: true }]; // 검수: 목요일 흐린 오후(쉬는 시간) — 노을 하늘 대신
@@ -115,8 +115,8 @@
   // ③ real.b34.kitchen — 목요일 저녁 부엌 문틈 / 체험: 길게 눌러 귀 기울이기
   D.scenes['dir.b34_kitchen'] = function (ctx) {
     const T = {
-      n1: '저녁 늦게 목이 말라 물컵을 들고 나와요.', n2: '반쯤 열린 부엌 문틈으로 엄마 목소리가 새어요.',
-      m1: '나도 이쪽 말 들으면 저쪽이 걸리고…', m2: '아까 애한테 괜히 화냈나 봐. 미안하네.',
+      n1: '저녁 늦게 목이 말라 물컵을 들고 나와요.', n2: '반쯤 열린 부엌 문틈으로 엄마 목소리가 새어 나와요.',
+      m1: '나도 이쪽 말 들으면 저쪽이 걸리고…', m2: '아까 애한테 괜히 화냈나 봐. 자꾸 마음에 걸리네.',
       n3: '주인공이 빈 물컵을 두 손으로 꼭 쥐어요.', n4: '소리 안 나게 발끝을 들어 방으로 돌아와요.', ear: '길게 눌러 귀 기울이기',
     };
     return {
@@ -159,7 +159,7 @@
 
   // ④ real.b34.unseal — 목요일 밤: 양말 밑 CD 를 다시 꺼내 본체에 / 체험: 길게 눌러 CD 꺼내기
   D.scenes['dir.b34_unseal'] = function (ctx) {
-    const T = { n1: '엄마의 한숨과 지우개 소리가 귀에 맴돌아요.', t1: '게임 때문이 아니었어. 엄마도 헷갈리는데.', n2: '양말 밑에 숨겨 둔 은빛 CD를 다시 꺼내요.', n3: '본체에 딸깍 밀어 넣자 디스크가 돌기 시작해요.', take: '길게 눌러 양말 밑 CD 꺼내기' };
+    const T = { n1: '엄마 한숨이랑 지우개 소리가 자꾸 귀에 맴돌아요.', t1: '게임 때문이 아니었어… 엄마도 헷갈리는데…', n2: '양말 밑에 숨겨 둔 은빛 CD를 다시 꺼내요.', n3: '본체에 딸깍 밀어 넣자 디스크가 돌기 시작해요.', take: '길게 눌러 양말 밑 CD 꺼내기' };
     return {
       id: 'dir.b34_unseal', next: 'dir.cut4', start: 'bed',
       stages: { bed: ST().bed(), room: roomOff() },
@@ -227,7 +227,7 @@
     c.crumbs = c.crumbs.filter(p => { p.ph += 0.03; p.x += p.vx + Math.sin(p.ph) * 0.12; p.y += p.vy; p.life--; return p.life > 0; });
   }
   D.scenes['dir.cut4'] = function (ctx) {
-    const T = { h1: '아무것도 안 보이는데, 어디부터 켜야 해.', light: '길게 눌러 불씨 켜기' };
+    const T = { h1: '아무것도 안 보이는데… 어디부터 켜야 하지?', light: '길게 눌러 불씨 켜기' };
     const api = D.api;
     const cls = ST().cls(); cls.props.notebook = { sheet: 'prop_notebook', x: 228, y: 122, z: 7, frame: 3 }; cls.ambient = null; cls.layers = [{ img: 'bg_cls_sky_day', par: 0.15 }, { img: 'bg_cls_room', par: 1 }, { img: 'bg_cls_fg', par: 1.25, front: true }]; // 검수: 목요일 오후(흐림)
     const set = (key, i, to, ms) => S => { const c = c4(S); const from = i == null ? c[key] : c[key][i]; return api.tween(ms, k => { if (i == null) c[key] = lerp(from, to, k); else c[key][i] = lerp(from, to, k); }); };
