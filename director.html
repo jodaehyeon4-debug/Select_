@@ -2383,7 +2383,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
 
   // ── ch1.open.v5 (어른판 1장 시작) ──
   D.scenes['dir.ch1_open@adult'] = function (ctx) {
-    const T = { h1: '어? 내가 여기 들어왔네?', no1: '왔네. 바람 차니까 어서 올라타.', h2: '어, 아저씨… 아까 그 가게에서…',
+    const T = { h1: '어…? 내가 여기 들어온 거야?', no1: '왔네. 바람 차니까 어서 올라타.', h2: '어, 사장님…? 아까 그 가게에서…',
       no2: '가게라니, 난 여기 관리소장이야.', no3: '브레이크는 고장 났어. 대신 저 레버만 먹혀.', no4: '종점까지 가면 저 회중시계 태엽 돌려 줄게.', h3: '…정말로 되감을 수 있어요?', watch: '길게 눌러 회중시계 들여다보기' };
     return {
       id: 'dir.ch1_open@adult', next: 'game:ch1', start: 'ms',
@@ -2440,12 +2440,12 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   D.scenes['dir.b12_morning@adult'] = function (ctx) {
     const nick = nickOf(ctx); const v = (ctx && ctx.vars && ctx.vars['w1-1']) || 'A';
     const V = {
-      A: { prop: 'jar', n1: '쨍그랑. 찬장 위 손님용 원두 유리병 하나가 깨진다.', h1: '아… 한 스푼만 덜어 내려 했는데.', y1: nick + ' 씨, 가만히 서 있어요. 유리 밟아요.', h2: '죄송해요, 팀장님. 병 하나밖에 안 깼어요.',
-        y2: '유리병을 하나 깬 게 문제가 아니잖아요.', y3: '손님용 비품에 말도 없이 손댄 게 잘못이죠.', n2: '윤 팀장이 쓰레받기를 들고 싱크대 쪽으로 돌아선다.', t1: '어젯밤엔 내가 많이 깬 쪽이라 했는데, 반대네.', yAct: 'sweep', heroX: 262, sfx: 'clink' },
-      B: { prop: 'cups', n1: '와장창. 회의 준비를 도우려던 쟁반이 바닥에 떨어진다.', h1: '어젯밤 일도 있고 해서 먼저 챙기려 했는데…', n1b: '윤 팀장이 걸레를 들고 와 젖은 바닥을 살펴본다.', y1: '괜찮아요? 뜨거운 물은 안 튀었어요?',
-        y2: '도우려는 마음은 알겠는데, 조심 좀 하셔야죠.', y3: '회의 직전에 잔을 이렇게 다 깨 버리면 어떡해요.', n2: '주인공이 마른 행주를 쥔 채 문 앞에 멈춰 선다.', t1: '어젯밤엔 내가 몰래 한 쪽이라 했는데, 다르네.', yAct: 'wipe', heroX: 160, sfx: 'clatter' },
-      C: { prop: 'cloth', n1: '물컵이 살짝 기울며 식탁보와 출력물 끝이 젖는다.', h1: '어, 금방 닦을게요. 그냥 실수였어요.', n1b: '윤 팀장이 휴지를 몇 장 뽑아 식탁보 위에 얹는다.', y1: '다친 데 없죠? 종이는 다시 뽑아야겠네.',
-        y2: '새벽에도 안 자더니 아침부터 또 이러네요.', y3: '실수든 일부러든 조심을 안 하는 건 매한가지잖아요.', n2: '윤 팀장이 젖은 종이를 들고 탕비실 밖으로 나간다.', t1: '어젯밤엔 내가 둘이 같다 했는데, 왜 다 묶여.', yAct: 'tissue', heroX: 160, sfx: 'pop' },
+      A: { prop: 'jar', n1: '쨍그랑. 찬장 위 손님용 원두 유리병 하나가 깨진다.', h1: '아… 한 스푼만 덜려던 건데…', y1: nick + ' 씨, 가만히 있어요. 유리 조심하고요.', h2: '팀장님, 죄송합니다. 병 하나 깨진 거라 금방 치울게요.',
+        y2: '하나 깬 게 문제가 아니잖아요.', y3: '손님용 비품에 말도 없이 손대시면 어떡해요.', n2: '윤 팀장이 쓰레받기를 들고 싱크대 쪽으로 돌아선다.', t1: '분명 많이 깬 쪽이라 골랐는데… 정반대잖아…', yAct: 'sweep', heroX: 262, sfx: 'clink' },
+      B: { prop: 'cups', n1: '와장창. 회의 준비를 도우려던 쟁반이 바닥에 떨어진다.', h1: '죄송합니다, 팀장님. 먼저 챙겨 두려고 했는데…', n1b: '윤 팀장이 걸레를 들고 와 젖은 바닥을 살펴본다.', y1: '괜찮아요? 뜨거운 물은 안 튀었어요?',
+        y2: '도우려는 마음은 알겠는데, 조심 좀 하셔야죠.', y3: '회의 직전에 잔을 이렇게 다 깨 버리면 어떡해요.', n2: '주인공이 마른 행주를 쥔 채 문 앞에 멈춰 선다.', t1: '분명 몰래 한 쪽이 잘못이라 골랐는데… 전혀 다르잖아…', yAct: 'wipe', heroX: 160, sfx: 'clatter' },
+      C: { prop: 'cloth', n1: '물컵이 살짝 기울며 식탁보와 출력물 끝이 젖는다.', h1: '아, 죄송합니다. 금방 닦을게요, 잠깐 손이 미끄러져서…', n1b: '윤 팀장이 휴지를 몇 장 뽑아 식탁보 위에 얹는다.', y1: '다친 데 없죠? 종이는 다시 뽑아야겠네.',
+        y2: '새벽에도 안 자더니 아침부터 또 이러네요.', y3: '실수든 일부러든 조심을 안 하는 건 마찬가지잖아요.', n2: '윤 팀장이 젖은 종이를 들고 탕비실 밖으로 나간다.', t1: '어젯밤엔 둘이 똑같다 했는데… 왜 한꺼번에 엮이는 건지…', yAct: 'tissue', heroX: 160, sfx: 'pop' },
     }[v];
     const hold = v === 'C' ? '길게 눌러 젖은 출력물 모서리 누르기' : '길게 눌러 가만히 서 있기';
     return {
@@ -2477,7 +2477,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
 
   // ── real.b12.school (화요일 오후 기획팀 회의실 · 갈등 1단계) ──
   D.scenes['dir.b12_school@adult'] = function (ctx) {
-    const T = { sy1: '분량이 너무 커요. 끝부분 조금 잘라 맞추죠.', jm1: '밤새 현장 확인해서 넣은 건데 그걸 왜 잘라요.', n1: '두 사람의 시선이 나란히 주인공 쪽으로 향한다.', n2: '주인공이 마른입술만 떼고 소매 끝을 쥔다.',
+    const T = { sy1: '분량이 너무 넘쳐요. 뒷부분 좀 줄여서 맞추죠.', jm1: '그걸 줄이자고요? 제가 밤새 현장 확인해서 넣은 건데…', n1: '두 사람의 시선이 나란히 주인공 쪽으로 향한다.', n2: '주인공이 마른입술만 떼고 소매 끝을 쥔다.',
       jm2: '야, 넌 아무 말도 안 할 거야?', jm3: '너 또 서윤 선배 눈치만 보고 있지.', n3: '송재민이 자료를 챙겨 회의실 밖으로 걸어 나간다.', n4: '한서윤도 말없이 노트북을 덮고 자리에서 일어난다.',
       ask: '펜을 들까?', o1: '펜을 든다', o2: '들지 않는다' };
     return {
@@ -2506,7 +2506,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
 
   // ── real.b12.night (퇴근길 → 자취방, 검은 수첩 한 줄 → 노트북) ──
   D.scenes['dir.b12_night@adult'] = function (ctx) {
-    const T = { n1: '가로등 아래 보도블록을 밟는 발걸음이 한 박자씩 느리다.', t1: '뭘 말해도 어긋나고, 가만있어도 어긋나네.', n2: '수첩에 적는다. "어젯밤엔 맞았는데 왜 다 반대야?"', n3: '푸른 불빛이 켜지며 다음 역 선로가 천천히 열린다.', on: '길게 눌러 노트북 켜기' };
+    const T = { n1: '가로등 아래 보도블록을 밟는 발걸음이 한 박자씩 느리다.', t1: '말을 꺼내도 어긋나고, 가만있어도 어긋나고…', n2: '수첩에 적는다. "어젯밤엔 맞았는데 왜 다 반대야?"', n3: '푸른 불빛이 켜지며 다음 역 선로가 천천히 열린다.', on: '길게 눌러 노트북 켜기' };
     return {
       id: 'dir.b12_night@adult', next: 'game:ch2', start: 'st',
       stages: { st: Object.assign(ST().st(), { vignette: 0.4, bgColor: '#1E1A2E' }), r: studio(false) },
@@ -2547,8 +2547,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   // ── real.b23.school (수요일 오후 회의실 · 메모 · 재민의 오해) ──
   D.scenes['dir.b23_school@adult'] = function (ctx) {
     const T = { n1: '코트 주머니에 손을 넣자 서늘한 쇠 동전이 닿는다.', n2: '「오래뜰」 거스름돈 500원, 어젯밤 동전과 무게가 같다.', n3: '탁자 위 제안서 표지에 한서윤 선배 메모가 붙어 있다.', memo: '외근 다녀올게요. 넘치는 부분은 정리해 줘요. — 서윤',
-      n4: '종이 위로 붉은 버튼판 잔상이 1초 스치고 사라진다.', t1: '자르면 재민이 밤샌 게 날아가고, 두면 틀이 무너져.', n5: '주인공이 펜도 못 든 채 출력본 모서리를 만지작거린다.', n6: '접혀 있던 재민의 수정안 끝을 손끝으로 살며시 편다.',
-      jm1: '너 지금 뭐 하는 거야? 선배 말대로 내 분량을 자르려 했지?', h1: '아니야, 재민아. 자르려던 게 아니라 접힌 곳을—', jm2: '너까지 이러면 나 할 말이 없어. 알아서 빼.', n7: '재민이 돌아서며 회의실 유리문을 세게 밀어 닫는다.',
+      n4: '종이 위로 붉은 버튼판 잔상이 1초 스치고 사라진다.', t1: '줄이면 재민이가 밤새 쓴 게 날아가고… 그냥 두면 전체 틀이 무너지는데…', n5: '주인공이 펜도 못 든 채 출력본 모서리를 만지작거린다.', n6: '접혀 있던 재민의 수정안 끝을 손끝으로 살며시 편다.',
+      jm1: '너 지금 뭐 해? 선배 말대로 내 거 자르려던 거지?', h1: '아니야, 재민아. 자르려던 게 아니라, 여기 접혀 있어서—', jm2: '너까지 이러면 나 할 말이 없어. 알아서 빼.', n7: '재민이 돌아서며 회의실 유리문을 세게 밀어 닫는다.',
       n8: '닫히는 유리문 소리가 취소 없는 차단기처럼 귀에 꽂힌다.', n9: '유리문 너머로 재민의 뒷모습이 복도 끝에 사라진다.', open: '길게 눌러 접힌 끝 펴기' };
     return {
       id: 'dir.b23_school@adult', next: 'dir.b23_night', start: 'm', fxScreen: (g, S, o) => D.INS ? D.INS.fxScreen(g, S, o) : false,
@@ -2860,11 +2860,11 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   // ② real.b34.school@adult — 목요일 회사 사무실 / 체험: 둘 사이에서 입을 열기(어느 쪽이든 목이 잠김) + 연타해서 수첩 문지르기
   D.scenes['dir.b34_school@adult'] = function (ctx) {
     const T = { cap: '[목요일 · 회사 사무실]',
-      n1: '외근에서 돌아온 서윤 선배가 빈칸 투성이 초안을 펼친다.', s1: '약속이랑 다르잖아요. 어제 정리해 두기로 했잖아요.', j1: '내 수정안을 자르려다 말았다며. 그러니까 비어 있지.', // 스토리 보강 D-B: 한서윤 해요체 교정(코디네이터 결정)
-      s2: '임원 보고가 내일인데 내 파트만 따로 올릴까?', j2: '선배 마음대로 하세요. 저도 수정안 뺄게요.',
-      ask: '둘 사이에서 입을 열까?', o1: '잠깐만, 어제 오해가 있었어', o2: '내 잘못이야, 내가 정리할게',
+      n1: '외근에서 돌아온 서윤 선배가 빈칸 투성이 초안을 펼친다.', s1: '약속이랑 다르잖아요. 어제 정리해 두기로 했잖아요.', j1: '내 거 자르려다 말았다며. 그러니까 비어 있지.', // 스토리 보강 D-B: 한서윤 해요체 교정(코디네이터 결정)
+      s2: '임원 보고가 내일인데… 그냥 제 파트만 따로 올릴까요?', j2: '선배 마음대로 하세요. 저도 수정안 뺄게요.',
+      ask: '둘 사이에서 입을 열까?', o1: '잠깐만요, 어제 오해가 있었어요', o2: '제 잘못이에요, 제가 정리할게요',
       n2: '입술만 달싹였지만 키보드 소리만 사무실을 채운다.', n3: '점심 뒤 창가에서 수첩 메모 위로 지우개를 문지른다.',
-      t1: '게임을 꺼도 아무것도 안 멈추잖아.', t2: '그때 말이라도 꺼냈더라면… 가루만 하얗게 쌓였어.', rub: '연타해서 지우개로 문지르기' };
+      t1: '게임을 꺼도… 아무것도 안 멈추잖아…', t2: '그때 말이라도 꺼냈더라면… 지우개 가루만 쌓이네…', rub: '연타해서 지우개로 문지르기' };
     const typing = { call: (S, api) => { let n = 0; const id = setInterval(() => { if (n++ > 9 || S.skip) return clearInterval(id); api.sfx(n % 3 ? 'blip' : 'clack'); }, 130); } };
     return {
       id: 'dir.b34_school@adult', next: 'dir.b34_kitchen', start: 'o', fxScreen: (g, S, o) => D.INS ? D.INS.fxScreen(g, S, o) : false,
@@ -2913,8 +2913,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   // ③ real.b34.kitchen@adult — 목요일 저녁 탕비실 문 앞 / 체험: 길게 눌러 문틈에 귀 기울이기
   D.scenes['dir.b34_kitchen@adult'] = function (ctx) {
     const T = { n1: '야근 전 빈 머그컵을 들고 탕비실로 향한다.', y1: '네, 본부장님. 내일 일정 맞추겠습니다.',
-      n2: '통화가 끊긴 뒤 탕비실 안에 긴 숨소리가 떨어진다.', y2: '위아래 눈치 보느라 아까 괜히 날을 세웠네.',
-      y3: '이쪽 들으면 저쪽이 걸리고, 나도 모르겠다.', t1: '정답을 쥔 줄 알았던 팀장님도 흔들리고 있어.', ear: '길게 눌러 문틈에 귀 기울이기' };
+      n2: '통화가 끊긴 뒤 탕비실 안에 긴 숨소리가 떨어진다.', y2: '위아래 눈치 보다가… 아까 괜히 날을 세웠네.',
+      y3: '이쪽 말을 들으면 저쪽이 걸리고… 나도 모르겠다.', t1: '다 알고 계신 줄 알았는데… 팀장님도 흔들리고 있었구나…', ear: '길게 눌러 문틈에 귀 기울이기' };
     return {
       id: 'dir.b34_kitchen@adult', next: 'dir.b34_unseal', start: 'hall',
       stages: { hall: { w: 384, floor: 150, ambient: 'room', vignette: 0.34, bgColor: '#1A1E2C', camX: 0, layers: [{ img: 'bg_pantry_door', par: 1 }],
@@ -2943,7 +2943,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
 
   // ④ real.b34.unseal@adult — 목요일 밤 자취방: 이불을 걷고 서랍 양말 밑 디스크를 다시 / 체험: 길게 눌러 꺼내기
   D.scenes['dir.b34_unseal@adult'] = function (ctx) {
-    const T = { n1: '불 꺼진 방, 지우개 가루처럼 못 한 말들이 머릿속에 번진다.', t1: '게임 탓이 아니었어. 팀장님도 헷갈리는데 어떡하지.',
+    const T = { n1: '불 꺼진 방, 지우개 가루처럼 못 한 말들이 머릿속에 번진다.', t1: '게임 탓이 아니었네… 팀장님도 헷갈리시는데, 난 어떡하지…',
       n2: '딸깍, 디스크가 들어가며 노트북 회전음이 낮게 울린다.', n3: '푸르스름한 빛이 방을 채우고, 화면 위로 어두운 사무실이 겹친다.', take: '길게 눌러 양말 밑 디스크 꺼내기' };
     const r = studio(false); r.props.coin.show = false; r.lights[0].a = 0.1;
     return {
@@ -3305,10 +3305,10 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     const T = { cap: '[금요일 퇴근 직전 · 회의실]',
       n1: '회의실 문틈으로 본부장실의 짧은 안내 목소리가 스친다.', v1: '기획팀 제안서, 못 끝냈으면 월요일 아침에 보고해요.',
       n2: '문이 닫히자 회의실 안에 무거운 정적이 내려앉는다.', n3: '송재민이 수정본 뭉치를 가방에 쑤셔 넣으며 팔짱을 낀다.',
-      j1: '내가 빠질게. 내 현장안을 빼면 딱 맞잖아.', s1: '재민 씨, 누가 빠지래요? 마감 맞추자는 거잖아요.',
+      j1: '그냥 내가 빠질게. 내 거 빼면 딱 맞잖아.', s1: '재민 씨, 누가 빠지래요? 마감 맞추자는 거잖아요.',
       s2: '저도 더는 못 붙잡겠어요. ' + nick + ' 씨가 알아서 정해요.', s3: '월요일 아침까지만 최종본 넘겨 주세요. 먼저 갈게요.',
       ask: '누구를 붙잡을까?', oJ: '재민아, 잠깐만 얘기해', oS: '선배, 같이 정리해요',
-      h1: '잠깐만… 나도 둘 다 말이 맞아서…', n4: '철커덕, 회의실 문이 닫히며 복도 발소리가 멀어진다.',
+      h1: '잠깐만요… 저도 두 분 말씀이 다 맞아서…', n4: '철커덕, 회의실 문이 닫히며 복도 발소리가 멀어진다.',
       n5: '빈 회의실에 남은 주인공이 흩어진 서류를 파일철에 끼운다.', n6: '무거운 파일철을 품에 안고 어두워진 퇴근길 골목으로 나선다.', file: '여러 번 눌러 서류 끼우기' };
     return {
       id: 'dir.b45_school@adult', next: 'dir.cut5', start: 'm', fxScreen: (g, S, o) => D.INS ? D.INS.fxScreen(g, S, o) : false,
@@ -3352,11 +3352,11 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   D.scenes['dir.b45_alley_mom@adult'] = function (ctx) {
     const nick = nickOf(ctx); const fromCut = ctx && ctx.vars && ctx.vars.c5;
     const T = { y1: nick + ' 씨, 여기 있었네요.', n1: '먹색 어둠이 걷히며 가로등 호박빛이 눈앞에 번진다.',
-      n2: '주인공이 깜짝 놀라 고개를 들며 파일철을 고쳐 안는다.', h1: '팀장님…? 여기까지 어떻게 오셨어요.',
-      y2: '편의점 들렀다 골목으로 가는 걸 봤어요.', y3: '추운데 왜 혼자 앉아 있어요. 이거 들어요.', warm: '길게 눌러 캔커피 온기 느끼기',
-      y4: '화요일 아침 일… 내가 사과하고 싶었어요.', y5: '요 며칠 위아래 눈치 보느라 나도 흔들렸네요.',
+      n2: '주인공이 깜짝 놀라 고개를 들며 파일철을 고쳐 안는다.', h1: '팀장님…? 여기까지 어떻게 오셨어요?',
+      y2: '편의점 들렀다 골목으로 가는 걸 봤어요.', y3: '추운데 왜 여기서 혼자 앉아 있어요. 자, 이거 마셔요.', warm: '길게 눌러 캔커피 온기 느끼기',
+      y4: '화요일 아침 일은… 미안했어요. 내가 너무 날을 세웠네요.', y5: '요 며칠 위아래 치이다 보니까 나도 기준 없이 흔들렸네요.',
       n3: '주인공이 캔커피를 내려다보며 어제 탕비실 문틈을 떠올린다.', h2: '저도… 어디에 맞춰야 할지 계속 헷갈렸어요.',
-      y6: '팀장이라고, 어른이라고 다 아는 게 아니더라고요.', y7: '이쪽 들으면 저쪽이 걸리고, 나도 자꾸 헤매요.',
+      y6: '팀장이라고, 어른이라고 다 아는 게 아니더라고요.', y7: '이쪽 말을 들으면 저쪽이 걸리고… 나도 자꾸 헤매요.',
       y8: '제안서는 월요일 아침에 셋이 앉아서 다시 풀어요.', y9: '너무 혼자 다 떠안고 있지 마요. 이제 얼른 들어가요.',
       h3: '네, 팀장님… 커피 잘 마실게요.', n4: '주인공이 검은 수첩과 파일철을 품에 안고 골목을 걷는다.' };
     return {
@@ -4131,7 +4131,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         { mark: '2.flip', cam: { zoom: { lv: 1, at: { x: 192, y: 96 } } }, wait: 600 },
         { hold: { label: '길게 눌러 반사면 들여다보기', ms: 1300, decay: 0.008, at: { x: 192, y: 96 }, onProgress: (k, S) => { S.props.refl2.alpha = Math.round(0.65 * k * 16) / 16; } } },
         { sfx: ['tick', 'heart'], cam: { shake: { amp: 1, ms: 300 } }, call: S => tweenProp(S, 'refl2', 900, (p, k) => { p.alpha = 0.65 * (1 - k); }) },
-        { say: { who: 'hero', think: true, text: '(어젯밤이랑 정반대잖아.)' }, actor: { id: 'hero', x: 192, y: 97 } },
+        { say: { who: 'hero', think: true, text: '(어젯밤이랑… 정반대잖아…)' }, actor: { id: 'hero', x: 192, y: 97 } },
         // 샷 3: 구두가 탕비실 문턱을 넘어 사무실 복도 카펫으로 — 신발 자리를 고정한 채 바닥만 바뀌는 매치컷, 걸음이 무겁게 느려지며 페이드
         { mark: '3.shoes', prop: [{ id: 'refl', show: false }, { id: 'shoes', show: true, frame: 0 }], cam: { zoom: { lv: 2, at: { x: 192, y: 118 } } }, sfx: 'step', wait: 450 },
         { prop: { id: 'shoes', frame: 1 }, sfx: 'step', wait: 350 },
@@ -4767,7 +4767,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     const api = D.api;
     const T = { cap: '[토요일 아침 · 자취방]',
       n1: '커튼 틈으로 들어온 토요일 아침 햇살이 책상 위를 비춘다.', n2: '주인공이 노트북 덮개를 닫고 미지근한 물 한 잔을 마신다.',
-      n3: '휴대폰 화면에 윤 팀장의 짧은 메시지가 와 있다.', m1: '어제 캔커피 고마웠어요. 주말엔 일 잊고 쉬세요.',
+      n3: '휴대폰 화면에 윤 팀장의 짧은 메시지가 와 있다.', m1: '어제 얘기해 줘서 고마웠어요. 주말엔 일 잊고 푹 쉬세요.',
       n4: '주인공이 코트를 걸치고 현관을 나서다 문턱에 발끝이 걸린다.', n5: '벽을 짚고 멈춰 선 뒤 피식 웃으며 신발 끈을 고쳐 묶는다.',
       tie: '길게 눌러 신발 끈 단단히 묶기', t1: '예전 같으면 뭘 잘못해서\n하루가 꼬이나 했겠지.', t2: '문턱이 조금 높았고,\n끈이 풀렸을 뿐인데.' };
     return {
@@ -4812,7 +4812,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     const T = { cap: '[토요일 낮 · 골동품 가게 「오래뜰」]',
       n1: '역 뒤 좁은 골목 모퉁이, 「오래뜰」은 사라지지 않고 열려 있다.', n2: '문 위 작은 종이 딸랑 울리고 오래된 종이 냄새가 감돈다.',
       n3: '진열대 구석, 디스크가 있던 자리에 낡은 회중시계 하나가 놓여 있다.', n4: '가게 주인이 안경 너머로 주인공을 보며 김 나는 보리차 컵을 내민다.',
-      h1: '사장님, 이 디스크 좀 이상해요.', h2: '고른 대로 안 굴러가고 자꾸 현실이랑 겹쳐 헷갈렸어요.',
+      h1: '사장님, 이 디스크 좀 이상해요.', h2: '고른 대로 되지도 않고, 자꾸 현실이랑 겹쳐서 헷갈렸어요.',
       ask: '무엇을 살펴볼까?', i1: '낡은 회중시계', i2: '김 나는 보리차 컵', i3: '「오래뜰 5호선」 디스크 케이스',
       o1: '게임이 세상을 뒤집은 게 아니야.', o2: '원래 세상이 네가 고른 대로만 굴러가질 않아.',
       o3: '그래서 다들 헷갈리면서 또 고르는 거야.', n5: '주인공이 디스크 케이스를 들어 보이며 조심스레 묻는다.',
@@ -4862,8 +4862,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     const T = { cap: '[월요일 아침 · 회사 회의실]',
       n1: '월요일 아침 회의실에 세 사람이 마주 앉는다.', n2: '테이블 가운데 놓인 제안서 출력물 위로 어색한 침묵이 흐른다.',
       n3: '주인공이 숨을 한 번 고른 뒤 검은 「돌아보기 수첩」을 펼쳐 놓는다.', h1: '서윤 선배, 재민아. 먼저 할 말이 있어요.',
-      h2: '처음부터 두 사람 말이 다 맞아서 계속 못 골랐어요.', h3: '눈치만 보다가 제 생각을 말 못 해서… 두 사람 다 미안해요.',
-      j1: '나도 수정 늦게 넘겨 민망해서 괜히 틱틱댔어.', s1: '나도 마감 탓에 너무 몰아붙였어요. 미안해요, ' + nick + ' 씨.',
+      h2: '처음부터 두 분 얘기가 다 맞아서 계속 못 골랐어요.', h3: '눈치만 보다가 제 생각을 못 꺼내서… 선배, 죄송해요. 재민아, 너한테도 미안해.',
+      j1: '나도 수정본 늦게 넘겨서 민망한데 괜히 틱틱댔어.', s1: '저도 마감 때문에 너무 몰아붙였어요. 미안해요, ' + nick + ' 씨.',
       n4: '주인공이 필통에서 닳은 지우개를 꺼내 연필 구분선을 가리킨다.', h4: '원래 칸에 끼우지 말고 선을 아예 다시 그어 볼까요?',
       erase: '길게 눌러 연필 구분선 지우기', draw: '길게 눌러 새 칸 선 긋기',
       n5: '한 번에 말끔해지진 않아도, 막혀 있던 목차가 자리를 잡는다.', n6: '블라인드 사이로 들어온 아침 햇살이 세 사람의 손을 환하게 비춘다.' };
@@ -5554,7 +5554,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     const T = { n1: '깊은 밤 개울 물소리가 돌 역사 벽에 낮게 부딪힌다.', n2: '보름달 아래 5호 광차가 저울리역 승강장에 멈춘다.',
       n3: '주인공이 코트 주머니에서 손을 빼며 다리를 올려다본다.', h1: '저 다리, 가운데만 받쳐져 있네요?',
       no1: '왔네, ' + nick + '. 개울 바람 차니까 머플러 여며.', no2: '여긴 저울리역, 저울 지키는 오춘자 할머니야.',
-      oc1: '어이구, 다 큰 어른이 어깨가 잔뜩 굳었네.', h2: '안녕하세요. 저 다리가 오늘 장치인가요?',
+      oc1: '어이구, 다 큰 어른이 어깨가 잔뜩 굳었네.', h2: '안녕하세요. 저 다리를 움직여야 하는 건가요?',
       oc2: '눈썰미는 빠르네. 개울 건너는 저울다리야.', oc3: '위 바구니에 추를 넣으면 끝이 위 선로로 올라가.',
       ask: '무엇을 살펴볼까?', o1: '칠판', o2: '시계탑', o3: '팻말', o4: '놋쇠 추',
       oc4: '아래 바구니에 넣으면 끝이 아래 선로로 내려앉고.', h3: '그럼 가운데 받침 위에 달린 고리는요?',
@@ -5980,11 +5980,11 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   // 1. 기획팀 회의실 — 체험: "어떻게 말할까?"(무엇을 골라도 입에서 나오는 말은 같음) + 연타로 수첩 글자 문지르기
   D.scenes['dir.a_meeting'] = function (ctx) {
     const T = {
-      jm1: '현장 수정이 길어졌어.\n오늘 밤에 꼭 정리해 올게.',
-      sy1: '내일 외근이에요. 오늘 틀\n안 잡으면 마감 밀려요.',
-      h1: '우선 틀만 잡고 재민이 칸은\n비워 두면 어떨까요.',
-      jm2: '서윤 선배 말대로 정해 두고\n나 빼려는 거지.',
-      sy2: "'대충' 비워 두면 작년처럼 내일 다 꼬여요.", jm3: '됐어. 내 현장 수정은 들을 생각도 없네.', // 스토리 보강 D-B(더할 2.5쪽)
+      jm1: '미안, 현장 수정이 길어졌어.\n오늘 밤에 꼭 정리해 올게.',
+      sy1: '내일 저 외근이거든요.\n오늘 안 잡으면 마감 밀려요.',
+      h1: '우선 틀만 잡아 두고\n재민이 파트는 비워 둘까요?',
+      jm2: '선배 말대로 다 정해 두고\n결국 나 빼려는 거잖아.',
+      sy2: "'대충' 비워 두면 작년처럼 내일 다 꼬여요.", jm3: '됐어, 내 현장 얘기는 들을 생각도 없네.', // 스토리 보강 D-B(더할 2.5쪽)
       n1: '주인공이 검은 수첩에 "누구 말을 들었어야" 적는다.',
       n2: '곧 닳은 지우개로 글자를 꾹 눌러 문지른다.',
       ask: '어떻게 말할까?', o1: '재민이 편을 든다', o2: '서윤 선배 편을 든다', o3: '둘 다 맞춰 본다',
@@ -6040,8 +6040,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   D.scenes['dir.a_commute'] = function (ctx) {
     const T = {
       n1: '구두 끝이 보도블록 틈에 걸릴 때마다 발이 멈춘다.',
-      t1: '(재민이 편을 들면\n보고 일정이 무너져.)',
-      t2: '(서윤 선배 말대로 하면\n재민이 자료가 빠져.)',
+      t1: '(재민이 말을 들으면…\n보고 일정이…)',
+      t2: '(서윤 선배 말대로 하면\n재민이 자료가 빠지는데…)',
       n2: '머플러를 여미다 평소 안 가던 좁은 골목으로 꺾는다.',
       ask: '어느 길로 갈까?', o1: '역 쪽 큰길로', o2: '처음 보는 골목으로',
     };
@@ -6125,7 +6125,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   // 5. 노트북 — 체험: 길게 눌러 노트북 화면 열기
   D.scenes['dir.a_laptop'] = function (ctx) {
     const T = {
-      t1: '재민이 말도 맞고\n서윤 선배 말도 맞는데.', t2: '아까 내가 말을 잘못 꺼냈나.',
+      t1: '재민이 말도 맞고,\n서윤 선배 말도 맞는데…', t2: '아까 내가 말을 잘못 꺼냈나…',
       n1: '책상 위 낡은 CD 케이스를 딸깍 연다.', h2: '내일 출근인데…\n한 판만 해 보고 자자.',
       n2: 'CD를 노트북 디스크 트레이에 딸깍 밀어 넣는다.', n3: '어두운 방 안으로 화면이 푸르스름하게 켜진다.',
       open: '길게 눌러 노트북 열기',
@@ -6553,7 +6553,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   D.scenes['dir.shop_enter'] = function (ctx) {
     const adult = !!(ctx && ctx.mode === 'adult');
     const TA = { // 어른판(29세, 퇴근길): 속마음은 ch1_real_adult.md real.pro.2, 나머지는 같은 연출에 맞춘 짧은 어른 말투
-      w1: '(재민이 편을 들면\n보고 일정이 무너져.)', w2: '(서윤 선배 말대로 하면\n재민이 자료가 빠져.)',
+      w1: '(재민이 말을 들으면…\n보고 일정이…)', w2: '(서윤 선배 말대로 하면\n재민이 자료가 빠지는데…)',
       huh: '어? 이런 데 가게가 있었나?', home: '아냐, 내일 출근인데.', cat: '어, 고양아! 거긴 남의 가게야!',
       follow: '(…잠깐만 데리고 나오자.)', wow: '(와… 별게 다 있네.)', call: '저기요, 사장님!', ownerGo: '어서 와요. 손님이네.', ownerNo: '허허, 녀석이 손님을 데려왔네요.',
     };
@@ -6966,7 +6966,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         N('보고서 여백마다 본부장의 빨간 펜 자국이 빼곡하게 남아 있다.', { cam: { zoom: { lv: 2, at: { x: 204, y: 118 } } } }),
         N('윤 팀장이 식어 버린 종이컵을 밀어 두고 손목을 주무른다.', { actor: { id: 'yoon', anim: 'stand' }, sfx: 'cloth' }),
         Th('yoon', '위에서는 금요일까지 무조건 끝내라고 몰아붙이고.'),
-        Th('yoon', '아래서는 수정 시간이 모자란다고 하니, 나도 미치겠네.'),
+        Th('yoon', '아래서는 시간이 모자란다고 하니까, 나도 미치겠네.'),
         N('윤 팀장이 서랍에서 살구색 파스 한 장을 꺼내 손목에 붙인다.', { sfx: 'rustle', call: I_().show('patch', { insSleeve: '#5E6E9A', k: 1 }) }),
         N('어깨를 펴고 다시 빨간 펜 수정 사항을 한 장씩 넘긴다.', { call: I_().hide(), actor: { id: 'yoon', anim: 'papers' }, sfx: 'page' }),
         { mark: '2.report', call: I_().show('report', { insTxt: '일정 엄수' }), sfx: 'page', wait: 300 },
@@ -6981,7 +6981,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         { phone: true, sfx: 'blip' }, { say: { phone: true, me: true, name: '윤 팀장', text: '아직 안 자고 온라인이네요. 얼른 자요.' } }, { phone: false, wait: 300 },
         { sfx: 'blip', emote: { who: 'yoon', icon: 'dots', ms: 1000 }, wait: 600 },   // 초록불이 뚝 꺼짐
         N('초록불이 바로 꺼지자 윤 팀장이 입술을 꾹 다문다.'),
-        Th('yoon', '말이 너무 딱딱했나. 내일 아침에 커피나 한 잔 주지.'),
+        Th('yoon', '말이 너무 딱딱했나. 내일 아침에 커피라도 한 잔 챙겨 줘야지.'),
         N('빈 사무실의 불을 끄고 나서는 윤 팀장의 어깨가 무겁게 처진다.', { actor: { id: 'yoon', walk: { to: 60, anim: 'walk', speed: 0.5, nowait: true } }, light: { i: 0, a: 0, flicker: 300 }, sfx: 'clack' }),
         N('내일 아침 회의까지 남은 시간은 고작 여섯 시간뿐이다.'),
         S_().close(),
@@ -7009,8 +7009,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         { wait: 500 }, { call: I_().hide(), cam: { zoom: { lv: 2, at: { x: 270, y: 116 } } } },
         N('출력물을 정리하던 검지가 날카로운 종이 끝에 살짝 베인다.', { emote: { who: 'jaemin', icon: 'exclaim', ms: 700 }, cam: { shake: { amp: 1, ms: 160 } }, sfx: 'page' }),
         N('재민이가 입술을 깨물고 서랍에서 흰 반창고를 꺼내 감는다.', { sfx: 'rustle' }), ...[{ call: I_().show('band', { k: 1, insSleeve: '#3E4A72' }), sfx: 'glint', wait: 1000 }, { call: I_().hide() }],
-        Th('jaemin', '아, 서윤 선배가 잡아 둔 장표 칸보다 두 쪽이나 넘쳤네.'),
-        Th('jaemin', '여기서 숫자를 자르면 현장 근거가 통째로 날아가는데.'),
+        Th('jaemin', '아, 서윤 선배가 잡아 둔 장표보다 두 쪽이나 넘쳤네.'),
+        Th('jaemin', '여기서 숫자를 빼면 현장 근거가 통째로 날아가는데…'),
         N('시계가 새벽 세 시 사십 분을 가리킨다.', { cam: { zoom: { lv: 2, at: { x: 250, y: 66 } } }, sfx: 'tick' }),
         N('재민이가 표 맨 아래에 `03:40 최종 확인`이라 짧게 메모한다.'.replace(/`/g, "'"), { cam: { zoom: { lv: 2, at: { x: 270, y: 116 } } }, sfx: 'pencil' }),
         Th('jaemin', '내일 회의실에서 잘 설명하면 선배도 이해해 주겠지.'),
@@ -7044,7 +7044,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         holdIns('길게 눌러 마감선 긋기', 1700, { x: 266, y: 110 }, 'pencil'),
         { wait: 400 }, { call: I_().hide(), actor: { id: 'seoyun', anim: 'stand' }, emote: { who: 'seoyun', icon: 'tangle', ms: 2400 }, wait: 1400 },
         Th('seoyun', '재민 씨가 밤새 고생한 걸 모르는 게 아니야.'),
-        Th('seoyun', '하지만 내일 내가 외근 나간 사이에 틀이 무너지면 다 끝이야.'),
+        Th('seoyun', '근데 내일 나 외근 나간 사이에 틀이 무너지면 다 끝이잖아.'),
         N('서윤이가 노란 메모지에 `외근 다녀올게요. 넘치는 부분은 정리해 줘요.`라 적는다.'.replace(/`/g, "'"), { prop: { id: 'note', show: true }, sfx: 'pencil' }),
         N('펜을 내려놓고 문장을 한참 내려다본다.', { actor: { id: 'seoyun', anim: 'sulk' } }),
         Th('seoyun', '말이 너무 차갑나… 그래도 ' + n + ' 씨라면 알아서 잘 맞춰 주겠지.'),
@@ -7075,7 +7075,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         N('재민이가 메신저 창에 `아까 문 세게 닫아서 미안해. 나도 예민했어`라 적는다.'.replace(/`/g, "'"), { actor: { id: 'jaemin', anim: 'stand' }, sfx: 'blip' }),
         N('전송 칸 위로 올라간 엄지손가락이 한참을 멈춘다.'),
         { emote: { who: 'jaemin', icon: 'cloud', ms: 1600 }, wait: 1200 },
-        Th('jaemin', '근데 진짜 내 수정안을 자르려 했던 거면 어떡해.'),
+        Th('jaemin', '근데 진짜 내 수정안을 자르려고 했던 거면 어떡해.'),
         Th('jaemin', '먼저 숙였다가 이번에도 내 의견만 빠지면 나만 우스워지잖아.'),
         { mark: '2.phone', call: I_().show('phone', { insTxt: '아까 문 세게 닫아서 미안해. 나도 예민했어', insName: n, insBand: true }), sfx: 'blip', wait: 300 },
         holdIns('길게 눌러 문장 지우기', 1800, { x: 212, y: 110 }, 'blip'),
@@ -7132,8 +7132,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         { wait: 800 }, { emote: { who: 'seoyun', icon: 'sigh', ms: 1200 }, sfx: 'sigh', wait: 500 },
         N('서윤이가 정류장 가로등 아래서 목차 메모를 가만히 내려다본다.', { cam: { zoom: { lv: 2, at: { x: 270, y: 120 } } } }),
         N('오후에 사무실에서 내뱉은 차가운 말이 목구멍에 가시처럼 남는다.'),
-        Th('seoyun', '따로 올리자고까지 말할 생각은 아니었는데.'),
-        Th('seoyun', n + ' 씨가 입술만 달싹이며 굳던 얼굴이 계속 밟히네.'),
+        Th('seoyun', '따로 올리자고까지 말할 생각은 아니었는데…'),
+        Th('seoyun', n + ' 씨, 입술만 달싹이다 굳어 버린 얼굴이 계속 밟히네.'),
         N('서윤이가 연필 뒷면의 지우개로 자기 요약 파트의 칸 선을 지운다.', { sfx: 'erase' }),
         N('줄여 낸 자리에 재민의 현장 수정안을 넣는 새 목차를 끄적인다.', { sfx: 'pencil' }),
         { mark: '2.grid', call: I_().show('grid', { insAdult: true, insTxt: '현장안' }), wait: 300 },
@@ -7176,7 +7176,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
         { actor: { id: 'yoon', show: false }, sfx: 'creak', cam: { dark: 0.5, darkMs: 200 }, wait: 700 },
         { sfx: 'hmm', cam: { shake: { amp: 1, ms: 200 } }, wait: 900 }, { sfx: 'hmm', wait: 1100 },   // 낮은 질책 — 닫힌 문 앞 빈 복도
         { actor: { id: 'yoon', show: true, anim: 'sigh' }, sfx: 'creak', cam: { dark: 0, darkMs: 600 }, wait: 900 },
-        Th('yoon', '휴… 호되게 깨지긴 했지만 월요일 아침으로 미뤄 냈네.'),
+        Th('yoon', '휴… 한 소리 듣긴 했지만 월요일 아침으로 미루긴 했네.'),
         Th('yoon', '본부장실 직원이 회의실에 바로 안내하겠다고 했으니 다행이야.'),
         N('윤 팀장이 뻐근한 뒷목을 주무르며 엘리베이터 단추를 누른다.', { actor: { id: 'yoon', walk: { to: 258, anim: 'walk', speed: 0.5, then: 'stand' } }, cam: { zoom: { lv: 1, at: { x: 200, y: 112 } } }, sfx: 'blip' }),
         N('화요일 아침 탕비실에서 ' + n + '에게 날을 세웠던 일이 다시 걸린다.'),
@@ -7614,7 +7614,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     { cam: { zoom: { lv: 2, at: { x: 224, y: 118 }, port: 1 } }, actor: { id: 'seoyun', anim: 'point' }, sfx: 'clink', wait: 300 },   // 빨간 펜 뚜껑
     { actor: { id: 'jaemin', anim: 'plead' }, sfx: 'rustle', wait: 250 },                                                               // 출력물 위로 손바닥
     Sy('seoyun', '오 분 남았어요. 오늘 목차부터 확정해야 해요.'),
-    Sy('jaemin', '현장 수치가 다 바뀌었는데 빈 틀을 어떻게 확정해요.'),
+    Sy('jaemin', '현장 수치가 다 바뀌었는데 빈 틀을 어떻게 확정해요?'),
     // 빨간 펜 경계선 · 출력물이 드륵 구겨지며 꺾임 → 손이 딱 멈춤
     ins('ruler', { k: 0, col: '#D8343A' }), smp('ruler_skid', 0.55), { sfx: 'rustle' }, insK(480, 0, 1), { flash: 0.16, cam: { shake: { amp: 2, ms: 240 } }, wait: 400 }, insOff(),
     { actor: [{ id: 'seoyun', anim: 'stand' }, { id: 'jaemin', anim: 'stand' }], emote: [{ who: 'seoyun', icon: 'exclaim', ms: 900 }, { who: 'jaemin', icon: 'exclaim', ms: 900 }] },
@@ -7627,7 +7627,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
   inject('dir.b12_morning@adult', 'end', () => [
     { mark: 'a2.burst', actor: [{ id: 'hero', anim: 'stop' }, { id: 'yoon', anim: 'papers', face: -1 }], emote: { who: 'hero', icon: 'exclaim', ms: 800 }, sfx: 'heart', wait: 300 },
     { cam: { zoom: { lv: 1, at: { x: 260, y: 120 } } }, wait: 200 },
-    Sy('hero', '팀장님, 어제랑 기준이 완전히 달라지시면 어떡해요.', { actor: { id: 'hero', anim: 'talk' } }),
+    Sy('hero', '팀장님, 어제랑 기준이 이렇게 다르면 어떡해요.', { actor: { id: 'hero', anim: 'talk' } }),
     Sy('hero', '도대체 어느 장단에 맞춰야 할지 모르겠습니다.', { cam: { shake: { amp: 1, ms: 180 } } }),
     { actor: { id: 'yoon', anim: 'stand' }, wait: 500 },
     N('윤 팀장의 발걸음이 탕비실 문 앞에서 딱 멈춰 선다.'),
@@ -7642,8 +7642,8 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     { mark: 'a2.knob' }, ins('knob', { k: 0 }),
     holdIns('길게 눌러 문손잡이 잡기', 1800, { x: 300, y: 110 }, (k, S, api) => { if (k > 0.6 && !S.a2s) { S.a2s = 1; api.sfx('hmm'); } }),
     { caption: { text: '(본부장이 윤 팀장을 부르는 딱딱한 목소리)', ms: 1800 }, call: S => { S.insDrop = true; S.insDropT = P.now; }, wait: 1000 }, insOff(),
-    Th('(팀장님도 아침부터 쫓기고 있었는데…)', { actor: { id: 'hero', anim: 'look_down' } }),
-    Th('(내가 왜 하필 지금 저렇게 말을 끊었을까.)'),
+    Th('(팀장님도 아침부터 쫓기고 계셨는데…)', { actor: { id: 'hero', anim: 'look_down' } }),
+    Th('(내가 왜 하필 지금… 그렇게 말해 버렸을까…)'),
   ]);
 
   // ═════════ peak.a3 — 프로젝트 3인 방에 잘못 전송된 속마음(b12_night@adult: 퇴근길 뒤 · 자취방 앞) ═════════
@@ -7660,7 +7660,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     { emote: { who: 'hero', icon: 'sweat', ms: 1600 }, ...smp('phone_buzz', 0.5), wait: 600 },
     { mark: 'a3.cancel', hold: { label: '길게 눌러 전송 취소', ms: 1300, decay: 0.01, at: { actor: 'hero' } } },
     { caption: { text: '상대방이 이미 열람한 메시지입니다', ms: 1600 }, cam: { shake: { amp: 1, ms: 200 } }, sfx: 'exclaim', wait: 900 },
-    { choice: { id: 'pa3', prompt: '어떻게 해명할까?', items: [{ label: '선배님, 오해가 있으실 것 같아…', value: 'a' }, { label: '제가 표현을 잘못했습니다', value: 'b' }] } },
+    { choice: { id: 'pa3', prompt: '어떻게 해명할까?', items: [{ label: '선배, 오해가 있으실 것 같아서요…', value: 'a' }, { label: '제가 표현을 잘못했습니다', value: 'b' }] } },
     { phone: true, call: S => { if (S.phone) S.phone.title = '기획팀_공동제안서 (3)'; } }, smp('phone_buzz', 0.6),
     Sy('seoyun', '네, 알겠습니다. 제가 일정만 앞세웠네요.', null, { phone: true, name: '한서윤' }),
     Sy('seoyun', '내일 외근이라 메모만 남길 테니 두 분이 진행하세요.', null, { phone: true, name: '한서윤' }),
@@ -7677,7 +7677,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     N('제안서 표지 위로 빨간 위아래 단추판이 겹쳐 보인다.'),
     ticks(1400, 1.3), { prop: { id: 'plate', show: false }, tint: { col: '#1E2A4A', a: 0.15, ms: 300 } },
     N('머릿속에 철길 차단기 경보음이 쉼 없이 울린다.'),
-    Th('(빨간 펜부터 치워야 해. 자르면 안 돼.)'),
+    Th('(빨간 펜부터 치워야 해… 자르면 안 되는데…)'),
     N('떨리는 손끝이 탁자 위 빨간 펜 쪽으로 뻗는다.', { actor: { id: 'hero', anim: 'reach' } }),
     { choice: { id: 'pa4', prompt: '어떻게 할까?', items: [{ label: '빨간 펜을 치운다', value: 'pen' }, { label: '접힌 수치 표를 펴 본다', value: 'table' }] } },
     // 철퍽! — 굳은 손목이 종이컵을 건드림 → 새벽 수치 표 위로 커피가 번짐 → 0.3초 정지
@@ -7686,7 +7686,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     { actor: { id: 'hero', anim: 'surprise' }, sfx: 'heart', wait: 300 },
     N('쓰러진 컵의 커피가 새벽 수치 표 위로 검게 번진다.'),
   ]);
-  inject('dir.b23_school@adult', { say: '선배 말대로 내 분량을 자르려 했지?' }, () => [
+  inject('dir.b23_school@adult', { say: '선배 말대로 내 거 자르려던 거지?' }, () => [
     N('바로 그 순간 회의실 유리문이 열리며 재민이 들어선다.'),
     { ...PK().dudung({ x: 300, y: 112 }, 2)[0] },
     N('재민의 시선이 얼룩진 표와 빨간 펜을 쥔 손에 꽂힌다.'),
@@ -7699,7 +7699,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     { mark: 'a5.buzz', ...smp('phone_buzz', 0.55), emote: { who: 'hero', icon: 'exclaim', ms: 700 }, wait: 600 },
     ins('lockfile'), { wait: 400 },
     N('공유 폴더에 재민 파트 보류라는 파일명이 떠 있다.'),
-    Th('(내일 재민이가 이걸 보면 끝장이야.)'), insOff(),
+    Th('(내일 재민이가 이걸 보면… 끝장인데…)'), insOff(),
     ins('mirror'), ...PK().heart(2),
     N('꺼진 노트북의 검은 화면에 자기 얼굴이 비친다.'),
     N('그 뒤로 낮에 세게 닫힌 회의실 유리문이 겹쳐 보인다.'), insOff(),
@@ -7723,7 +7723,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
       N('문손잡이를 잡으려던 찰나 재민의 목소리가 들린다.', { actor: { id: 'hero', anim: 'reach' } }),
       { ambient: null, wait: 400 },
       Sy('jaemin', NK(n, '…다 {N}[이/] 때문이잖아.')),
-      Sy('jaemin', '얼굴 볼 낯도 없고, 이번 건은 도저히 같이 못 가.'),
+      Sy('jaemin', '얼굴 볼 기분도 아니고, 이번 건은 도저히 같이 못 가.'),
       { cam: { zoom: { lv: 2, at: 'hero', port: 1 }, dark: 0.55, darkR: 0.5, darkMs: 600 }, sfx: 'heart', actor: { id: 'hero', anim: 'stop' } },
       { sfx: 'paper_flap', wait: 700 },   // 맨 위 한 장이 스르르 미끄러져 떨어짐
       { choice: { id: 'pa6', prompt: '어떻게 할까?', items: [{ label: '문을 열고 따진다', value: 'open' }, { label: '출력물을 주워 돌아선다', value: 'pick' }] } },
@@ -7771,7 +7771,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
     ins('hole', { k: 0.5, adult: true }), smp('water_spill', 0.6), { cam: { shake: { amp: 1, ms: 200 } } }, insK(2400, 0.5, 1), { wait: 400 }, insOff(),
     N('쓰러진 텀블러의 물이 제안서 표지 위로 번져 나간다.'),
     N('휴지로 급히 눌러 보지만 검은 잉크가 더 뭉개진다.'),
-    Th('(디스크까지 숨겼는데 왜 하나도 나아지질 않아.)', { actor: { id: 'hero', anim: 'sit_chair' }, emote: { who: 'hero', icon: 'cloud', ms: 2600 } }),
+    Th('(디스크까지 숨겼는데… 왜 하나도 나아지질 않는 거야…)', { actor: { id: 'hero', anim: 'sit_chair' }, emote: { who: 'hero', icon: 'cloud', ms: 2600 } }),
     N('젖은 휴지를 쥔 손끝이 식은 책상 위에서 멈춰 선다.'),
     { tint: { col: '#141626', a: 0.5, ms: 1200 }, wait: 600 },
   ]);
@@ -7787,14 +7787,14 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
       { sfx: 'tick', wait: 280 }, { sfx: 'tick', wait: 300 },   // 서윤이 손목시계를 두 번
       { cam: { zoom: { lv: 2, at: { x: 220, y: 124 }, port: 1 } }, caption: { text: '마감까지 10분', ms: 4000 }, actor: [{ id: 'jaemin', walk: { to: 192, speed: 0.5, nowait: true } }, { id: 'seoyun', walk: { to: 248, speed: 0.5, nowait: true } }] },
       Sy('seoyun', n + ' 씨가 정리하기로 했잖아요. 지금 확정해요.', { actor: { id: 'seoyun', anim: 'point' } }),
-      Sy('jaemin', '야, 너 진짜 내 현장안을 통째로 뺄 거야?', { actor: { id: 'jaemin', anim: 'plead' } }),
+      Sy('jaemin', '야, 너 진짜 내 거 통째로 뺄 거야?', { actor: { id: 'jaemin', anim: 'plead' } }),
       N('두 사람의 목소리가 벽시계 소리와 겹쳐 귀를 울린다.'),
       { call: S => { S.insFast = true; } }, ins('clock', { insTxt: '4:51' }), ticks(1300, 1.4), insOff(),
       { ...PK().brink('hero', 1)[0], actor: { id: 'hero', anim: 'fidget' } }, ...PK().heart(2),
       { choice: { id: 'pa9', prompt: '두 사람 사이에서…', items: [{ label: '잠깐만, 나도 시간이…', value: 'wait' }, { label: '그만해요, 둘 다!', value: 'stop' }] } },
       { cam: { dark: 0, darkMs: 100, shake: { amp: 3, ms: 420 } }, flash: 0.2, actor: { id: 'hero', anim: 'talk' } },
       Sy('hero', '그만해요, 둘 다! 자기 입장만 떠넘기잖아요!', null, { shake: true }),
-      Sy('hero', '왜 매번 나한테만 고르라고 몰아붙이는 건데요!', null, { shake: true }),
+      Sy('hero', '왜 매번 저한테만 고르라고 몰아붙이는 건데요!', null, { shake: true }),
       // 뚝. — 형광등 '윙' 소리만 남는 정적
       { ...hush(1500), call: () => { D.api.sfx('hmm'); } },
       { actor: [{ id: 'jaemin', anim: 'stand' }, { id: 'seoyun', anim: 'stand' }], emote: [{ who: 'jaemin', icon: 'exclaim', ms: 900 }, { who: 'seoyun', icon: 'exclaim', ms: 900 }], sfx: 'paper_flap', wait: 700 },
@@ -7827,7 +7827,7 @@ window.MDG_AUDIO_DATA={"v":1,"tracks":{"title":{"src":"data:audio/mpeg;base64,SU
       const h = S.actors.hero; const nx = Math.round(150 + 90 * k); if (nx > h.x) { if (h.anim !== 'walk_snow') api.anim(h, 'walk_snow'); h.x = nx; if (Math.random() < 0.08) api.sfx('snow_step', { v: 0.5 + k }); } else if (h.anim !== 'hold_cd') api.anim(h, 'hold_cd');
       S.tint = { col: '#E8EEF8', a: 0.26 * k }; S.cam.dark = 0.3 * k; S.cam.darkR = 0.7; } } },
     { actor: { id: 'hero', anim: 'hold_cd' }, sfx: 'heart' },
-    Th('(뱉어 버린 말도, 고른 길도 되돌릴 수 없어.)'),
+    Th('(뱉어 버린 말도, 고른 길도… 되돌릴 수가 없는데…)'),
     N('구두 밑의 아스팔트가 하얀 폭설 눈길로 뒤덮인다.', { tint: { col: '#E8EEF8', a: 0.36, ms: 900 } }),
     { sfx: 'wind', gust: 1, cam: { shake: { amp: 1, ms: 400 } }, wait: 500 },
   ], (def) => {

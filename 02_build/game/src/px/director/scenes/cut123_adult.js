@@ -92,7 +92,7 @@
         { mark: '2.flip', cam: { zoom: { lv: 1, at: { x: 192, y: 96 } } }, wait: 600 },
         { hold: { label: '길게 눌러 반사면 들여다보기', ms: 1300, decay: 0.008, at: { x: 192, y: 96 }, onProgress: (k, S) => { S.props.refl2.alpha = Math.round(0.65 * k * 16) / 16; } } },
         { sfx: ['tick', 'heart'], cam: { shake: { amp: 1, ms: 300 } }, call: S => tweenProp(S, 'refl2', 900, (p, k) => { p.alpha = 0.65 * (1 - k); }) },
-        { say: { who: 'hero', think: true, text: '(어젯밤이랑 정반대잖아.)' }, actor: { id: 'hero', x: 192, y: 97 } },
+        { say: { who: 'hero', think: true, text: '(어젯밤이랑… 정반대잖아…)' }, actor: { id: 'hero', x: 192, y: 97 } },
         // 샷 3: 구두가 탕비실 문턱을 넘어 사무실 복도 카펫으로 — 신발 자리를 고정한 채 바닥만 바뀌는 매치컷, 걸음이 무겁게 느려지며 페이드
         { mark: '3.shoes', prop: [{ id: 'refl', show: false }, { id: 'shoes', show: true, frame: 0 }], cam: { zoom: { lv: 2, at: { x: 192, y: 118 } } }, sfx: 'step', wait: 450 },
         { prop: { id: 'shoes', frame: 1 }, sfx: 'step', wait: 350 },
