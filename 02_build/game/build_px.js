@@ -12,12 +12,14 @@ const m = idx.match(/<script type="application\/json" id="game-data">([\s\S]*?)<
 // 대본(v4): text/ch1_v4.json(tools/parse_script.py 가 만듦) → window.SCRIPT_V4
 const SCP = path.join(G, '..', 'text', 'ch1_v4.json');
 try { cp.execFileSync('python3', [path.join(G, 'tools', 'parse_script.py')], { stdio: 'inherit' }); } catch (e) { console.warn('대본 변환 실패:', e.message); }
-const script = fs.existsSync(SCP) ? fs.readFileSync(SCP, 'utf8') : '{}';
+// 12/01: 도트 글꼴에 한자가 없어 네모로 깨짐 → 괄호 속 한자 표기((親親爲大)·(正)·(權))는 화면 글에서 뺌
+const noHanja = t => t.replace(/\s?\((?:[\u4e00-\u9fff]+\s*)+\)/g, '').replace(/\(([\u4e00-\u9fff]+),\s*/g, '(');
+const script = noHanja(fs.existsSync(SCP) ? fs.readFileSync(SCP, 'utf8') : '{}');
 // 컷신(v5): text/cuts_v5.json → window.CUTS(src/px/cut.js 가 재생). 컷신 그림: images/px/cut/*.png → 아틀라스 같은 이름
 const CUP = path.join(G, '..', 'text', 'cuts_v5.json'); const cuts = fs.existsSync(CUP) ? fs.readFileSync(CUP, 'utf8') : '{}';
 // 데이터: 대본이 대신하는 옛 글 키(도입·장 열기·결과 장면·동승·간이역·콜백·나눔 질문)는 빼고, 남은 글의 옛 이름도 화면에 안 나가게
 const OLD = /또르|달비|한지수|한 반장/;
-let data = m ? m[1] : '';
+let data = noHanja(m ? m[1] : '');
 try {
   const dj = JSON.parse(data); const tx = dj.texts || {};
   Object.keys(tx).forEach(k => { if (/^(intro|open|scene|ride|station|cb|teacher|ending|regrab)\./.test(k) || OLD.test(tx[k])) delete tx[k]; });

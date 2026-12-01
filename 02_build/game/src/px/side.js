@@ -569,7 +569,7 @@
     // 개울(다리 아래)
     for (let y = YM + 6; y < YM + g3 + 14; y++) for (let x = x0 - 6; x < x1 + 8; x++) { const e = Math.min(x - x0 + 6, x1 + 8 - x); if (e < 3 && P.bay(x, y) > e * 5) continue; px(c, x, BY + y, 1, 1, (y + Math.floor(P.now / 500) + (x >> 3)) % 7 === 0 ? '#6FA8B8' : y < YM + 10 ? '#2E5866' : '#24485A'); }
     // 세 선로(저쪽 끝부터 표지판까지)
-    ['up', 'mid', 'down'].forEach(sd => { if (!st.signs[sd]) return; const f = () => YM + (sd === 'up' ? -g3 : sd === 'down' ? g3 : 0); P.drawTrack(c, f, X0 + B, st.branchEnd, pv ? (pv === sd ? { flow: X0 + B } : { dim: true }) : null); buffer(c, Math.round(st.branchEnd - cam), BY + f()); });
+    ['up', 'mid', 'down'].forEach(sd => { if (!st.signs || !st.signs[sd]) return; const f = () => YM + (sd === 'up' ? -g3 : sd === 'down' ? g3 : 0); P.drawTrack(c, f, X0 + B, st.branchEnd, pv ? (pv === sd ? { flow: X0 + B } : { dim: true }) : null); buffer(c, Math.round(st.branchEnd - cam), BY + f()); });
     // 받침(가운데) + 수평 고리
     const pmx = Math.round(X0 + B / 2 - cam); px(c, pmx - 2, BY + YM + 2, 5, g3 + 10, '#5A5068'); px(c, pmx - 4, BY + YM + g3 + 10, 9, 2, '#3A3448');
     const ringOn = pv === 'mid' || st.weightAt === 'mid'; for (let a = 0; a < 16; a++) { const an = a / 16 * Math.PI * 2; px(c, Math.round(pmx + Math.cos(an) * 3), Math.round(BY + YM - 7 + Math.sin(an) * 3), 1, 1, ringOn ? C.l4 : C.l1); }

@@ -206,7 +206,9 @@
     if (!hud.show) { P.hudBox = null; return; }
     const t = P.t, u = P.u, s = P.s;
     const k = Math.min(1, (P.now - hud.t0) / 300); const folded = P.now - hud.t0 > 2600 || !!(P.menu && P.menu.layout === 'cards' && P.menu.zone !== 'center' && (P.layout === 'L' || roomOn())); // 가로 하늘 카드가 뜨면 지명판을 바로 접음 — 긴 제목이 묻는 말 판 자리를 먹지 않게(규칙 2). 세로 실내 무대도(벽 시계·창을 가리지 않게)
-    const label = (folded || !hud.title) ? hud.sub : hud.title + '  ' + hud.sub;
+    let label = (folded || !hud.title) ? hud.sub : hud.title + '  ' + hud.sub;
+    const maxW = P.W * s - 4 * s - (G.gearW || 0) - 4 * u; // 12/01: 세로 폰에서 긴 상황 이름이 화면 밖·설정 단추 밑으로 나가던 것 → 말줄임
+    if (P.measure(label, true) * t + 12 * u > maxW && hud.title && !folded) { let tt = hud.title; while (tt.length > 2 && P.measure(tt + '…  ' + hud.sub, true) * t + 12 * u > maxW) tt = tt.slice(0, -1); label = tt.trim() + '…  ' + hud.sub; }
     const w = P.measure(label, true) * t + 12 * u, h = 12 * t + 8 * u;
     const x = P.ox + 2 * s - Math.round((1 - P.ease.out(k)) * (w + 4 * s)), y = P.layout === 'L' ? P.oy + P.H * s - 2 * s - h : P.oy + 2 * s; // 가로: 왼쪽 아래(위쪽은 대화창·카드 자리)
     P.board(c, x, y, w, h, u);
@@ -256,12 +258,25 @@
     });
     setScr(sc);
     await P.fadeTo(0, 500);
+    // 12/01: 이어 하기 — 2~5장을 연 기록(rec.resumeCh)이 있으면 그 장 처음부터
+    const saved = (Store.read().slots || {})[G.HERO_NAME];
+    const canCont = !!(saved && saved.resumeCh > 1 && saved.resumeCh <= 5);
     for (;;) {
-      const i = await P.choose([{ label: T('title.new') }, { label: T('title.cont'), sub: T('title.contSub') }], { layout: 'center', bottom: true }); // 화면 아래 끝(선로 자리) — 승강장 두 사람을 가리지 않게
+      const i = await P.choose([{ label: T('title.new') }, { label: T('title.cont'), sub: canCont ? T('title.contAt', { ch: saved.resumeCh, mode: saved.mode === 'adult' ? '어른' : '어린이' }) : T('title.contSub') }], { layout: 'center', bottom: true }); // 화면 아래 끝(선로 자리) — 승강장 두 사람을 가리지 않게
       if (i === 0) break;
+      if (canCont) { await resumeGame(saved); return; }
       await P.say(T('title.contSay'));
     }
     await screenSetup(sc);
+  }
+  async function resumeGame(saved) {
+    G.rec = saved; const mode = saved.mode; P.textCps = mode === 'kid' ? 24 : 40; G.tts.on = !!saved.tts;
+    P.REAL.mode = mode; P.REAL.bg = 'bg_real_room_night'; P.REAL.actors = ['me'];
+    await P.fadeTo(1, P.reduced ? 1 : 400); setScr(P.REAL.screen); P.fade = null;
+    await P.wait(300);
+    const dOp = dirList('open' + saved.resumeCh); // 2~4장 열기 연출이 있으면 그것부터
+    if (dOp) { await playDir(dOp); return screenChapterOpen(true, saved.resumeCh, true); }
+    await P.fadeTo(0, 1); await screenChapterOpen(true, saved.resumeCh);
   }
 
   // ② 시작 설정 = 안내 물음 + 이야기 카드
@@ -410,6 +425,7 @@
   // ④ 1장 열기: (현실에서 줌인) → 장 표지판 → 5호 광차 → 장 열기 글(open.ch1) → 첫 갈림길에 정차
   async function screenChapterOpen(fromReal, chN, directed) { // directed = 연출 장면(dir.chN_open)이 장 열기 글·줌인을 이미 보여 줌
     G.state = 'open'; const n = G.ch = chN || 1;
+    if (G.rec && n > 1 && !/jump=/.test(location.hash)) { G.rec.resumeCh = n; Store.save(G.rec); } // 이어 하기 자리
     if (!fromReal) await P.fadeTo(1, 600, 'diamond');
     const sky = (E.chapterOf(G.D, n) || {}).sky; P.sideTheme = sky === 'evening' ? 'evening' : sky === 'night' ? 'night' : (sky === 'midnight' || sky === 'predawn') ? sky : null; P.sideReset(); // 2장 초저녁 · 3장 깊은 밤 팔레트
     if (n === 1) G.rec.route = null;
@@ -766,6 +782,7 @@
     const rec = G.rec, D = G.D;
     const n = G.ch || 1; G.roomCh = 0; SV.soeunRide = false; SV.grannyRide = false; SV.noStand = false; SV.noRide = null;
     rec.chapterDone = Math.max(rec.chapterDone, n);
+    if (n < 5 && !/jump=/.test(location.hash)) rec.resumeCh = Math.max(rec.resumeCh || 0, n + 1); // 장을 끝냈으면 다음 장부터 이어 하기
     if (n === 1) rec.route = E.decideRoute(D, rec);
     const code = E.encodeChapter(D, rec, n);
     rec.codes = rec.codes || {}; rec.codes[n] = code; Store.save(rec);
@@ -1363,7 +1380,7 @@
       singer: ['멀리 있는 사람과 동물의 아픔도 똑같이 따진 사람', '거리와 종을 넘어 고통을 똑같이 고려하자고 한 철학자'],
       kant: ['누구나 똑같이 지킬 수 있는 규칙을 찾은 사람', '보편적으로 따를 수 있는 의무를 찾은 철학자'],
       aristotle: ['좋은 사람이 되는 습관을 생각한 사람', '덕은 습관에서 생기며 알맞음을 찾는다고 본 철학자'],
-      confucius: ['가까운 사람을 아끼는 마음에서 사랑을 시작한 사람', '가까운 관계의 도리에서 인(仁)이 비롯된다고 본 사상가'],
+      confucius: ['가까운 사람을 아끼는 마음에서 사랑을 시작한 사람', '가까운 관계의 도리에서 인이 비롯된다고 본 사상가'],
       mencius: ['남의 아픔을 차마 지나치지 못하는 마음을 믿은 사람', '측은지심과 상황에 맞춘 저울질(권)을 말한 사상가'],
       rawls: ['가장 어려운 사람 자리에서 규칙을 본 사람', '가장 불리한 사람의 자리에서 공정을 따진 철학자'],
       gilligan: ['서로 아끼고 돌보는 마음의 목소리를 들은 사람', '관계와 책임을 따라 판단하는 목소리를 연구한 심리학자'],
@@ -1373,13 +1390,14 @@
       kid: { het: '어른이 정한 규칙을 먼저 떠올리는 편이에요.', trans: '규칙과 사정을 번갈아 살피는 편이에요.', auto: '함께 정한 약속과 사정을 살피는 편이에요.', few: '아직 고른 이야기가 적어서 한쪽 편으로 말하기 어려워요.' },
       adult: { het: '정해진 규칙과 권위를 먼저 떠올리는 편이다.', trans: '규칙과 사정을 번갈아 살피는 편이다.', auto: '합의한 약속과 사정을 함께 살피는 편이다.', few: '응답이 적어 경향을 말하기 어렵다.' },
     },
-    head: { kid: '지금은 규칙을 이렇게 바라보는 편이에요', adult: '지금은 규칙을 이렇게 바라보는 편이다' },
+    head: { kid: '지금 내가 규칙을 보는 눈', adult: '지금 내가 규칙을 보는 눈' }, // 12/01: 세로 폰에서 오른쪽이 잘리던 긴 제목 줄임
     close: { kid: '어느 눈금이 더 좋고 나쁜 건 없어요. 내가 한 선택들이 모인 지금의 나예요. 가끔 멈춰 돌아보면 돼요.', adult: '좋고 나쁜 눈금은 없다. 내가 한 선택이 모여 지금의 내가 되었을 뿐, 가끔 멈춰 돌아보면 된다.' },
     retryAsk: { kid: '다시 고를 수 있다면, 어느 갈림길로 돌아가 볼까요?', adult: '다시 고를 수 있다면, 어느 갈림길로 돌아가 볼까?' }, then: { kid: '그때 고른 쪽 →', adult: '그때 고른 쪽 →' },
     title: '나만의 새 선로 제안서', like: { kid: '내 걸음과 닮은 사람', adult: '닮은 철학자' }, again: '처음으로', codes: { kid: '장 코드', adult: '장 코드' },
   };
   async function screenResult45() {
     const rec = G.rec, D = G.D, mode = rec.mode; G.ch = 5; G.state = 'end'; hud.show = false;
+    if (rec.resumeCh) { rec.resumeCh = 0; Store.save(rec); } // 끝까지 했으면 이어 하기 없음
     const sc = E.score(D, rec); const pg = E.piaget(D, rec); const br = G.endBranch || E.endingBranch(D, rec, sc); const p1 = sc.top1 === 'drawing' ? null : sc.top1;
     const t0 = P.now; const realScr = P.REAL.screen;
     setScr({ field: c => realScr.field(c), ui: c => { if (G.overlayUi) G.overlayUi(c); } });

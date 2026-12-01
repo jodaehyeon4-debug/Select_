@@ -689,6 +689,7 @@
     if (S.trans) drawTrans(c, pr); // v4: 전환 점은 기기 테두리 아래(테두리·배지에 점이 찍히지 않게)
     if (S.devFrame) drawDevFrame(c, v);
     if (S.caption) drawCaption(c, v, lb);
+    if (!v.L) drawRotateHint(c, v);
     // 혼잣말 말풍선(머리 위) · 대화창
     S.bubbles.forEach(b => drawBubble(c, pr, b));
     if (S.phone && S.phone.on) drawPhone(c, v);
@@ -728,6 +729,20 @@
     const g = scrC.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, W, H);
     if (S.scene.fxScreen(g, S, { W, H }) === false) return;
     c.save(); c.imageSmoothingEnabled = false; c.drawImage(scrC, 0, 0, W, H, v.dx, v.dy, W * v.B, H * v.B); c.restore();
+  }
+  // 12/01: 세로 휴대전화 — 연출 장면 위 빈 띠에 '가로로 돌리면 크게' 안내(한 번 켠 판에서 처음 8초만)
+  let rotT0 = null;
+  function drawRotateHint(c, v) {
+    if (rotT0 == null) rotT0 = P.now; const age = P.now - rotT0; if (age > 8300) return;
+    const t = P.t, u = P.u; const msg = '가로로 돌리면 장면이 더 커요'; const iw = 7 * u, ih = 11 * u;
+    const w = P.measure(msg) * t + iw + 12 * u, h = 12 * t + 6 * u; if (v.dy - P.oy < h + 6 * u) return;
+    const k = age < 300 ? age / 300 : age > 8000 ? (8300 - age) / 300 : 1;
+    const x = v.dx + Math.round((v.dw - w) / 2), y = v.dy - h - 4 * u;
+    c.save(); c.globalAlpha = Math.max(0, k); P.rr(c, x, y, w, h, 'rgba(11,10,18,0.85)', 2 * u);
+    const ix = x + 4 * u, iy = y + Math.round((h - ih) / 2); const wob = Math.sin(age / 260) > 0; // 기울어지는 휴대전화 그림
+    c.fillStyle = COL.cream; if (wob) { c.fillRect(ix - u, iy + 2 * u, ih, iw); c.fillStyle = COL.dark; c.fillRect(ix, iy + 3 * u, ih - 2 * u, iw - 2 * u); }
+    else { c.fillRect(ix, iy, iw, ih); c.fillStyle = COL.dark; c.fillRect(ix + u, iy + u, iw - 2 * u, ih - 3 * u); }
+    P.text(c, msg, ix + iw + 4 * u, y + 3 * u, t, COL.cream, false); c.restore();
   }
   function drawCaption(c, v, lb) { // 장면 표식(예: [수요일 오후 · 5학년 교실]) — 장면 창 위쪽 가운데, 나타났다 사라짐
     const cp = S.caption; const age = P.now - cp.t0; const life = cp.ms || 2600; if (age > life + 300) { S.caption = null; return; }

@@ -18,7 +18,7 @@ KEEP = set(json.load(open(_KP))) if os.path.exists(_KP) else set()
 out, report, tiles = {}, [], []
 for f in sorted(glob.glob(os.path.join(D, '*.png'))):
     n = os.path.basename(f)[:-4]
-    if '_' in n: continue
+    if n.endswith(('_x4', '_dense')): continue
     a = np.array(Image.open(f).convert('RGBA')); al = a[:, :, 3] > 127; H, W = al.shape
     top = int(np.nonzero(al.any(1))[0][0])
     cols = np.nonzero(al[top:top + 18].any(0))[0]; cx = int(round((cols[0] + cols[-1]) / 2))
@@ -50,6 +50,8 @@ for f in sorted(glob.glob(os.path.join(D, '*.png'))):
     report.append((n, top, cx, eye, round(eyePct, 2), touch, ok))
     t = Image.fromarray(a).crop((x0, y0, x0 + Cf, y0 + Cf)).resize((C, C), Image.NEAREST); bg = Image.new('RGBA', (C, C), (52, 64, 106, 255)); bg.alpha_composite(t)
     tiles.append(bg.resize((C * 4, C * 4), Image.NEAREST))
+MANUAL = {'duke_she': {'x': 8, 'y': 14, 'c': 64, 'eye': 44}}  # 12/01: 높은 관(모자) 때문에 눈 찾기가 위로 감 → 손으로
+out.update({k: v for k, v in MANUAL.items() if k in out})
 json.dump(out, open(os.path.join(G, 'tools', 'face_crop.json'), 'w'))
 os.makedirs(os.path.join(G, 'shots_v5'), exist_ok=True)
 sheet = Image.new('RGBA', (len(tiles) * (C * 4 + 6), C * 4), (20, 26, 43, 255))

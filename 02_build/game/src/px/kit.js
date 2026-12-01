@@ -321,7 +321,7 @@
       if (y + tot() > bottom) m.items.forEach(it => { it.tight = true; }); // 화면 아래로 넘치면 안쪽 여백 → 갈래 표지 줄 접기(제목 앞 ▲●▼, 빼지 않음) → 제목 글자 순서로 줄임
       if (y + tot() > bottom && m.items.some(it => it.tag)) m.items.forEach(foldTag);
       if (y + tot() > bottom) m.items.forEach(it => { it.titleSmall = true; });
-      const y0p = y, maxUp = Math.round(P.SH * 0.16) * s; // 그래도 넘치면 물음·카드를 장면 띠 아래쪽(풀밭)으로 조금 올림(최대 장면 띠의 16%) — 카드가 화면 밖으로 잘리지 않게
+      const y0p = y, maxUp = Math.round(P.SH * (n === 3 ? 0.34 : 0.16)) * s; // 12/01: 대합실 세 장은 장면보다 카드가 먼저(이유 카드처럼 34%까지) // 그래도 넘치면 물음·카드를 장면 띠 아래쪽(풀밭)으로 조금 올림(최대 장면 띠의 16%) — 카드가 화면 밖으로 잘리지 않게
       if (y0p + tot() > bottom && n < 4) {
         if (y0p + tot() - bottom > maxUp && P.t >= 4) m.items.forEach(it => { it.small = true; }); // 올려도 모자랄 때만, 휴대전화(글자 4배 이상)에서 결과 줄을 한 단 작게
         if (y0p + tot() - bottom > maxUp) m.items.forEach(it => { it.dense = true; });

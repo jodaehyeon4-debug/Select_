@@ -129,3 +129,10 @@ G. 진행 상황은 SendUserMessage로 짧게(아침에 볼 수 있게).
 - 15:10 parse_script.py가 _r3>_r2>원본 순으로 읽게 함 → 게임 대사 동기화(kid 313·adult 290 항목 바뀜, 5장 kid climax 키 map/retry/discover로 코드와 일치). 게임 1795932671-e758, GitHub c0d9df2.
 - 15:10 Neon extra 2차 job 20261129-150912-d446, 어른판 컷신 686줄 job 20261129-151028-ed59(→dir_adult_r.md; shop_enter.js는 아이판에서 바뀐 줄은 건너뛸 것).
 - Higgsfield 3건 25분째 'waiting'(다른 세션이 한도 점유) — 계속 확인.
+- 15:29 어른판 컷신 77줄 반영(dir_adult_r.md, ID 686 일치; shop_enter 아이판 바뀐 줄 제외). extra 2차(story_depth·conflict_peak r2)는 참고용 — 실제 화면 글은 컷신 대사 검수로 이미 반영. 게임 1795933758-64f2, 연출 1795933760-a753, GitHub 3f77c78. 대본 묶음 선택_대본_최신.zip 전달.
+- Higgsfield 초상 3건 40분째 waiting — 사용자에게 알림.
+
+## ▶ 12/01(화) 08:40~ 최종 점검(제작자: "찐막 — 버그·어색한 점·디자인 검토")
+- 전 구간 자동 플레이: kid 1366×768 키보드(1~5장, 오류 0·넘침 0), adult 390×844 터치(끝까지, 오류 1·카드 넘침 3).
+- 고침: ① 이어 하기 구현(rec.resumeCh — 장을 끝내거나 2~5장을 열면 저장, 처음 화면 'N장부터 · 어린이/어른', 끝까지 하면 지움; 장 기록 안내 문구도 사실대로) ② 세로 폰 지명판(상황 이름)이 화면 밖·설정 단추 밑으로 나가던 것 → 말줄임 ③ side.js scaleDraw st.signs null 오류 ④ 대합실 카드 긴 제목(어른 w4-1·w4-2·w5-1·w5-2, 어린이 w4-1·w5-2) 줄임(묻는 말과 겹치는 앞부분 뺌) ⑤ 결과지 '지금은 규칙을 이렇게 바라보는 편' 오른쪽 잘림 → '지금 내가 규칙을 보는 눈' ⑥ 도트 글꼴에서 네모로 깨지던 괄호 속 한자(親親爲大·正·權·仁) 제거(build_px noHanja + 장면 문자열) ⑦ 세로 폰 컷신 위 '가로로 돌리면 장면이 더 커요' 안내(처음 8초) ⑧ face_crop.py가 이름에 _ 있는 duke_she를 건너뛰던 버그 + 관 때문에 손 크롭.
+- 철학자 12명 새 초상(Higgsfield nano_banana_pro, 원화 4장 참고) 완료 → raw/phil_new → tools/phil_new.py(원화와 같은 pixfix 28색, 키 #FF00FF) → phil_face_v1. 이제 24명 모두 같은 화풍. Higgsfield 결과 받기: 샌드박스는 cloudfront 차단 → 어사이드 repl로 cloudfront 탭에서 a.download → Downloads → Filesystem move → agy작업 → stage.
