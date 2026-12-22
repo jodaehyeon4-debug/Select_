@@ -40,8 +40,8 @@
     let s, W, H, SH;
     if (L) { s = Math.max(1, Math.floor(Math.min(Wd / 336, Hd / 189))); W = clamp(Math.floor(Wd / s), 336, 400); H = clamp(Math.floor(Hd / s), 189, 225); SH = H; }
     else { s = Math.max(1, Math.floor(Wd / 250)); W = clamp(Math.floor(Wd / s), 250, 375); H = clamp(Math.floor(Hd / s), 340, 900); SH = s > 1 ? clamp(Math.round(H * 0.52), 170, 240) : clamp(H - 440, 200, 300); }
-    // 글자 칸 t: 화면에서 실제 약 30px(글자 12칸 × t)이 되게
-    const t = L ? Math.max(2, Math.round(2.5 * dpr), Math.round(s * 0.9)) : Math.max(2, Math.round(s * 0.9), Math.round(2 * dpr));
+    // 글자 칸 t: 화면에서 실제 약 30px(글자 12칸 × t)이 되게. 높이가 낮은 가로 휴대전화는 약 20px(안내 판·도감 글이 겹치지 않게)
+    const t = L ? Math.max(2, Math.round((ch < 480 ? 1.7 : 2.5) * dpr), Math.round(s * 0.9)) : Math.max(2, Math.round(s * 0.9), Math.round(2 * dpr));
     // 장면 띠 기준: 본선(띠 y=160)이 안전 구역(가로 0.40H~0.92H / 세로 장면 띠의 0.30~0.95) 안 위쪽에 오게
     const main = L ? Math.round(H * 0.40) + 50 : Math.round(SH * 0.55);
     Object.assign(P, { dpr, Wd, Hd, s, W, H, SH, BY0: main - 160, BY: main - 160, layout: L ? 'L' : 'P', t, u: Math.max(1, Math.round(t / 2)) });

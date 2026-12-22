@@ -698,7 +698,7 @@
     if (S.choice) drawChoice(c, v, pr, lb);
     if (S.hold) drawPrompt(c, pr, S.hold, 'hold');
     if (S.mash) drawPrompt(c, pr, S.mash, 'mash');
-    drawHold(c);
+    drawSkipHint(c); drawHold(c);
     if (D.onDraw) D.onDraw(c, S, pr);
   }
 
@@ -894,6 +894,16 @@
     d.lines.forEach((l, i) => { const arr = [...l]; const n = Math.min(arr.length, left); left -= arr.length; if (n <= 0) return;
       let xx = tx; for (let j = 0; j < n; j++) { const jx = d.shake ? Math.round(Math.sin(P.now / 40 + j * 1.7) * u) : 0; xx += P.text(c, arr[j], xx + jx, ty + i * P.LINE * t, t, d.think ? COL.pink : d.who ? COL.cream : COL.sky, true); } });  // 이름 없는 해설 = 옅은 하늘색(본 게임 규칙)
     if (d.input && d.shown >= d.chars.length && Math.floor(P.now / 400) % 2 === 0) { const k = Math.max(1, Math.round(t * 0.75)); P.icon(c, 'tri', x + w - (P.WB + 6) * u - 7 * k, y + h - (P.WB + 3) * u - 4 * k, k, COL.gold); }
+  }
+  // 12/22: 장면 건너뛰는 법을 알려 주는 안내(길게 누르기를 아무 데서도 알려 주지 않던 것). 장면이 열리고 5초 동안만
+  let skipHintScene = null, skipHintT = 0;
+  function drawSkipHint(c) {
+    if (!S || S.skip || S.holdT != null && P.now - S.holdT > 105) return;
+    if (skipHintScene !== S) { skipHintScene = S; skipHintT = P.now; }
+    const age = P.now - skipHintT; if (age > 5300) return; const a = age < 300 ? age / 300 : age > 5000 ? (5300 - age) / 300 : 1;
+    const t = Math.max(1, bt() - 1), u = Math.max(1, Math.round(t / 2)); const label = '꾹 누르면 건너뛰어요';
+    const w = P.measure(label) * t + 10 * u, h = 12 * t + 6 * u; const V = view(); const x = V.dx + V.dw - w - 4 * P.s, y = V.dy + 3 * P.s;
+    c.save(); c.globalAlpha = Math.max(0, a) * 0.9; P.rr(c, x, y, w, h, 'rgba(11,10,18,0.82)', 2 * u); P.text(c, label, x + 5 * u, y + 3 * u, t, COL.cream); c.restore();
   }
   function drawHold(c) {
     if (S.holdT == null || S.skip) return; const k = clamp((P.now - S.holdT) / 700, 0, 1); if (k < 0.15) return;

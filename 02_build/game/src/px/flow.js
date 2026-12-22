@@ -130,7 +130,7 @@
   P.onGesture = () => AU.gesture(); P.sfx = n => AU.sfx(n);
   // 설정(톱니): 음악·효과음 켜고 끄기. 열려 있는 동안 고르는 시간은 멈춤
   // 입력을 기다리는 때(대화·선택지·도감)에만 열림 — 연출 중에는 톱니를 숨김
-  const canSettings = () => !G.inSettings && (P.dlg || P.menu || G.dex) && ['move', 'transit', 'arrive', 'boot'].indexOf(G.state) < 0;
+  const canSettings = () => !G.inSettings && !(P.menu && P.menu.locked) && (P.dlg || P.menu || G.dex) && ['move', 'transit', 'arrive', 'boot'].indexOf(G.state) < 0;
   async function openSettings() {
     if (!canSettings()) return; G.inSettings = true;
     const keep = { menu: P.menu, dlg: P.dlg, focus: P.focusId }; P.menu = null; P.dlg = null; P.focusId = null;
@@ -504,7 +504,7 @@
       return true;
     };
     P.tasks.push(tick);
-    const tagUi = c => { if (!up) return; const t2 = Math.max(2, P.t - 1), u = P.u, s = P.s; const txt = PD.timeUp; const hw = P.measure(txt, true) * t2 + 10 * u, hh = 12 * t2 + 6 * u; const hx = P.ox + Math.floor((P.W * s - hw) / 2), hy = L() ? P.oy + Math.round(P.H * 0.37) * s : P.oy + 4 * s; P.rr(c, hx, hy, hw, hh, C.n2, u); P.rect(c, hx + u, hy + u, hw - 2 * u, hh - 2 * u, C.l2); P.text(c, txt, hx + 5 * u, hy + 3 * u, t2, C.n2, true); };
+    const tagUi = c => { if (!up) return; const u = P.u, s = P.s, txt = PD.timeUp; let t2 = Math.max(2, P.t - 1); while (t2 > 1 && P.measure(txt, true) * t2 + 10 * u > P.W * s) t2--; const hw = P.measure(txt, true) * t2 + 10 * u, hh = 12 * t2 + 6 * u; const hx = P.ox + Math.floor((P.W * s - hw) / 2), hy = L() ? P.oy + Math.round(P.H * 0.37) * s : P.oy + 4 * s; P.rr(c, hx, hy, hw, hh, C.n2, u); P.rect(c, hx + u, hy + u, hw - 2 * u, hh - 2 * u, C.l2); P.text(c, txt, hx + 5 * u, hy + 3 * u, t2, C.n2, true); };
     const leverIdx = items.findIndex(it => it.side !== st.straight);
     SV.leverHit = st.lever ? () => { if (P.menu && P.menu.items === items && !P.menu.locked && leverIdx >= 0) P.cardPick(leverIdx); } : null;
     SV.boardHit = (st.gate || st.room === 2) ? side => { const i = items.findIndex(it => it.side === side); if (P.menu && P.menu.items === items && !P.menu.locked && i >= 0) P.cardPick(i); } : null;
