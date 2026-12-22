@@ -27,6 +27,7 @@
     'title.sub': '마음이 머무는 갈래',
     'title.new': '처음 하기',
     'title.cont': '이어 하기',
+    'title.dex': '철학자 도감',
     'title.contSub': '기록 없음',
     'title.contAt': '{ch}장부터 · {mode}',
     'title.contSay': '아직 이어 할 기록이 없어요. 처음 하기로 시작해요.',
@@ -48,7 +49,7 @@
     'ticket.kid': '어린이', 'ticket.adult': '어른',
     'ticket.go': '시작', 'ticket.fix': '고치기',
     // 설정
-    'set.music': '음악', 'set.sfx': '효과음', 'set.vol': '음량', 'set.close': '닫기',
+    'set.music': '음악', 'set.sfx': '효과음', 'set.vol': '음량', 'set.close': '닫기', 'set.log': '지난 대사 보기',
     'set.on': '켜짐', 'set.off': '꺼짐', 'set.v0': '작게', 'set.v1': '보통', 'set.v2': '크게',
     // 읽기·고르기
     'hud.item': '{ch}장 {i}/{n}',

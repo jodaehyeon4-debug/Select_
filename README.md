@@ -27,6 +27,7 @@
 cd 02_build/game
 node build_dir.js   # 컷신 → director_test.html
 node build_px.js    # 게임 → index_px.html (루트 index.html 로 복사해 배포)
+node build_code.js  # src/px 코드만 고쳤을 때: 그림·글꼴은 그대로 두고 코드만 바꿔 루트 index.html · director.html 까지 갱신(그림 도구 없이 됨)
 ```
 
 녹화·스크린숏 폴더(`shots*`, 약 2GB)와 음악 렌더 wav는 저장소에 넣지 않았습니다.

@@ -128,10 +128,11 @@
   function textWidth(box, face) { // 글자 칸(1배) 기준 한 줄 너비
     const u = P.u, t = P.t; let w = box.w - 2 * P.WB * u - 12 * u; if (face) w -= (P.FACE + 6) * u; return Math.floor(w / t);
   }
+  const logPage = pg => { if (P.logLine) P.logLine(pg.who ? pg.name || (P.nameOf ? P.nameOf(pg.who) : '') : '', pg.text); }; // 지난 대사(book.js)
   P.say = function (text, opt) {
     opt = opt || {};
     const pages = opt.pages || P.paginate(text, opt);
-    return new Promise(res => { P.dlg = { pages, i: 0, shown: 0, t0: P.now, resolve: res, opt }; P.a11ySay(pages[0].text); P.onPage && P.onPage(pages[0]); });
+    return new Promise(res => { P.dlg = { pages, i: 0, shown: 0, t0: P.now, resolve: res, opt }; P.a11ySay(pages[0].text); logPage(pages[0]); P.onPage && P.onPage(pages[0]); });
   };
   const cps = () => (P.textCps || 24);
   P.dlgDone = () => { const d = P.dlg; return !d || d.shown >= [...d.pages[d.i].text].length; };
@@ -141,7 +142,7 @@
     if (d.shown < n) { d.shown = n; return true; }
     if (d.stay) return true; // 선택지와 함께 떠 있는 질문
     if (P.ttsBusy && P.ttsBusy()) return true; // 읽어 주는 중에는 넘기지 않음
-    if (d.i < d.pages.length - 1) { P.sfx && P.sfx('page'); d.i++; d.shown = 0; P.a11ySay(d.pages[d.i].text); P.onPage && P.onPage(d.pages[d.i]); return true; }
+    if (d.i < d.pages.length - 1) { P.sfx && P.sfx('page'); d.i++; d.shown = 0; logPage(d.pages[d.i]); P.a11ySay(d.pages[d.i].text); P.onPage && P.onPage(d.pages[d.i]); return true; }
     P.dlg = null; d.resolve(); return true;
   };
   P.updateKit = function () {

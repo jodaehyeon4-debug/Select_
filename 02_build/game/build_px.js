@@ -61,13 +61,13 @@ try { cp.execFileSync('python3', [path.join(G, 'tools', 'bake_room.py')], { stdi
 const roomJs = fs.existsSync(path.join(G, 'tools', 'room_assets.js')) ? fs.readFileSync(path.join(G, 'tools', 'room_assets.js'), 'utf8') : '';
 cp.execFileSync('python3', ['/home/claude/pixtools/sheet.py', 'atlas', atlasOut].concat(files), { stdio: 'inherit' });
 // 글자 아틀라스(빌드 때, 기기마다 같은 모양): 데이터·화면 문구의 모든 글자 + KS 한글 2350자
-cp.execFileSync('python3', [path.join(G, 'tools', 'glyph_atlas.py'), path.join(G, 'tools', 'glyphs'), path.join(G, 'index.html'), path.join(G, '..', 'data', 'stats_research.json'), SCP, CUP].concat(['strings.js', 'flow.js', 'kit.js', 'real.js', 'cut.js', 'side45.js', 'side_room.js', 'tutorial.js'].map(f => path.join(PXS, f))).concat([path.join(PXS, 'director', 'director.js')]).concat(fs.readdirSync(path.join(PXS, 'director', 'scenes')).filter(f => /\.js$/.test(f)).map(f => path.join(PXS, 'director', 'scenes', f))), { stdio: 'inherit' });
+cp.execFileSync('python3', [path.join(G, 'tools', 'glyph_atlas.py'), path.join(G, 'tools', 'glyphs'), path.join(G, 'index.html'), path.join(G, '..', 'data', 'stats_research.json'), SCP, CUP].concat(['strings.js', 'flow.js', 'kit.js', 'real.js', 'cut.js', 'side45.js', 'life.js', 'side_room.js', 'tutorial.js', 'book.js'].map(f => path.join(PXS, f))).concat([path.join(PXS, 'director', 'director.js')]).concat(fs.readdirSync(path.join(PXS, 'director', 'scenes')).filter(f => /\.js$/.test(f)).map(f => path.join(PXS, 'director', 'scenes', f))), { stdio: 'inherit' });
 const glyphs = 'window.GLYPHS = {img: "data:image/png;base64,' + fs.readFileSync(path.join(G, 'tools', 'glyphs.png')).toString('base64') + '", tab: ' + fs.readFileSync(path.join(G, 'tools', 'glyphs.json'), 'utf8') + '};';
 const SRP = path.join(G, '..', 'data', 'stats_research.json'); const statsR = (fs.existsSync(SRP) ? fs.readFileSync(SRP, 'utf8') : '{}').replace(/\(어린이판은 '또르'\)/g, '').replace(/또르/g, '5호 광차');
 const guard = s => s.replace(/<\/script/gi, '<\\/script');
 // 소리(있으면): src/audio/*.js 를 화면 계층보다 먼저 넣음 → window.MDG_AUDIO
 const AUD = path.join(SRC, 'audio'); const audioFile = f => fs.existsSync(path.join(AUD, f)) ? guard(fs.readFileSync(path.join(AUD, f), 'utf8')) : ''; // 소리 없는 빌드도 돌게
-const px = ['screen.js', 'strings.js', 'kit.js', 'stage.js', 'side.js', 'side45.js', 'side_room.js', 'real.js', 'cut.js', 'tutorial.js', 'flow.js'].map(f => fs.readFileSync(path.join(PXS, f), 'utf8')).join('\n');
+const px = ['screen.js', 'strings.js', 'kit.js', 'stage.js', 'side.js', 'side45.js', 'life.js', 'side_room.js', 'real.js', 'cut.js', 'tutorial.js', 'flow.js', 'book.js'].map(f => fs.readFileSync(path.join(PXS, f), 'utf8')).join('\n');
 // v5.3 연출 장면(Director): build_dir.js 가 만든 그림 묶음(tools/dir_atlas.*, assets_src/dir/*.json)을 그대로 읽어 넣음 — 그림을 고쳤으면 먼저 node build_dir.js
 const DIRD = path.join(PXS, 'director'), DAS = path.join(G, 'assets_src', 'dir');
 const dirScenes = fs.readdirSync(path.join(DIRD, 'scenes')).filter(f => /\.js$/.test(f)).sort().map(f => path.join(DIRD, 'scenes', f));

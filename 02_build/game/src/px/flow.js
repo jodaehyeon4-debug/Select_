@@ -126,7 +126,7 @@
       setVol(v) { prefs.vol = v; save(); apply(); },
     };
   })();
-  window.MDG_PX_AUDIO = AU;
+  window.MDG_PX_AUDIO = AU; G.T = T; G.Store = Store;
   P.onGesture = () => AU.gesture(); P.sfx = n => AU.sfx(n);
   // 설정(톱니): 음악·효과음 켜고 끄기. 열려 있는 동안 고르는 시간은 멈춤
   // 입력을 기다리는 때(대화·선택지·도감)에만 열림 — 연출 중에는 톱니를 숨김
@@ -137,15 +137,17 @@
     for (;;) {
       const VOLS = [[0.4, T('set.v0')], [0.8, T('set.v1')], [1, T('set.v2')]]; const vi = VOLS.findIndex(v => v[0] === AU.prefs.vol);
       const tutOk = !!(P.TUT && G.rec && G.ch && P.TUT.has(G.ch) && !P.TUT.on && P.REAL.frameOn); // 17절: 게임 속(장 안)에서만 '조작 안내 다시 보기'
-      const its = [{ label: T('set.music'), sub: AU.prefs.music ? T('set.on') : T('set.off') }, { label: T('set.sfx'), sub: AU.prefs.sfx ? T('set.on') : T('set.off') }, { label: T('set.vol'), sub: (VOLS[vi] || VOLS[1])[1] }].concat(tutOk ? [{ label: P.TUT.text(G.rec.mode, 'settings') }] : []).concat([{ label: T('set.close') }]);
+      const logOk = P.BOOK.log.length > 0 && !(keep.menu && keep.menu.layout === 'cards'); // 고르는 동안에는 없음(생각할 시간을 늘리는 길이 되지 않게)
+      const its = [{ label: T('set.music'), sub: AU.prefs.music ? T('set.on') : T('set.off') }, { label: T('set.sfx'), sub: AU.prefs.sfx ? T('set.on') : T('set.off') }, { label: T('set.vol'), sub: (VOLS[vi] || VOLS[1])[1] }].concat(tutOk ? [{ label: P.TUT.text(G.rec.mode, 'settings') }] : []).concat(logOk ? [{ label: T('set.log') }] : []).concat([{ label: T('set.close') }]);
       const i = await P.choose(its, { layout: 'center', back: its.length - 1, sel: Math.min(G.setSel || 0, its.length - 1) });
       G.setSel = i;
-      if (i === 0) AU.setMusic(!AU.prefs.music); else if (i === 1) AU.setSfx(!AU.prefs.sfx); else if (i === 2) { AU.setVol(VOLS[((vi < 0 ? 1 : vi) + 1) % 3][0]); AU.sfx('cursor'); } else if (tutOk && i === 3) { await showTutorial(G.ch, true); } else break;
+      if (i === 0) AU.setMusic(!AU.prefs.music); else if (i === 1) AU.setSfx(!AU.prefs.sfx); else if (i === 2) { AU.setVol(VOLS[((vi < 0 ? 1 : vi) + 1) % 3][0]); AU.sfx('cursor'); } else if (tutOk && i === 3) { await showTutorial(G.ch, true); } else if (logOk && i === its.length - 2) await P.BOOK.backlog(); else break;
     }
     G.setSel = 0;
     P.menu = keep.menu; if (P.menu) { P.menu.locked = false; P.menu.picked = null; P.menu.armed = -1; P.a11yChoices(P.menu.items); } P.dlg = P.dlg || keep.dlg; P.focusId = keep.focus; G.inSettings = false;
   }
   P.drawTop = c => { // 오른쪽 위 톱니(어느 화면에서나 터치)
+    if (G.topUi) { G.topUi(c); return; } // 덮어 여는 화면(book.js: 결과 책자·도감·지난 대사)
     if (G.state === 'boot') return;
     const u = P.u, s = P.s, t = P.t; const k = Math.max(u, Math.ceil(t * 0.75)); const sz = 7 * k + 8 * u; G.gearW = sz + 4 * u;
     if (!canSettings() && !G.inSettings) return;
@@ -168,8 +170,9 @@
 
 
   // ───────── 입력 연결 ─────────
-  P.onTap = () => { if (P.CUT.cur && P.onCutTap) { P.onCutTap(); return; } if (P.menu) { if (P.menu.layout === 'cards' && !P.menu.locked && P.menu.sel < 0) P.menu.hint = { kind: 'tap', t0: P.now }; return; } if (P.dlg) { P.dlgAdvance(); return; } if (G.scr && G.scr.tap) G.scr.tap(); };
+  P.onTap = () => { if (G.topUi) return; if (P.CUT.cur && P.onCutTap) { P.onCutTap(); return; } if (P.menu) { if (P.menu.layout === 'cards' && !P.menu.locked && P.menu.sel < 0) P.menu.hint = { kind: 'tap', t0: P.now }; return; } if (P.dlg) { P.dlgAdvance(); return; } if (G.scr && G.scr.tap) G.scr.tap(); };
   P.onKey = k => {
+    if (G.topKey) { G.topKey(k); return; }
     if (P.CUT.cur && P.onCutTap) { if (k === 'Enter' || k === 'Escape') P.onCutTap(); return; } // 컷신: 두 번 누르면 건너뜀
     const m = P.menu;
     if (k === 'Settings' || (k === 'Escape' && !(m && m.back != null) && !G.dex && !G.inSettings)) { openSettings(); return; }
@@ -260,10 +263,13 @@
     await P.fadeTo(0, 500);
     // 12/01: 이어 하기 — 2~5장을 연 기록(rec.resumeCh)이 있으면 그 장 처음부터
     const saved = (Store.read().slots || {})[G.HERO_NAME];
+    let tSel = 0; P.BOOK.log.length = 0;
     const canCont = !!(saved && saved.resumeCh > 1 && saved.resumeCh <= 5);
     for (;;) {
-      const i = await P.choose([{ label: T('title.new') }, { label: T('title.cont'), sub: canCont ? T('title.contAt', { ch: saved.resumeCh, mode: saved.mode === 'adult' ? '어른' : '어린이' }) : T('title.contSub') }], { layout: 'center', bottom: true }); // 화면 아래 끝(선로 자리) — 승강장 두 사람을 가리지 않게
-      if (i === 0) break;
+      const i = await P.choose([{ label: T('title.new') }, { label: T('title.cont'), sub: canCont ? T('title.contAt', { ch: saved.resumeCh, mode: saved.mode === 'adult' ? '어른' : '어린이' }) : T('title.contSub') }, { label: T('title.dex'), sub: P.BOOK.metText() }], P.layout === 'L' ? { layout: 'center', bottom: true, sel: tSel } : { layout: 'center', y: P.oy + Math.round(P.H * 0.36) * P.s, sel: tSel }); // 세로는 세 줄 창이 승강장 두 사람을 덮어서 빈 밤하늘 자리로
+      // 화면 아래 끝(선로 자리) — 승강장 두 사람을 가리지 않게
+      tSel = i; if (i === 0) break;
+      if (i === 2) { await P.BOOK.gallery(); continue; }
       if (canCont) { await resumeGame(saved); return; }
       await P.say(T('title.contSay'));
     }
@@ -978,7 +984,7 @@
     const cx = sx0 + Math.floor((sw - cols) / 2);
     c.drawImage(src, cx, sy0, cols, rows, x + Math.floor((box - cols * k) / 2), y + box - rows * k, cols * k, rows * k);
   }
-  G.drawUpper = drawUpper;
+  G.drawUpper = drawUpper; G.DF = DF; G.portrait = (c, x, y, fk, id) => portrait(c, x, y, fk, id); G.thumb = (c, x, y, sz, id, on) => thumb(c, x, y, sz, id, on);
   function portrait(c, x, y, fk, id) {
     const u = P.u, b = 4 * u; const w = PW * fk + 2 * b, h = PH * fk + 2 * b;
     P.board(c, x, y, w, h, u); P.rect(c, x + b - u, y + b - u, PW * fk + 2 * u, PH * fk + 2 * u, C.n2); P.rect(c, x + b, y + b, PW * fk, PH * fk, C.pl0);
@@ -1001,9 +1007,12 @@
     // 조사 수치: stats_research.json(원출처 확인 verified / 2차 인용 secondary, similar = 비슷한 질문). 수치 없음(none) → 큰 논쟁판
     const SR = window.STATS_RESEARCH || { items: [], studies: {} };
     const rItem = (SR.items || []).find(it => it.id === itemId && (it.mode === mode || it.mode === 'both'));
+    // 막대 숫자는 바로 위 글에 나온 숫자와 같아야 함: 어린이판 = 글 속 '100명 가운데 N명', 어른판 = 첫 보기 비율(글이 다른 보기를 말하는 조사만 따로)
+    const ADULT_PCT = { 'cohn2019.wallet': 51, 'frohlich1992.veil': 75, 'piaget1932.immanent': 75 };
+    const statNum = sd => { const k = Object.keys(SR.studies).find(q => SR.studies[q] === sd); const m0 = mode === 'kid' && /가운데 (?:약 )?(\d+)(?:명|개)/.exec((sd.screen && sd.screen.kid) || ''); return m0 ? +m0[1] : ADULT_PCT[k] != null ? ADULT_PCT[k] : (sd.choices && sd.choices[0] && sd.choices[0].pct) || 0; };
     const debateBig = !rItem || rItem.status === 'none' || !(rItem.stats || []).length;
     const stats = debateBig ? [] : rItem.stats.map(k => SR.studies[k]).filter(sd => sd && (sd.certainty === 'verified' || sd.certainty === 'secondary') && !(mode === 'kid' && sd.screen && sd.screen.kidHide)).slice(0, 4).map(sd => ({
-      label: DF((sd.screen && (sd.screen[mode] || sd.screen.kid)) || sd.question || ''), value: (sd.choices && sd.choices[0] && sd.choices[0].pct) || 0, unit: '%',
+      label: DF((sd.screen && (sd.screen[mode] || sd.screen.kid)) || sd.question || ''), value: statNum(sd), unit: mode === 'kid' && /가운데 (약 )?\d+개/.test((sd.screen && sd.screen.kid) || '') ? '개' : mode === 'kid' ? '명' : '%',
       src: (sd.study || '').split('.')[0].replace(/\s*\(.*$/, '') + ' ' + ((/\((\d{4})\)/.exec(sd.study || '') || [])[1] || '') + (sd.similar ? ' · ' + T('stat.similar') : '') + (sd.certainty === 'secondary' ? ' ' + T('stat.secondary') : ''),
       secondary: sd.certainty === 'secondary' }));
     const dT0 = P.now;
@@ -1097,12 +1106,15 @@
       const ix = x0 + (P.WB + 4) * u, iw = Wp - 2 * (P.WB + 4) * u; const top = y0 + (P.WB + 3) * u;
       const Lw = P.layout === 'L';
       // 머리줄: 문항 이름 + 철학자 쪽 ◀ n/N ▶
-      const head = v.title; P.text(c, head, ix, top, t, C.l3, true);
+      const head = v.title;
       const k = Math.ceil(t * 0.75); const bw = Math.max(14 * s, 12 * t); const bh = 12 * t + 6 * u;
       const pr = `${st.page + 1}/${nPh}`; const pw = P.measure(pr) * t;
       const rx = Math.min(ix + iw - bw, P.ox + P.W * s - 2 * s - (G.gearW || 0) - bw - 2 * u), lx = rx - pw - 6 * u - bw; // 톱니와 겹치지 않게
       [[lx, 'left', -1, 'prev'], [rx, 'right', 1, 'next']].forEach(([bx, ic, d, id]) => { P.rr(c, bx, top - 2 * u, bw, bh, C.n2, u); P.rect(c, bx + u, top - u, bw - 2 * u, bh - 2 * u, C.n3); P.icon(c, ic, bx + Math.floor((bw - 4 * k) / 2), top - 2 * u + Math.floor((bh - 7 * k) / 2), k, C.l3); P.hit(bx, top - 2 * u, bw, bh, () => turn(d), id); });
       P.text(c, pr, lx + bw + 3 * u, top, t, C.cream);
+      { // 긴 문항 이름(세로 폰)은 쪽 단추 밑으로 들어가지 않게: 작은 글자 → 작은 글자 두 줄
+        const hw = lx - 5 * u - ix; const hk = P.measure(head, true) * t <= hw ? t : t2; const hl = P.wrapBal(head, Math.floor(hw / hk), true).slice(0, 2); const hp = 13 * hk;
+        hl.forEach((ln, i) => P.text(c, ln, ix, top + Math.floor((12 * t - (hl.length - 1) * hp - 12 * hk) / 2) + i * hp, hk, C.l3, true)); }
       let y = top + bh + 2 * u; P.rect(c, ix, y, iw, u, C.pl1); y += 4 * u;
       const bottomH = Math.max(lh + 10 * u, 22 * s); const by = y0 + Hp - (P.WB + 3) * u - bottomH; const bodyBottom = by - 6 * u;
       // 철학자 칸과 조사 칸 나누기: 가로 = 왼쪽/오른쪽, 세로 = 위/아래
@@ -1138,14 +1150,17 @@
         const work = /저작|work/.test(p.basis), guess = /생각|guess|infer/.test(p.basis);
         if (work || guess) { const lab = work ? T('phil.work') : T('phil.guess'); const w2 = P.measure(lab) * t + 10 * k2; P.rr(c, rx0, ry, w2 + 6 * u, 12 * t + 6 * u, work ? C.l1 : C.sk1, u); P.rect(c, rx0 + u, ry + u, w2 + 4 * u, 12 * t + 4 * u, C.navy); P.icon(c, work ? 'stamp' : 'cloud', rx0 + 3 * u, ry + 3 * u + Math.floor((12 * t - 6 * k2) / 2), k2, work ? C.l2 : C.sk2); P.text(c, lab, rx0 + 3 * u + 9 * k2, ry + 3 * u, t, work ? C.l2 : C.sk2); ry += 12 * t + 10 * u; }
         const pk = /split|갈림/i.test(p.pick) ? null : sideIcon(p.pick.toUpperCase());
-        const pl = P.wrap(pickLabel(p.pick), Math.floor((rw - 10 * k2) / t), true);
+        let kp = t, pl = P.wrap(pickLabel(p.pick), Math.floor((rw - 10 * k2) / t), true); if (pl.length > 2) { kp = t2; pl = P.wrap(pickLabel(p.pick), Math.floor((rw - 10 * k2) / t2), true); }
         if (pk) P.icon(c, pk, rx0, ry + Math.floor((12 * t - 7 * k2) / 2), k2, C.l3);
-        pl.forEach((ln, i) => P.text(c, ln, rx0 + (pk ? 9 * k2 : 0), ry + i * lh, t, C.l3, true)); ry += pl.length * lh;
+        pl.forEach((ln, i) => P.text(c, ln, rx0 + (pk ? 9 * k2 : 0), ry + i * P.LINE * kp, kp, C.l3, true)); ry += pl.length * P.LINE * kp;
         if (E.pickMatches(p.pick, myKey)) { P.icon(c, 'ttor', rx0, ry + Math.floor((12 * t - 6 * k2) / 2), k2, C.l2, C.cream); P.text(c, T('phil.same'), rx0 + 7 * k2, ry, t, C.pl3); ry += lh; }
         if (mode === 'adult' && p.source) P.wrap(p.source, Math.floor(rw / t2)).forEach(ln => { if (ry + lh2 <= y + pf.h) { P.text(c, ln, rx0, ry, t2, C.pl3); ry += lh2; } });
         // 글: 액자 옆에 이어서, 넘치면 액자 아래 전체 너비. 칸을 넘지 않게 자르고 ▼(쪽 넘김) 표시
-        const lines = P.wrap(DF(p.line || ''), Math.floor(rw / t)); const below = y + pf.h + nameH + 2 * u;
-        let li = 0; ry += 2 * u;
+        const full = DF(p.line || ''); ry += 2 * u; const colB = stripY - 4 * u; // 액자 옆 기둥에 다 들어가면 그대로(가로는 작은 글자까지 봄) — 끝 낱말 몇 개만 액자 밑으로 떨어지지 않게
+        const kc = (Lw ? [t, t2, Math.max(2, t2 - 1)] : [t]).find(q => ry + P.wrap(full, Math.floor(rw / q)).length * P.LINE * q <= colB);
+        if (kc) { P.wrap(full, Math.floor(rw / kc)).forEach(ln => { P.text(c, ln, rx0, ry, kc, C.cream); ry += P.LINE * kc; }); }
+        const lines = kc ? [] : P.wrap(full, Math.floor(rw / t)); const below = y + pf.h + nameH + 2 * u;
+        let li = 0;
         while (li < lines.length && ry + 12 * t <= below - 2 * u) { P.text(c, lines[li], rx0, ry, t, C.cream); ry += lh; li++; }
         if (li < lines.length) {
           const rest = P.wrap(lines.slice(li).join(' '), Math.floor(colW / t)); let yy = Math.max(ry, below); const maxY = stripY - 4 * u;
@@ -1162,27 +1177,29 @@
       if (debateBig) { drawDebate(c, svX, svY, svW, svBottom - svY, true); }
       else {
       P.icon(c, 'people', svX, svY + Math.floor((12 * t - 5 * k) / 2), Math.ceil(k * 0.8), C.l2); P.text(c, T(mode === 'kid' ? 'stat.kidHead' : 'stat.adultHead'), svX + 11 * Math.ceil(k * 0.8), svY, t, C.l2, true);
-      const dH = Math.min(Math.floor((svBottom - svY) * 0.34), 30 * u + 16 * t); const statBottom = svBottom - dH - 4 * u;
-      const blocks = stats.map(stt => {
-        const labL = P.wrap(stt.label, Math.floor(svW / t2)); const srcL = P.wrap(stt.src, Math.floor(svW / t2));
+      const dH = Math.min(Math.floor((svBottom - svY) * 0.34), lh2 + 28 * u); const statBottom = svBottom - dH - 4 * u; // 작은 논쟁판이 실제로 쓰는 만큼만
+      const t3 = Math.max(2, t2 - 1); const avail = statBottom - (svY + lh + 2 * u); // 칸이 모자라면 출처 → 설명 순서로 글자를 한 단 작게(숫자가 나오는 문장을 자르지 않게)
+      const mk = (kl, ks) => stats.map(stt => {
+        const labL = P.wrap(stt.label, Math.floor(svW / kl)); const srcL = P.wrap(stt.src, Math.floor(svW / ks));
         const barH = Math.max(4 * u, Math.round(t * 2));
         const rowB = Math.max(barH, 12 * t); // 막대 줄 = 숫자 글자 높이(숫자가 위·아래 글과 겹치지 않게)
-        return { stt, labL, srcL, barH, rowB, h: labL.length * lh2 + rowB + 4 * u + srcL.length * lh2 + 6 * u };
+        return { stt, labL, srcL, barH, rowB, kl, ks, h: labL.length * P.LINE * kl + rowB + 4 * u + srcL.length * P.LINE * ks + 6 * u };
       });
-      const avail = statBottom - (svY + lh + 2 * u); const pages = []; let cur = [], hh = 0;
-      blocks.forEach(bk => { while (bk.h > avail && bk.labL.length > 1) { bk.labL.pop(); bk.labL[bk.labL.length - 1] = bk.labL[bk.labL.length - 1].replace(/.$/, '…'); bk.h -= lh2; } });
+      let blocks = null; [[t2, t2], [t2, t3], [t3, t3]].some(([a, b]) => { blocks = mk(a, b); return blocks.every(bk => bk.h <= avail); });
+      const pages = []; let cur = [], hh = 0;
+      blocks.forEach(bk => { while (bk.h > avail && bk.labL.length > 1) { bk.labL.pop(); bk.labL[bk.labL.length - 1] = bk.labL[bk.labL.length - 1].replace(/.$/, '…'); bk.h -= P.LINE * bk.kl; } });
       blocks.forEach(bk => { if (cur.length && hh + bk.h > avail) { pages.push(cur); cur = []; hh = 0; } cur.push(bk); hh += bk.h; }); if (cur.length) pages.push(cur);
       st.svPages = pages.length; if (st.sv >= pages.length) st.sv = 0;
       if (pages.length > 1) { const pr2 = `${st.sv + 1}/${pages.length}`; const bx = svX + svW - bw; P.rr(c, bx, svY - 2 * u, bw, bh, C.n2, u); P.icon(c, 'right', bx + Math.floor((bw - 4 * k) / 2), svY - 2 * u + Math.floor((bh - 7 * k) / 2), k, C.l3); P.hit(bx, svY - 2 * u, bw, bh, () => { st.sv = (st.sv + 1) % st.svPages; AU.sfx('page'); }, 'svNext'); P.text(c, pr2, bx - P.measure(pr2) * t2 - 4 * u, svY + Math.floor((12 * t - 12 * t2) / 2), t2, C.cream); }
       let yy = svY + lh + 2 * u;
       (pages[st.sv] || []).forEach(bk => {
-        bk.labL.forEach(ln => { P.text(c, ln, svX, yy, t2, bk.stt.secondary ? C.pl3 : C.cream); yy += lh2; });
-        const vtxt = mode === 'kid' ? Math.round(bk.stt.value) + '명' : bk.stt.value + '%';
+        bk.labL.forEach(ln => { P.text(c, ln, svX, yy, bk.kl, bk.stt.secondary ? C.pl3 : C.cream); yy += P.LINE * bk.kl; });
+        const vtxt = (mode === 'kid' ? Math.round(bk.stt.value) : bk.stt.value) + bk.stt.unit;
         const vw = P.measure(vtxt, true) * t + 4 * u; const cellW = Math.max(3 * u, Math.floor((svW - vw - 9 * u) / 10));
         for (let i = 0; i < 10; i++) { const on = (bk.stt.value || 0) >= (i + 1) * 10 - 5; P.rect(c, svX + i * (cellW + u), yy + Math.floor((bk.rowB - bk.barH) / 2), cellW, bk.barH, on ? (bk.stt.secondary ? C.l1 : C.l3) : C.n3); }
         P.text(c, vtxt, svX + 10 * (cellW + u) + 4 * u, yy, t, C.l3, true);
         yy += bk.rowB + 4 * u;
-        bk.srcL.forEach(ln => { P.text(c, ln, svX, yy, t2, C.pl3); yy += lh2; }); yy += 6 * u;
+        bk.srcL.forEach(ln => { P.text(c, ln, svX, yy, bk.ks, C.pl3); yy += P.LINE * bk.ks; }); yy += 6 * u;
       });
       drawDebate(c, svX, statBottom + 4 * u, svW, dH, false); // 작은 논쟁판(얼굴 줄)
       }
@@ -1216,7 +1233,7 @@
     P.onSwipe = d => { if (nPh > 1) turn(d); };
     const origNext = resolveNext; resolveNext = () => { AU.sfx('confirm'); P.focusId = null; P.onSwipe = null; P.a11yButtons([]); origNext(); };
     P.scene = G.scr;
-    G.dex = st; setTimeout(syncSr, 50);
+    G.dex = st; setTimeout(syncSr, 50); P.BOOK.meet(phils.map(p => p.id));
     P.a11ySay(phils.map(p => ((G.D.names && G.D.names[p.id]) || p.id) + ': ' + pickLabel(p.pick) + '. ' + (p.line || '')).join('\n'));
     await P.fadeTo(0, 300);
     await next;
@@ -1399,14 +1416,12 @@
     const rec = G.rec, D = G.D, mode = rec.mode; G.ch = 5; G.state = 'end'; hud.show = false;
     if (rec.resumeCh) { rec.resumeCh = 0; Store.save(rec); } // 끝까지 했으면 이어 하기 없음
     const sc = E.score(D, rec); const pg = E.piaget(D, rec); const br = G.endBranch || E.endingBranch(D, rec, sc); const p1 = sc.top1 === 'drawing' ? null : sc.top1;
-    const t0 = P.now; const realScr = P.REAL.screen;
-    setScr({ field: c => realScr.field(c), ui: c => { if (G.overlayUi) G.overlayUi(c); } });
-    G.overlayUi = c => {
+    const realScr = P.REAL.screen; setScr({ field: c => realScr.field(c), ui: () => { } });
+    const first = (c, box) => { // 책자 첫 쪽(종이는 book.js 가 그림)
       // 배치: 머리(제목·표지) / 가로 = 왼쪽 여섯 마음 눈금 + 위로 한 줄 · 오른쪽 닮은 사람 + 규칙을 보는 눈 / 세로 = 위에서 아래로 / 맨 아래 장 코드.
-      // 판은 '처음으로' 단추 윗줄을 넘지 않는다(넘치면 보조 글자를 한 단 작게). 글은 자르지 않음. 숫자·순위 없음
-      const t = P.t, u = P.u, s = P.s, lh = P.LINE * t; const Lw = L();
-      const btn = P.menu && P.menu.layout === 'sides' ? P.menuRects()[0] : null; const top = P.oy + 2 * s; const avail = (btn ? btn.y - 2 * s : P.oy + P.H * s - 32 * s) - top;
-      const w = Math.min(P.W * s - 4 * s, 40 * 12 * t + 24 * u); const x = P.ox + Math.floor((P.W * s - w) / 2); const padX = 10 * u, inner = w - 2 * padX;
+      // 칸을 넘치면 보조 글자를 한 단 작게. 글은 자르지 않음. 숫자·순위 없음
+      const t = P.t, u = P.u, lh = P.LINE * t; const Lw = L();
+      const padX = 0, x = box.x, w = box.w, inner = box.w, top = box.y - 5 * u, avail = box.h + 12 * u;
       const cover = RES45.cover[br] || ''; const names = RES45.axes[mode]; const fnm = p1 ? face(p1) : null;
       const nm = p1 ? (D.names[p1] || p1) : ''; const desc = p1 && RES45.phil[p1] ? RES45.phil[p1][mode === 'kid' ? 0 : 1] : (mode === 'kid' ? '아직 그리는 중이에요.' : '아직 그리는 중이다.');
       const codes = [1, 2, 3, 4, 5].map(n => (rec.codes || {})[n]).filter(Boolean).map((cd, i) => (i + 1) + '. ' + E.prettyCode(cd));
@@ -1423,9 +1438,7 @@
         o.h = fix + o.bodyH; return o; };
       let o = plan(Math.max(2, t - 1)); if (o.h > avail && t - 2 >= 2) o = plan(t - 2);
       const ti = o.ti, lhs = o.lhs, h = o.h;
-      const y = top + Math.max(0, Math.floor((avail - h) / 2)) + Math.round((1 - P.ease.out(Math.min(1, (P.now - t0) / 500))) * 30 * s);
-      P.rr(c, x - u, y - u, w + 2 * u, h + 2 * u, C.n2, u); P.rect(c, x, y, w, h, C.cream);
-      [[2, C.navy], [4, C.navy]].forEach(([q, col]) => { P.rect(c, x + q * u, y + q * u, w - 2 * q * u, u, col); P.rect(c, x + q * u, y + h - (q + 1) * u, w - 2 * q * u, u, col); P.rect(c, x + q * u, y + q * u, u, h - 2 * q * u, col); P.rect(c, x + w - (q + 1) * u, y + q * u, u, h - 2 * q * u, col); });
+      const y = top + Math.max(0, Math.floor((avail - h) / 2));
       let yy = y + 7 * u; const mid = (str, k, col, b, x0, w0) => P.text(c, str, x0 + Math.floor((w0 - P.measure(str, b) * k) / 2), yy, k, col, b);
       mid(RES45.title, ti, C.pl2, true, x, w); yy += lhs; o.covL.forEach(ln => { mid(ln, o.covK, C.navy, true, x, w); yy += P.LINE * o.covK; }); yy += 3 * u;
       const bodyY = yy;
@@ -1453,10 +1466,9 @@
       yy = bodyY + o.bodyH + 2 * u; P.rect(c, x + padX, yy, inner, u, C.pl3); yy += 3 * u;
       const cw = Math.floor(inner / o.per); o.cells.forEach((cd, i) => { const col = i % o.per, row = Math.floor(i / o.per); P.text(c, cd, x + padX + col * cw, yy + row * lhs, ti, i === 0 ? C.pl2 : C.navy, true); });
     };
-    P.a11ySay(RES45.title + ' ' + (RES45.cover[br] || '') + '. ' + (p1 ? (D.names[p1] || p1) : '') + '. ' + (RES45.piaget[mode][pg.band] || ''));
-    const i = await P.choose([{ label: RES45.again }], { layout: 'sides', confirm2: true }); // '처음으로'는 되돌릴 수 없어 단추 하나여도 두 번(15절)
+    const say = RES45.title + ' ' + (RES45.cover[br] || '') + '. ' + (p1 ? (D.names[p1] || p1) : '') + '. ' + (RES45.piaget[mode][pg.band] || '');
+    await P.BOOK.result({ rec, sc, like: p1, first, say });
     G.overlayUi = null; await P.fadeTo(1, 400); P.REAL.frameOn = false; G.rec = null; SV.car = null; screenTitle();
-    return i;
   }
 
   window.addEventListener('pointerdown', e => { G.lastIn = e.pointerType === 'touch' || e.pointerType === 'pen' ? 'touch' : 'mouse'; }, true);

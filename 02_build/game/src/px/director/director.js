@@ -745,7 +745,7 @@
     P.text(c, msg, ix + iw + 4 * u, y + 3 * u, t, COL.cream, false); c.restore();
   }
   function drawCaption(c, v, lb) { // 장면 표식(예: [수요일 오후 · 5학년 교실]) — 장면 창 위쪽 가운데, 나타났다 사라짐
-    const cp = S.caption; const age = P.now - cp.t0; const life = cp.ms || 2600; if (age > life + 300) { S.caption = null; return; }
+    const cp = S.caption; if (!cp.nk) { cp.nk = 1; cp.text = nickify(cp.text); } const age = P.now - cp.t0; const life = cp.ms || 2600; if (age > life + 300) { S.caption = null; return; }
     const k = age < 250 ? age / 250 : age > life ? 1 - (age - life) / 300 : 1; const t = P.t, u = P.u;
     let ls = [cp.text]; if (P.measure(cp.text, true) * t + 14 * u > v.dw - 8 * u) { const ps = cp.text.split(' · '); if (ps.length > 1) { const m = Math.ceil(ps.length / 2); ls = [ps.slice(0, m).join(' · '), ps.slice(m).join(' · ')]; } } // 갈등 고조 검수: 세로 화면에서 긴 표식은 ' · ' 에서 두 줄로
     const w = Math.max(...ls.map(l => P.measure(l, true))) * t + 14 * u, h = 12 * t * ls.length + 8 * u; const band = (lb || 0) * v.B; // 검수 v3: 표식은 영화 띠 안 가운데(그림 위 전구·지붕과 겹치지 않게), 띠가 좁으면 띠 바로 아래
@@ -899,7 +899,7 @@
   let skipHintScene = null, skipHintT = 0;
   function drawSkipHint(c) {
     if (!S || S.skip || S.holdT != null && P.now - S.holdT > 105) return;
-    if (skipHintScene !== S) { skipHintScene = S; skipHintT = P.now; }
+    if (skipHintScene !== S || S.caption) { skipHintScene = S; skipHintT = P.now; if (S.caption) return; } // 장면 표식([화요일 저녁 · …])이 떠 있는 동안은 기다렸다가 그 뒤에(겹치지 않게)
     const age = P.now - skipHintT; if (age > 5300) return; const a = age < 300 ? age / 300 : age > 5000 ? (5300 - age) / 300 : 1;
     const t = Math.max(1, bt() - 1), u = Math.max(1, Math.round(t / 2)); const label = '꾹 누르면 건너뛰어요';
     const w = P.measure(label) * t + 10 * u, h = 12 * t + 6 * u; const V = view(); const x = V.dx + V.dw - w - 4 * P.s, y = V.dy + 3 * P.s;
@@ -984,7 +984,7 @@
     if (S.skip) return Promise.resolve();
     const text = nickify(typeof o === 'string' ? o : o.text); const who = o.who || 'hero';
     if ((o.think || o.mono) && S.ctx && S.ctx.seenThink) { if (S.ctx.seenThink.has(text)) return Promise.resolve(); S.ctx.seenThink.add(text); } // 본편 연결 훅(v5.3): 이어 재생한 장면끼리 같은 속마음이 두 번 뜨지 않게(어른판 a_commute → shop_enter)
-    const chars = [...text.replace(/\n/g, '')];
+    const chars = [...text.replace(/\n/g, '')]; if (P.logLine && !(o.auto && !o.think && !o.mono)) P.logLine(o.name || NAMES[who] || '', text, o.think || o.mono); // 지난 대사(book.js)
     if (o.mono || o.think || o.whisper) {
       // 머리 위 말풍선: 한 줄 14자 안팎(속삭임은 화면 자막이라 더 넓게)
       const lines = o.whisper ? lineSplit(text, P.layout === 'L' ? 20 : 13) : lineSplit(text, P.layout === 'L' ? 11 : 9);

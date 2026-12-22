@@ -95,6 +95,7 @@
   P.drawCar = function (c, car, sx, sy) {
     const ai = Math.max(-24, Math.min(24, Math.round(car.ang * 180 / Math.PI)));
     const an = ai * Math.PI / 180, bump = car.bump > 0 ? 1 : 0;
+    if (SV.inField && Math.abs(ai) < 4) { px(c, sx - HALF - 8, sy - 3, 2 * HALF + 18, 4, 'rgba(14,14,34,0.42)'); px(c, sx - HALF - 4, sy + 1, 2 * HALF + 16, 2, 'rgba(14,14,34,0.26)'); } // v6: 광차 밑 그늘
     c.drawImage(carRot(car.frame, car.empty, ai), Math.round(sx - RPX), Math.round(sy - RPY - bump));
     const ca = Math.cos(an), sa = Math.sin(an);
     WH.c.forEach(([wx, wy]) => { const dx = wx - PIV[0], dy = wy - PIV[1]; wheel(c, Math.round(sx + ca * dx - sa * dy), Math.round(sy + sa * dx + ca * dy - bump), WH.r, car.phi); });
@@ -116,7 +117,7 @@
   const NIGHT = { sky: [[0.22, 0.34, 0.4], [6, 16, 26]], hills: [[0.3, 0.42, 0.46], [4, 12, 20]], field: [[0.42, 0.56, 0.58], [2, 8, 14]], ground: [[0.46, 0.6, 0.62], [2, 8, 12]] }; // 3장 깊은 밤 · 달빛 청록
   function makeTiles() {
     tiles = L4('v4_sky') ? { sky: tileOf('v4_sky'), hills: tileOf('v4_hills'), field: tileOf('v4_meadow'), v4: true } : { sky: mirrorTile('bg_sky'), hills: mirrorTile('bg_hills'), field: mirrorTile('bg_field') };
-    tiles.ground = makeGround();
+    tiles.ground = P.groundArt ? P.groundArt() : makeGround(); // v6: 풀밭 얼룩·들꽃(life.js)
     if (P.sideTheme === 'evening') Object.keys(EVE).forEach(k => tint(tiles[k], EVE[k][0], EVE[k][1]));
     if (P.sideTheme === 'night') Object.keys(NIGHT).forEach(k => tint(tiles[k], NIGHT[k][0], NIGHT[k][1]));
     const TX = P.THEME_X && P.THEME_X[P.sideTheme]; if (TX) Object.keys(TX).forEach(k => tint(tiles[k], TX[k][0], TX[k][1])); // 4·5장 팔레트(side45.js)
@@ -161,6 +162,7 @@
       rep(c, tiles.sky, cam * 0.02, gy - 120); rep(c, tiles.hills, cam * 0.12, gy - 50); rep(c, tiles.field, cam * 0.3, gy - 62);
     }
     rep(c, tiles.ground, cam, gy);
+    if (P.lifeGround) P.lifeGround(c, gy, cam);
   };
   P.drawFront = function () { };
 
@@ -168,6 +170,7 @@
   /** 경로 y(x) 위 선로. opt: {flow: 미리 보기 빛 흐름 시작 x, dim: 한 단 어둡게} */
   P.drawTrack = function (c, f, xa, xb, opt) {
     opt = opt || {}; const BY = P.BY, cam = SV.cam; const sa = Math.max(xa, cam - 4), sb = Math.min(xb, cam + P.W + 4);
+    for (let wx = Math.floor(sa / 2) * 2; wx < sb; wx += 2) { const y = Math.round(f(wx)) + BY, x = Math.round(wx - cam), j = P.bay(wx >> 1, 1) > 7 ? 1 : 0; px(c, x, y + 4, 2, 2 + j, 'rgba(30,28,52,0.34)'); px(c, x, y - 5 + j, 2, 2 - j, 'rgba(92,64,56,0.38)'); } // v6: 자갈 둑(위 = 흙 어깨, 아래 = 그늘) — 선로가 풀밭에 얹혀 보이게
     const rail = opt.dim ? C.sk1 : C.sk3, rail2 = opt.dim ? C.n4 : C.sk2;
     for (let wx = Math.floor(sa); wx < sb; wx++) {
       const y = Math.round(f(wx)) + BY, x = Math.round(wx - cam);
@@ -258,6 +261,7 @@
   P.driverCanvas = driverCanvas;
   P.person = function (c, sp, x, y, phase, hop, flip) {
     if (!sp) return;
+    if (SV.inField && P.contact && !sp.obj) P.contact(c, x, y, Math.min(18, P.personW(sp)) * 0.8);
     const nf = sp.frames || 4; const fr = P.reduced ? 0 : Math.floor((P.now + phase) / (nf === 2 ? 800 : 650)) % nf;
     if (sp.cv && sp.frames === 1) { c.drawImage(sp.cv, Math.round(x - sp.cv.width / 2), Math.round(y - sp.cv.height - hop)); return; }
     const f = P.F[sp.name]; if (!f) return; const fw = Math.floor(f[2] / nf); const h = f[3];
@@ -643,7 +647,7 @@
   P.drawSide = function (c) {
     const BY = P.BY, cam = SV.cam; SV.noSeen = false;
     const seeNo = (x, y) => { if (x > -6 && x < P.W + 6 && y > 0 && y < P.H + 36) SV.noSeen = true; }; // 시험: 노진수가 이 틀에 보였는지
-    P.drawBack(c);
+    P.drawBack(c); SV.inField = true;
     const sts = SV.stages; const xEnd = cam + P.W + 10;
     const spans = sts.map(s => [s.X0, s.end]).sort((a, b) => a[0] - b[0]);
     let cur = cam - 10;
@@ -717,6 +721,7 @@
     if (SV.dalbi) items.push({ y: SV.dalbi.y, draw: () => { P.person(c, sprOf('no', 0), SV.dalbi.x - cam, BY + SV.dalbi.y, 300, noHop(), !!SV.dalbi.flip); seeNo(SV.dalbi.x - cam, BY + SV.dalbi.y); } });
     items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
     // 안개 문항: 안개 덩어리 뒤 실루엣 → 덩어리
+    SV.inField = false; if (P.lifeFront) P.lifeFront(c);
     P.drawSparks(c); P.drawDust(c);
     const fogStage = sts.find(s => s.fogSide && s.X0 - 100 < cam + P.W && s.end > cam);
     const patches = SV.patches.map(q => ({ x: q.x - cam, y: BY + q.y, rx: q.rx, ry: q.ry }));
