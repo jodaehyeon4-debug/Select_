@@ -10,6 +10,7 @@ cut.3: 회의실 유리 미닫이문(prop_glass_door, bg_meet_room 문 자리) �
 import os, sys, json, math, random
 sys.path.insert(0, os.path.dirname(__file__))
 from dirpx import Canvas, strip
+from draw_dir_bg import _mix
 from draw_dir_bg import grad, wood_floor, disc, bay, H, OUT
 from draw_dir_bg2 import save as save_bg, R, window
 
@@ -203,7 +204,7 @@ def cut2_floor_a():
                 band = int(u) // 14
                 if int(u) % 14 < 9:
                     a = 0.34 - 0.04 * abs(band - 7) / 2
-                    if bay(x, y) < a: cv.put(x, y, PT['sun'] if bay(x, y) < a * 0.5 else PT['sun0'])
+                    if a > 0 and cv.get(x, y): cv.put(x, y, _mix(cv.get(x, y), PT['sun'], min(0.6, a * 0.8)))
     return cv
 
 

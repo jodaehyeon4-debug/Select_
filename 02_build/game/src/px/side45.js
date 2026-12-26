@@ -14,7 +14,7 @@
   // ───────── 팔레트: 4장 자정 정전(바탕 #141A2B~#24304A) · 5장 새벽 직전(남보라 → 분홍) ─────────
   P.THEME_X = {
     midnight: { sky: [[0.16, 0.2, 0.3], [10, 14, 30]], hills: [[0.2, 0.24, 0.34], [8, 12, 26]], field: [[0.28, 0.32, 0.44], [6, 8, 20]], ground: [[0.34, 0.38, 0.5], [4, 6, 16]] },
-    predawn: { sky: [[0.42, 0.36, 0.56], [34, 24, 52]], hills: [[0.32, 0.3, 0.46], [16, 14, 34]], field: [[0.46, 0.44, 0.6], [10, 8, 24]], ground: [[0.52, 0.5, 0.64], [8, 6, 20]] },
+    predawn: { sky: [[0.5, 0.42, 0.6], [34, 26, 60]], hills: [[0.42, 0.38, 0.54], [22, 18, 48]], field: [[0.46, 0.46, 0.7], [14, 12, 40]], ground: [[0.5, 0.52, 0.78], [18, 14, 42]] },
   };
   P.THEME_TOP = { midnight: '#141A2B', predawn: '#2C2E54' };
 
@@ -24,14 +24,18 @@
       for (let i = 0; i < 34; i++) { const x = Math.floor(hash(i, 91) * P.W), y = Math.floor(hash(i, 93) * (gy - 30)); if (P.reduced || Math.floor(P.now / 1100 + hash(i, 7) * 5) % 5) px(c, x, y, 1, 1, i % 6 ? C.sk2 : C.cream); }
       return;
     }
+    if (P.sideTheme === 'predawn') { // 언덕 너머로 번지는 새벽빛(층층이, 문항마다·시간이 흐를수록 높고 짙게)
+      const k = Math.min(1, (SV.dawnBase || 0) * 0.45 + (SV.dawnK || 0) * 0.55), top = gy - 24, h = Math.round(34 + 58 * k); c.save();
+      [['#B98A9C', 1], ['#D9A0A8', 0.72], ['#E9B8B3', 0.46], ['#F7C99A', 0.24]].forEach(([col, q]) => { const hh = Math.round(h * q); for (let y = 0; y < hh; y += 2) { c.globalAlpha = (0.16 + 0.34 * k) * (1 - y / hh * 0.7); px(c, 0, top - y, P.W, 2, col); } }); c.restore();
+    }
   };
-  /** 5장 새벽빛: 들판 그림(나무)이 하늘·언덕 겹을 다 가려 지평선 띠가 화면에 안 보였음 → 들판 앞(땅 뒤)에, 장면 위쪽에서 번져 내려오는 분홍 디더 띠로.
+  /** (옛 방식, 안 씀) 5장 새벽빛: 들판 그림(나무)이 하늘·언덕 겹을 다 가려 지평선 띠가 화면에 안 보였음 → 들판 앞(땅 뒤)에, 장면 위쪽에서 번져 내려오는 분홍 디더 띠로.
    *  문항마다 조금씩(dawnBase) + 고르는 동안 시간이 흐를수록(dawnK) 짙어지고 아래로 내려옴. 가로 화면은 카드 사이·시계 자리·꾹 누르기 때, 세로 화면은 늘 보임 */
   function dawnBand(c, gy) {
     const k = Math.min(1, (SV.dawnBase || 0) * 0.35 + (SV.dawnK || 0) * 0.65); const h = Math.round(gy * (0.14 + 0.5 * k)); const cols = ['#E9B8B3', '#D9A0A8', '#B98A9C'];
     for (let y = 0; y < h; y++) { const t = y / h; const dens = (1 - t) * (0.2 + 0.6 * k) * 16; c.fillStyle = cols[Math.min(2, Math.floor(t * 3))]; for (let x = 0; x < P.W; x++) if (P.bay(x, y) < dens) c.fillRect(x, y, 1, 1); }
   }
-  P.backNear = function (c, gy, cam) { if (P.sideTheme === 'midnight') village(c, gy, cam); else if (P.sideTheme === 'predawn') dawnBand(c, gy); };
+  P.backNear = function (c, gy, cam) { if (P.sideTheme === 'midnight') village(c, gy, cam); };
   /** 4장 배경: 연출 담당이 그린 동촌역(정전) 하늘 bg_st4_sky(시차 0.2) + 역사·가로등 bg_st4_main 윗부분(승강장 윗줄 112줄까지, 시차 0.5) — 연출의 4장 열기와 이어짐.
    *  연출 세계의 발 줄 y=150 → 우리 땅 윗줄(gy)에 승강장 윗줄(112)을 맞춤. 그림이 없으면 false(기존 들판 배경) */
   function tileRep(c, name, offX, y, rows) { const art = window.Director && Director.paintBG && Director.paintBG('bg_' + name); const f = art ? [0, name === 'st4_main' ? 38 : 0, art.width, art.height] : P.F[name], src = art || P.img; if (!f) return false; const w = f[2]; let x = -(((Math.floor(offX) % w) + w) % w); for (; x < P.W; x += w) c.drawImage(src, f[0], f[1], w, rows || f[3], x, y, w, rows || f[3]); return true; }
@@ -70,8 +74,7 @@
   P.backFar = function (c, gy, cam) {
     if (P.sideTheme === 'predawn') { // 안개 띠(능선 아래) + 오른쪽 멀리 새벽리역 지붕(시차 0.2)
       const rx = Math.round(P.W * 0.9 - cam * 0.2) % (P.W * 3); if (rx > -30 && rx < P.W + 30) { const y = gy - 30; px(c, rx - 12, y, 24, 10, '#4A4468'); for (let r = 0; r < 5; r++) px(c, rx - 14 + r, y - 1 - r, 28 - 2 * r, 1, '#3A3458'); px(c, rx - 2, y + 3, 4, 3, '#E9B8B3'); }
-      const tt = P.reduced ? 0 : P.now / 4000;
-      for (let y = gy - 20; y < gy + 2; y++) { const d = 1 - Math.abs(y - (gy - 9)) / 11; for (let x = 0; x < P.W; x++) { const w = 0.5 + 0.5 * Math.sin((x + cam * 0.3) / 23 + tt + y * 0.3); if (P.bay(x, y) < d * w * 11) px(c, x, y, 1, 1, '#D8CCE0'); } }
+      if (P.mist) P.mist(c, gy - 6, cam * 0.3, 0.5);
     }
   };
 
@@ -162,11 +165,12 @@
   function cone(c, ax, ay, bx, by, hw, str) {
     const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1; const nx = -dy / L, ny = dx / L;
     const minX = Math.floor(Math.min(ax, bx) - hw), maxX = Math.ceil(Math.max(ax, bx) + hw), minY = Math.floor(Math.min(ay, by) - hw), maxY = Math.ceil(Math.max(ay, by) + hw);
-    c.fillStyle = '#F7C77E';
+    c.save(); c.fillStyle = '#F7C77E'; // 등불 빛줄기: 점무늬 대신 가운데가 밝은 세 겹, 멀수록 옅게
     for (let y = Math.max(0, minY); y <= Math.min(P.H, maxY); y++) for (let x = Math.max(0, minX); x <= Math.min(P.W, maxX); x++) {
       const rx = x - ax, ry = y - ay; const t = (rx * dx + ry * dy) / (L * L); if (t < 0.05 || t > 1.05) continue; const off = Math.abs(rx * nx + ry * ny); const w = hw * t + 1; if (off > w) continue;
-      const k = (off / w < 0.55 ? 2 : 1) * (str || 1); if (P.bay(x, y) < k * 2.2) c.fillRect(x, y, 1, 1);
+      c.globalAlpha = Math.min(0.6, (off / w < 0.35 ? 0.34 : off / w < 0.7 ? 0.22 : 0.11) * (str || 1) * (1.15 - Math.round(t * 5) / 5 * 0.55)); c.fillRect(x, y, 1, 1);
     }
+    c.restore();
   }
   const RING3 = { up: [8, 3], mid: [24, 9], down: [40, 15] }; // signal3 칸 안 고리 자리
   function lampSrc(st) { // 지금 등불이 있는 곳(월드 좌표): 걸었으면 고리, 아니면 광차 앞머리 위
@@ -226,14 +230,20 @@
     px(c, x0 + 8, y0 - 4, 4, 3, '#1E1A2E'); px(c, x0 + 9, y0 - 3, 2, 2, st.locked ? '#F2A65A' : '#3A4052'); if (st.locked) P.glow(c, x0 + 10, y0 - 3, 5, '#F7C77E', 0.3); // 잠금 등
     const tags = SV.keyTags || []; tags.forEach((t, i) => { const tx = x0 + 3 + i * 2, ty = y0 + 28; px(c, tx, ty, 1, 2, '#C3CEDF'); px(c, tx, ty + 2, 2, 3, t === 'up' ? '#F7C77E' : t === 'down' ? '#8FA3CF' : t === 'H' ? '#6A5C8F' : '#E9B8B3'); }); // 문항마다 꼬리표 하나
   }
-  function fogBank(c, x, y, k) { // 갈래 끝 안개 덩어리(디더). k 1 = 짙음, 0 = 걷힘
-    if (k <= 0) return; const tt = P.reduced ? 0 : P.now / 1500;
-    for (let yy = -16; yy <= 6; yy++) for (let xx = -30; xx <= 30; xx++) { const d = (xx * xx) / 900 + (yy * yy) / (yy < 0 ? 256 : 36); if (d > 1) continue; const w = 0.6 + 0.4 * Math.sin(xx / 7 + tt + yy * 0.4); if (P.bay(x + xx, y + yy) < (1 - d) * 16 * k * w) px(c, x + xx, y + yy, 1, 1, yy < -6 ? '#E8DDEB' : '#D8CCE0'); }
+  let bank = null;
+  function fogBank(c, x, y, k) { // 갈래 끝 안개: 바닥이 납작한 뭉게 안개 한 덩이(위는 밝고 아래는 푸르게), 천천히 좌우로 흔들림. k 1 = 짙음, 0 = 걷힘
+    if (k <= 0) return;
+    if (!bank) { bank = [0, 1].map(v => { const cv = document.createElement('canvas'); cv.width = 84; cv.height = 34; const g = cv.getContext('2d'); const L = v ? [[14, 22, 9], [30, 17, 12], [48, 20, 11], [66, 23, 9]] : [[20, 24, 8], [36, 21, 11], [56, 18, 12], [70, 25, 7]];
+      [['#A4A8C8', 3], ['#C4C6DC', 1], ['#E2E2EE', -2]].forEach(([col, dy], q) => L.forEach(([lx, ly, r]) => { const rr = r - q * 1.6; for (let yy = -Math.ceil(rr); yy <= rr; yy++) { const Y = Math.round(ly + dy + yy); if (Y > 30 - q * 5) continue; const w = Math.round(Math.sqrt(Math.max(0, rr * rr - yy * yy)) * 1.5); px(g, Math.round(lx) - w, Y, 2 * w + 1, 1, col); } }));
+      return cv; }); }
+    const t = P.reduced ? 0 : P.now / 1000; c.save(); bank.forEach((cv, v) => { c.globalAlpha = Math.min(1, k) * (v ? 0.62 : 0.5); c.drawImage(cv, Math.round(x - 42 + Math.sin(t * 0.4 + v * 2.4) * 6), y - 25 + v * 3); }); c.restore();
   }
   P.STAGE_X.key = function (st, o) {
     const { D, X0, PL, W, YM, tr } = o; const C2 = PL ? 70 : 92; threePaths(st, o, C2); st.keyStage = true; st.pickup = true;
     const ex = X0 + C2 + (PL ? 44 : 58); st.branchEnd = ex + (PL ? 40 : 54); st.end = Math.max(st.branchEnd + 20, X0 + Math.round(W * 0.66) + 60);
-    st.fogs = {}; ['up', 'mid', 'down'].forEach(sd => { if (tr[sd]) st.fogs[sd] = { x: ex + (sd === 'mid' ? 14 : 0), y: st.ys[sd] - 4 }; });
+    const setId = o.v && o.v.id, setMode = o.mode === 'adult' ? 'adult' : 'kid', hasSet = sd => !!(P.SETS5 && P.SETS5[setMode][setId] && P.SETS5[setMode][setId][sd]);
+    st.fogs = {}; ['up', 'mid', 'down'].forEach(sd => { if (tr[sd]) st.fogs[sd] = { x: ex + (sd === 'mid' ? (hasSet(sd) ? -48 : 14) : 0), y: st.ys[sd] - 4 }; });
+    if (P.SETS5 && P.SETS5[setMode][setId]) st.houseStop = sd => (hasSet(sd) ? ex - (sd === 'mid' ? 72 : 24) - P.CARHALF : P.stageTarget(st, sd).stop);
     st.holes = {}; ['up', 'mid', 'down'].forEach((sd, i) => { if (tr[sd]) st.holes[sd] = i; }); // 줄 번호(위 0 · 가운데 1 · 아래 2)
     st.box = { x: X0 - 20, y: YM + 40 }; st.me = { x: X0 - 50, y: YM + 39, front: true }; // 잠금함은 본선 아래(선로를 가리지 않음), 주인공은 그 왼쪽에서 열쇠를 꽂음
     st.noPos = { x: X0 - 54, y: YM - 9 }; st.stopX = X0 - 64 - P.CARHALF;
@@ -244,9 +254,10 @@
     st.drawX = function (c, st2, pv) { drawRails(c, st2, pv, st2.X0); };
     st.itemsX = function (items, st2, pv, cx) {
       const BY = P.BY, cam = SV.cam;
+      ['up', 'mid', 'down'].forEach(sd => { const f = st2.fogs[sd]; if (!f || !hasSet(sd)) return; items.push({ y: st2.ys[sd] - 6, draw: () => P.drawSet5(cx, setMode, setId, sd, Math.round(f.x - cam), BY + st2.ys[sd] - 5, st2.cleared === sd || pv === sd) }); });
       items.push({ y: st2.box.y, draw: () => keybox(cx, st2, Math.round(st2.box.x - cam), BY + st2.box.y, pv) });
       if (st2.noEnd && st2.cleared !== st2.noEnd.side) items.push({ y: st2.noEnd.y + 1, draw: () => { const sway = (pv && !P.reduced) ? Math.round(Math.sin(P.now / 180) * 2) : 0; lantern(cx, Math.round(st2.noEnd.x + 7 + sway - cam), BY + st2.noEnd.y - 16, 10, false); } }); // 카드에 커서가 가면(어느 카드든) 등불을 한 번 흔듦
-      items.push({ y: P.YM + 60, draw: () => { const c = cx; Object.keys(st2.fogs).forEach(sd => { const f = st2.fogs[sd]; const g = st2.groups[sd]; const base = g || st2.noEnd && st2.noEnd.side === sd ? 0.45 : 0.75; const k = st2.cleared === sd ? 0 : pv === sd ? base * 0.35 : base; fogBank(c, Math.round(f.x - cam), BY + f.y, k); }); } });
+      items.push({ y: P.YM + 60, draw: () => { const c = cx; Object.keys(st2.fogs).forEach(sd => { const f = st2.fogs[sd]; const g = st2.groups[sd]; const base = g || hasSet(sd) || st2.noEnd && st2.noEnd.side === sd ? 0.42 : 0.9; const low = hasSet(sd); const k = st2.cleared === sd ? 0 : pv === sd ? base * 0.35 : base; fogBank(c, Math.round(f.x - cam), BY + f.y + (low ? 9 : 0), low ? k * 0.8 : k); }); } });
     };
   };
   // ───────── 5장 클라이맥스: 오래뜰 관리소(40년 땜질 도면 벽 · 회중시계 탁자 · 제안서) ─────────

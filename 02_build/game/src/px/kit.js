@@ -5,12 +5,13 @@
   const P = window.PX, C = P.PAL;
 
   // ───────── 기본 도형 ─────────
-  const rect = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const rect = (c, x, y, w, h, col) => { if (P.ink) col = P.INKR[col] || col; c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
   P.rect = rect;
   const rr = (c, x, y, w, h, col, k) => { rect(c, x + k, y, w - 2 * k, h, col); rect(c, x, y + k, w, h - 2 * k, col); };
   P.rr = rr;
   /** 창틀(9절): 남색 외곽 1 + 등불 주황 2 + 남색 1 + 자두 1 → 안쪽 남색. style 'dim' = 고르기 전 한 단 어둡게, 'cream' = 고른 칸 반전 */
   P.win = (c, x, y, w, h, style) => {
+    if (P.ink) { P.sheet(c, x, y, w, h, style === 'cream' ? 'pick' : style === 'dim' ? 'dim' : 'slip'); return; }
     const u = P.u;
     const orange = style === 'dim' ? C.l0 : C.l2, fill = style === 'cream' ? C.cream : style === 'dim' ? C.n2 : C.navy;
     rr(c, x, y, w, h, C.n2, u);
@@ -22,8 +23,54 @@
     const n = u; [[x + u, y + u], [x + w - 2 * u, y + u], [x + u, y + h - 2 * u], [x + w - 2 * u, y + h - 2 * u]].forEach(([a, b]) => rect(c, a, b, n, n, C.l4));
   };
   P.WB = 5; // 창틀 두께(u 단위)
+  // ───────── 종이(2026-12-26): 대화창·선택 카드·도감·안내 판은 역에서 쓰는 종이와 승차권 ─────────
+  // P.onPaper(fn) 안에서는 어두운 창에 맞춘 색(크림·등불색 글자, 남색 칸)이 먹색 글자·종이 칸 색으로 바뀌어 찍힘. 나무 판(P.board) 글자는 그림자(shadow)를 주므로 그대로.
+  P.INKT = { [C.cream]: '#2E2637', [C.l4]: '#7A3420', [C.l3]: '#8C4526', [C.l2]: '#9A4A26', [C.l1]: '#8C4526', [C.pl3]: '#67586F', [C.pl2]: '#6E6076', [C.sk3]: '#453E56', [C.sk2]: '#3B5284', [C.p2]: '#7C3B52' };
+  P.INKR = { [C.n2]: '#C9B080', [C.navy]: '#F3E6C6', [C.n3]: '#DCC79A', [C.n4]: '#A98C5E', [C.pl1]: '#C4AA78', [C.pl2]: '#A98C5E', [C.l4]: '#D27A34', [C.l3]: '#C0622F', [C.l2]: '#C0622F', [C.sk2]: '#5A6FA6' };
+  P.onPaper = fn => function (c) { const k = P.ink; P.ink = true; try { return fn.apply(this, arguments); } finally { P.ink = k; } };
+  P.offPaper = fn => { const k = P.ink; P.ink = false; try { return fn(); } finally { P.ink = k; } };
+  const SHEET = { slip: '#EBDCB8', on: '#F5E9CB', dim: '#CBB68C', pick: '#FBE3A6' };
+  const grain = {}; // 종이결: 옅은 섬유 올과 티
+  function paperFill(col) {
+    const u = P.u, key = col + u; if (grain[key]) return grain[key];
+    const n = 96, cv = document.createElement('canvas'); cv.width = cv.height = n * u; const g = cv.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, n * u, n * u);
+    let sd = 11; const r = () => (sd = (sd * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    for (let i = 0; i < 70; i++) { const x = Math.floor(r() * n), y = Math.floor(r() * n), w = 2 + Math.floor(r() * 7); g.fillStyle = i % 3 ? 'rgba(120,84,44,0.07)' : 'rgba(255,250,232,0.35)'; g.fillRect(x * u, y * u, w * u, u); if (i % 9 === 0) { g.fillStyle = 'rgba(120,84,44,0.2)'; g.fillRect(x * u, y * u, u, u); } }
+    return (grain[key] = g.createPattern(cv, 'repeat'));
+  }
+  const raw = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  P.raw = raw;
+  /** 종이 한 장. kind: slip(대화·물음) · on · dim · pick */
+  P.sheet = (c, x, y, w, h, kind) => {
+    const u = P.u, col = SHEET[kind] || SHEET.slip; x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+    raw(c, x + 2 * u, y + 3 * u, w, h, 'rgba(12,10,26,0.42)'); // 바닥에 지는 그늘
+    raw(c, x + u, y, w - 2 * u, h, '#7A5A3C'); raw(c, x, y + u, w, h - 2 * u, '#7A5A3C'); // 가장자리(귀퉁이 한 칸 닳음)
+    c.save(); c.translate(x, y); c.fillStyle = paperFill(col); c.fillRect(u, u, w - 2 * u, h - 2 * u); c.restore();
+    raw(c, x + u, y + u, w - 2 * u, u, 'rgba(255,252,238,0.7)'); raw(c, x + u, y + h - 3 * u, w - 2 * u, 2 * u, 'rgba(122,90,60,0.16)');
+    for (let i = 0; i * 23 * u < w - 12 * u; i++) if ((i * 7) % 5 < 2) raw(c, x + (6 + i * 23) * u, y + h - u, 3 * u, u, 'rgba(12,10,26,0.4)'); // 아래 끝이 군데군데 해짐
+  };
+  const TK = { a: '#B8532A', b: '#6B5490', c: '#2B6673', z: '#8A6A44' }; // 갈래 색: 위·왼쪽 / 가운데 / 아래·오른쪽 / 표지 없음
+  P.ticketCol = it => { const ch = String(it.tag || it.mark || '').trim().charAt(0); return ch === '▲' || ch === '◀' ? TK.a : ch === '●' ? TK.b : ch === '▼' || ch === '▶' ? TK.c : TK.z; };
+  /** 승차권: 위쪽 색 띠(갈래 색) + 양옆 반달 홈 + 고르면 검표 구멍 */
+  P.ticket = (c, x, y, w, h, kind, band) => {
+    const u = P.u, col = SHEET[kind] || SHEET.slip, R = 3; x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); const my = Math.round(h * 0.5 / u) * u;
+    const cut = yy => { const d = Math.abs(yy + u / 2 - my) / u; return d < R ? Math.round(Math.sqrt(R * R - d * d)) * u : 0; };
+    c.save(); c.beginPath(); // 홈과 닳은 귀퉁이를 뺀 모양
+    for (let yy = 0; yy < h; yy += u) { const a = Math.max(cut(yy), yy < u || yy >= h - u ? u : 0); c.rect(x + a, y + yy, w - 2 * a, Math.min(u, h - yy)); }
+    const shape = () => c.clip();
+    c.save(); c.translate(2 * u, 3 * u); c.fillStyle = 'rgba(12,10,26,0.42)'; c.fill(); c.restore();
+    c.fillStyle = 'rgba(12,10,26,0.42)'; shape();
+    c.translate(x, y); c.fillStyle = paperFill(col); c.fillRect(0, 0, w, h); c.translate(-x, -y);
+    raw(c, x, y, w, 3 * u, band); raw(c, x, y + 3 * u, w, u, 'rgba(70,40,20,0.35)');
+    raw(c, x, y + 3 * u, u, h, '#7A5A3C'); raw(c, x + w - u, y + 3 * u, u, h, '#7A5A3C'); raw(c, x, y + h - u, w, u, '#7A5A3C');
+    for (let a = 0; a < 26; a++) { const an = a / 26 * Math.PI * 2; for (const ex of [x, x + w]) raw(c, ex + Math.round(Math.cos(an) * R) * u - u / 2, y + my + Math.round(Math.sin(an) * R) * u - u / 2, u, u, '#7A5A3C'); }
+    if (kind === 'dim') raw(c, x, y, w, 3 * u, 'rgba(60,44,40,0.35)');
+    if (kind === 'pick') { const hx = x + w - 13 * u, hy = y + h - 12 * u; for (let r = -3; r <= 3; r++) { const q = Math.round(Math.sqrt(11 - r * r)); raw(c, hx - q * u, hy + r * u, (2 * q + 1) * u, u, '#1E2540'); } }
+    c.restore();
+  };
   /** 나무 판(지명판·로고 판) */
   P.board = (c, x, y, w, h, k) => {
+    if (P.ink) { P.offPaper(() => P.board(c, x, y, w, h, k)); return; }
     rr(c, x, y, w, h, C.n2, k);
     rr(c, x + k, y + k, w - 2 * k, h - 2 * k, C.w0, k);
     rect(c, x + 2 * k, y + 2 * k, w - 4 * k, h - 4 * k, C.w1);
@@ -155,13 +202,19 @@
     const cur = chars[Math.floor(d.shown) - 1] || '';
     if (cur !== prev && /[.,?!]/.test(cur)) d.hold = 120;
   };
+  const SPKINK = { no: '#8C4526', me: '#2F4C86', jaemin: '#A4501C', seoyun: '#96405A', mom: '#3F6638', owner: '#7A5A18', soeun: '#934650', granny: '#614682' }; // 종이 위 이름 색
   function drawDialog(c) {
     const d = P.dlg; if (!d) return;
     const pg = d.pages[d.i]; const L = P.layout === 'L'; const u = P.u, t = P.t;
     const box = P.dlgBox();
+    const fkey = pg.spk ? P.spkKey(pg.spk) : null; const fname = P.faceName(fkey); const face = !!fname;
+    const rows = pg.rows || P.wrap(pg.text, textWidth(box, face && L)).map(s => ({ s }));
+    { // 종이 크기 = 그 쪽 글에 꼭 맞게(빈 종이가 풍경을 가리지 않게)
+      const rw = Math.max(pg.who ? P.measure(pg.name || (P.nameOf ? P.nameOf(pg.who) : ''), true) : 0, ...rows.map(r => P.measure(r.s) + (r.pre ? 6 : 0))) * t;
+      if (L) box.w = Math.min(box.w, Math.max(96 * P.s, rw + 2 * (P.WB + 6) * u + 8 * t + (face ? (P.FACE + 6) * u : 0)));
+      box.h = Math.min(box.h, Math.max(rows.length * P.LINE * t + (pg.who ? 14 * t : 0) + 2 * (P.WB + 3) * u, face && L ? (P.FACE + 2 + 2 * P.WB) * u : 0)); }
     P.win(c, box.x, box.y, box.w, box.h);
     let tx = box.x + (P.WB + 6) * u, ty = box.y + (P.WB + 3) * u;
-    const fkey = pg.spk ? P.spkKey(pg.spk) : null; const fname = P.faceName(fkey); const face = !!fname;
     P.speaking = fkey; // 필드에서 말하는 사람 1칸 튀기(side.js·real.js)
     if (face) { // 얼굴창: 한 칸 = u(2배 밀도), 살짝 밝은 판 위에. 글자가 나오는 동안 1칸 위로 튐
       const F = P.FACE, fr = P.F[fname]; const bob = !P.dlgDone() && !P.reduced && Math.floor(P.now / 180) % 2 === 0 ? u : 0;
@@ -179,8 +232,7 @@
         c.drawImage(P.img, fr[0], fr[1], fr[2], fr[3], fx + P.WB * u + Math.floor((F - fr[2]) * u / 2), fy + P.WB * u + (F - fr[3]) * u - bob, fr[2] * u, fr[3] * u); c.restore();
       }
     }
-    if (pg.who) { P.text(c, pg.name || (P.nameOf ? P.nameOf(pg.who) : ''), tx, ty, t, (fkey && P.SPKCOL[fkey]) || C.l3, true); ty += 14 * t; } // 해설(화자 없음)은 이름줄 없이 위부터
-    const rows = pg.rows || P.wrap(pg.text, textWidth(box, face && L)).map(s => ({ s }));
+    if (pg.who) { P.text(c, pg.name || (P.nameOf ? P.nameOf(pg.who) : ''), tx, ty, t, (fkey && SPKINK[fkey]) || C.l3, true); ty += 14 * t; } // 해설(화자 없음)은 이름줄 없이 위부터
     P.dlgFaceOn = face;
     let left = Math.floor(d.shown);
     rows.forEach((r, i) => { // 대본 쪽: 줄마다 다른 화자 이름(등불색)·해설(옅은 색)
@@ -222,7 +274,7 @@
   P.againText = st => { const A = P.againHints || {}; if (st.armed >= 0 && st.armed === st.sel) return st.armBy === 'touch' ? (A.touch || '한 번 더 누르면 정해요') : (A.mouse || '한 번 더 클릭하면 정해요'); if (st.keyMoved && P.lastInput === 'key' && st.sel >= 0 && (st.layout === 'cards' || st.dir)) return A.key || 'Enter 키로 정해요'; return ''; };
   /** 주황 꼬리표(기존 카드 꼬리표와 같은 모양): 칸 (rx,ry,rw,rh)의 오른쪽 아래 테두리에 걸침 */
   P.tagAgain = function (c, txt, rx, ry, rw, rh, tk, pos) { // pos: 'border'(기본, 아래 테두리에 걸침) · 'inside'(칸 안 오른쪽 가운데 — 한 줄 목록) · 'below'(칸 바로 아래)
-    if (!txt) return; const u = P.u, s = P.s; tk = tk || Math.max(2, P.t - 1);
+    if (!txt) return; if (P.ink) { P.offPaper(() => P.tagAgain(c, txt, rx, ry, rw, rh, tk, pos)); return; } const u = P.u, s = P.s; tk = tk || Math.max(2, P.t - 1);
     const hw = P.measure(txt, true) * tk + 8 * u, hh = 12 * tk + 4 * u; const hx = Math.max(P.ox + u, rx + rw - hw - 4 * u);
     const hy0 = pos === 'inside' ? ry + Math.floor((rh - hh) / 2) : pos === 'below' ? ry + rh + u : ry + rh - Math.floor(hh / 2); const hy = Math.min(hy0, (pos === 'below' && P.Hd ? P.Hd : P.oy + P.H * s) - hh - u); // 연출 장면(below)은 화면 전체, 본 게임은 게임 틀 안
     P.rr(c, hx, hy, hw, hh, C.n2, u); P.rect(c, hx + u, hy + u, hw - 2 * u, hh - 2 * u, C.l2); P.text(c, txt, hx + 4 * u, hy + 2 * u, tk, C.n2, true);
@@ -407,13 +459,12 @@
         const n = Math.max(1, Math.floor(Math.hypot(tx - sx, ty - sy) / (4 * u)));
         for (let k = 1; k < n; k++) { const qx = Math.round(sx + (tx - sx) * k / n), qy = Math.round(sy + (ty - sy) * k / n); P.rect(c, qx - u, qy - u, u * 2, u * 2, C.l3); }
       }
-      P.win(c, r.x, y, r.w, r.h, picked ? 'cream' : dimmed ? 'dim' : null);
-      if (on) { const o = u; P.rect(c, r.x - o, y - o, r.w + 2 * o, o, C.l4); P.rect(c, r.x - o, y + r.h, r.w + 2 * o, o, C.l4); P.rect(c, r.x - o, y, o, r.h, C.l4); P.rect(c, r.x + r.w, y, o, r.h, C.l4); }
+      const band = P.ticketCol(it); P.ticket(c, r.x, y, r.w, r.h, picked ? 'pick' : dimmed ? 'dim' : on ? 'on' : 'slip', band);
       const ct = cardText(it, r.w); const lh2 = ct.ln * ct.t2; let ty = y + ct.pad; const x = r.x + ct.pad;
-      const col = picked ? C.navy : dimmed ? C.pl3 : C.cream, colT = picked ? C.pl1 : dimmed ? C.pl2 : C.l3;
+      const col = dimmed ? '#4C4250' : C.cream, colT = band;
       if (ct.tag) { P.text(c, ct.tag, x, ty, ct.t2, colT, true); ty += lh2; }
       ct.title.forEach((ln, j) => { // 제목(첫 줄 앞의 갈래 표지 글자는 표지 색으로)
-        let xx = x; const colTi = picked ? C.navy : dimmed ? C.pl3 : C.l4;
+        let xx = x; const colTi = dimmed ? '#3E3446' : '#231C2E';
         if (j === 0 && ct.mark && ln.indexOf(ct.mark) === 0) { xx += P.text(c, ct.mark, xx, ty, ct.tt, colT, true); ln = ln.slice(ct.mark.length); }
         P.text(c, ln, xx, ty, ct.tt, colTi, true); ty += ct.ln * ct.tt; });
       ty += ct.gap;
@@ -492,7 +543,7 @@
     const r0 = rs[0]; P.win(c, r0.x, r0.y, r0.w, r0.h); let tagRow = null;
     rs.forEach((r, i) => {
       const it = m.items[i]; const on = i === m.sel; const picked = m.picked === i;
-      if (picked) P.rect(c, r.x + P.WB * u, r.iy, r.w - 2 * P.WB * u, r.rowH, C.cream);
+      if (picked || on) P.raw(c, r.x + P.WB * u, r.iy, r.w - 2 * P.WB * u, r.rowH, picked ? '#E9B35A' : 'rgba(192,98,47,0.2)');
       const k = Math.max(1, Math.round(t * 0.75)); const ty = r.iy + Math.floor((r.rowH - 12 * t) / 2);
       if (on && !picked) { const wig = Math.floor(P.now / 300) % 2 ? u : 0; P.icon(c, 'cur', r.x + (P.WB + 3) * u + wig, ty + 2 * t, k, C.l2, C.l4); }
       const col = picked ? C.navy : it.disabled ? C.pl3 : C.cream;
@@ -519,14 +570,15 @@
     });
   }
 
+  const paperDlg = P.onPaper(drawDialog), paperMenu = P.onPaper(drawMenu);
   P.drawKit = function (c) {
     drawBubbles(c);
-    drawDialog(c);
-    drawMenu(c);
+    paperDlg(c);
+    paperMenu(c);
     if (P.drawTop) P.drawTop(c);
     if (P.focusId) { // 키보드 커서(도감 등): 맞는 칸 둘레에 깜빡이는 등불색 테두리
       const h = P.hits.find(x => x.id === P.focusId);
-      if (h) { const u = P.u, on = P.reduced || Math.floor(P.now / 400) % 2 === 0; const col = on ? C.l4 : C.l2;
+      if (h) { const u = P.u, on = P.reduced || Math.floor(P.now / 400) % 2 === 0; const col = on ? '#D27A34' : '#8C4526';
         rect(c, h.x - 2 * u, h.y - 2 * u, h.w + 4 * u, u, col); rect(c, h.x - 2 * u, h.y + h.h + u, h.w + 4 * u, u, col);
         rect(c, h.x - 2 * u, h.y - 2 * u, u, h.h + 4 * u, col); rect(c, h.x + h.w + u, h.y - 2 * u, u, h.h + 4 * u, col); }
     }

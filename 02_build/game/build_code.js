@@ -18,8 +18,10 @@ function put(file, code, out) {
 const same = put(path.join(G, 'index_px.html'), guard(px + '\n' + dirJs), 'index.html');
 // 연출 시범판: director.js 와 장면만 같은 자리에서 바꿈
 const df = path.join(G, 'director_test.html'); let d = read(df); const d0 = d;
-const from = d.indexOf(read(path.join(DIRD, 'director.js')).split('\n')[0]); const harness = read(path.join(DIRD, 'test_harness.js')).split('\n')[0]; const to = d.indexOf(harness, from);
-if (from > 0 && to > from) { d = d.slice(0, from) + guard(dirJs) + '\n' + d.slice(to); fs.writeFileSync(df, d); fs.copyFileSync(df, path.join(ROOT, 'director.html')); } else console.warn('director_test.html: 코드 자리를 못 찾음');
+const kitJs = ['screen.js', 'kit.js'].map(f => read(path.join(PXS, f))).join('\n') + '\n'; const from = d.lastIndexOf('<script>') + 8; // 화면 계층(screen·kit)도 함께 새로 넣음
+if (d.slice(from, from + 4000).indexOf(kitJs.split('\n')[0]) < 0) throw new Error('director_test.html: 코드 자리를 못 찾음');
+ const harness = read(path.join(DIRD, 'test_harness.js')).split('\n')[0]; const to = d.indexOf(harness, from);
+if (from > 0 && to > from) { d = d.slice(0, from) + guard(kitJs + dirJs) + '\n' + d.slice(to); fs.writeFileSync(df, d); fs.copyFileSync(df, path.join(ROOT, 'director.html')); } else console.warn('director_test.html: 코드 자리를 못 찾음');
 const tab = JSON.parse(read(path.join(G, 'tools', 'glyphs.json'))); const have = tab.R || tab.tab.R; const miss = new Set();
 for (const m of px.matchAll(/'((?:[^'\\\n]|\\.)*[가-힣](?:[^'\\\n]|\\.)*)'/g)) for (const ch of m[1]) if (!have[ch] && ch > ' ') miss.add(ch);
 console.log('index_px.html', same ? '(바뀐 것 없음)' : '갱신', '| director_test.html', d === d0 ? '(바뀐 것 없음)' : '갱신', '| 없는 글자:', [...miss].join('') || '없음');

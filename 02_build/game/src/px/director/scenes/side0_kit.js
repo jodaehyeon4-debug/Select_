@@ -14,7 +14,7 @@
   // ───────── 인서트 클로즈업 ─────────
   // S.ins = {kind, k(0~1 진행), t0, txt}. 화면 격자 g(W×H) 가운데에 110×76 안쪽으로 그림(세로 화면 폭 ≈ 120 에도 들어감).
   const R = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-  const DITH = (g, x, y, w, h, c, d) => { g.fillStyle = c; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (bay(x + i, y + j) < d) g.fillRect(x + i, y + j, 1, 1); };
+  const DITH = (g, x, y, w, h, c, d) => {  g.save(); const A = g.globalAlpha; g.fillStyle = c; if (typeof d !== 'function') { g.globalAlpha = A * Math.max(0, Math.min(1, d)); g.fillRect(x, y, w, h); } else for (let j = 0; j < h; j++) { let i0 = 0, p = -1; for (let i = 0; i <= w; i++) { const q = i < w ? Math.max(0, Math.min(12, Math.round(d(x + i, y + j) * 12 + ((i ^ j) & 1) * 0.3 - 0.15))) : -2; if (q !== p) { if (p > 0) { g.globalAlpha = A * p / 12; g.fillRect(x + i0, y + j, i - i0, 1); } i0 = i; p = q; } } } g.restore(); }; // 2026-12-26: 점무늬 대신 열두 단 투명도
   const KIND = {
     // 손목 + 살구색 파스(k 만큼 붙음, 다 붙으면 서늘한 바람 줄) — 엄마·윤 팀장
     patch(g, cx, cy, k, S, t) {
@@ -126,7 +126,7 @@
       else if (f) { const oc = INS._oc || (INS._oc = document.createElement('canvas')); oc.width = 136; oc.height = 96; const og = oc.getContext('2d'); og.clearRect(0, 0, 136, 96); f(og, 68, 46, clamp(I.k, 0, 1), S, t); g.imageSmoothingEnabled = false; g.drawImage(oc, cx - 136, cy + 4 - 96, 272, 192); }
       }
       if (t < 70) { g.globalAlpha = 0.5 * (1 - t / 70); R(g, 0, 0, W, H, '#FFF6E5'); g.globalAlpha = 1; }   // 끊어 붙이는 순간 흰 번쩍 한 칸
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x, y, W - 1 - x, H - 1 - y); if (e < 6 && bay(x, y) < 0.9 - e * 0.15) { g.fillStyle = '#0B0A12'; g.fillRect(x, y, 1, 1); } }   // 인서트 둘레 어둠
+      g.fillStyle = '#0B0A12'; [[0, 0.75], [2, 0.45], [4, 0.2]].forEach(([e, a]) => { g.globalAlpha = a; g.fillRect(e, e, W - 2 * e, 2); g.fillRect(e, H - e - 2, W - 2 * e, 2); g.fillRect(e, e + 2, 2, H - 2 * e - 4); g.fillRect(W - e - 2, e + 2, 2, H - 2 * e - 4); }); g.globalAlpha = 1;   // 인서트 둘레 어둠(세 단)
     },
     fxScreen: (g, S, o) => { if (!S.ins) return false; INS.draw(g, S, o.W, o.H); },
   };
@@ -141,9 +141,9 @@
       const dx = Math.max(0, rr - x, x - (W - 1 - rr)), dy = Math.max(0, rr - y, y - (H - 1 - rr)); const d = Math.hypot(dx, dy) / rr;   // 모서리 둥근 디더
       const e = Math.min(x, W - 1 - x); const edge = e < 4 ? (4 - e) / 4 * 0.55 : 0;                                                  // 양옆 필름 띠
       const f = Math.max(edge, d > 0.55 ? (d - 0.55) / 0.45 * 0.95 : 0);
-      if (bay(x, y) < f) g.fillRect(x, y, 1, 1);
+      const q = Math.min(8, Math.round(f * 9)); if (q > 0) { g.globalAlpha = q / 8; g.fillRect(x, y, 1, 1); }
     }
-    g.fillStyle = 'rgba(233,214,168,0.35)'; for (let y = 6; y < H - 6; y += 7) { g.fillRect(1, y, 2, 3); g.fillRect(W - 3, y, 2, 3); }   // 필름 구멍(옅게)
+    g.globalAlpha = 1; g.fillStyle = 'rgba(233,214,168,0.35)'; for (let y = 6; y < H - 6; y += 7) { g.fillRect(1, y, 2, 3); g.fillRect(W - 3, y, 2, 3); }   // 필름 구멍(옅게)
     filmCache[key] = cv; return cv;
   }
   const SIDE = D.SIDE = {

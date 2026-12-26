@@ -84,8 +84,12 @@
     for (let j = 0; x < P.W; x += w, j++) { const ph = P.reduced ? 1 : 1 + Math.round(Math.sin(P.now / 900 + j * 1.3)); c.drawImage(st[ph], x, bot - 16); }
   }
   let fog = null;
-  function fogCv() { if (fog) return fog; fog = document.createElement('canvas'); fog.width = 256; fog.height = 22; const c = fog.getContext('2d'); c.fillStyle = '#D8CCE0';
-    for (let y = 0; y < 22; y += 2) for (let x = 0; x < 256; x += 2) { const d = 1 - Math.abs(y - 11) / 11; const n = 0.5 + 0.28 * Math.sin(x / 256 * Math.PI * 4) + 0.22 * Math.sin(x / 256 * Math.PI * 10 + 1); if (d * n * 15 > P.bay(x >> 1, y >> 1) + 1.5) c.fillRect(x, y, 2, 2); } return fog; }
+  function fogCv() { // 땅안개: 점무늬 대신 가로로 길게 풀린 결(3단)
+    if (fog) return fog; fog = document.createElement('canvas'); fog.width = 256; fog.height = 22; const c = fog.getContext('2d');
+    for (let y = 0; y < 22; y++) for (let x = 0; x < 256; x++) { const d = 1 - Math.abs(y - 11) / 11; const n = 0.52 + 0.26 * Math.sin(x / 256 * Math.PI * 4 + y * 0.5) + 0.2 * Math.sin(x / 256 * Math.PI * 10 + 1 - (y >> 1) * 0.9); const v = d * n; if (v > 0.3) { c.fillStyle = v > 0.62 ? 'rgba(226,224,240,0.85)' : v > 0.45 ? 'rgba(200,200,224,0.6)' : 'rgba(178,180,210,0.34)'; c.fillRect(x, y, 1, 1); } }
+    return fog;
+  }
+  P.mist = (c, y, off, a) => { c.save(); c.globalAlpha = a; let x = -mod(Math.floor(off + now() * 0.006), 256); for (; x < P.W; x += 256) c.drawImage(fogCv(), x, y - 11); c.restore(); };
   P.lifeFront = function (c) {
     const W = P.W, cam = SV.cam, bot = P.layout === 'L' ? P.H : P.SH, gy = P.BY + 112, t = now(); const th = P.sideTheme;
     if (!th) {

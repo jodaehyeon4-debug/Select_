@@ -58,7 +58,7 @@
       const n = 0.1 * Math.sin(y * 0.21 + x * 0.045) + 0.07 * Math.sin(x * 0.13 - y * 0.08);
       const streak = ((x + 2 * y + (y * 37) % 11) % 29) < 2;
       const f = Math.max(0, Math.min(1, (d - 0.5 + n) / 0.75)) * q * (streak ? 1.9 : 1.25); const b = (BAY[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
-      if (b >= f) continue;
+      const al = Math.round(Math.min(1, f) * 9) / 9 * 0.86; if (al <= 0) continue; g.globalAlpha = al; // 점 대신 아홉 단 투명도
       const gnd = (y - hy + 5) / 10 > b; // 지평선 위아래 10줄은 디더로 섞음
       g.fillStyle = gnd ? (streak ? '#A9B4CB' : '#C3CCDD') : (streak ? '#FFFFFF' : '#E6ECF4'); g.fillRect(x, y, 1, 1);
     }

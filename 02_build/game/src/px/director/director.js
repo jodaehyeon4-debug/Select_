@@ -439,13 +439,8 @@
     const key = r + col + strength; if (glowCache[key]) return glowCache[key];
     const cv = document.createElement('canvas'); cv.width = cv.height = r * 2 + 1; const c = cv.getContext('2d'); c.fillStyle = col;
     // 검수(dirrev_v2): 평면 동심원 띠 대신 4×4 베이어 디더 광원 — 가운데는 촘촘, 바깥으로 갈수록 성기게(픽셀 단위, 한 겹 알파)
-    c.globalAlpha = Math.min(1, 0.85 * (strength / 0.5));
-    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
-      const d = Math.sqrt(x * x + y * y) / r; if (d > 1) continue;
-      const f = Math.pow(1 - d, 1.6); if (bay(x + r, y + r) < f * 0.95) c.fillRect(x + r, y + r, 1, 1);
-    }
-    c.globalAlpha = Math.min(1, 0.25 * (strength / 0.5)); const R0 = r * 0.3;
-    for (let y = -r; y <= r; y++) { const t = R0 * R0 - y * y; if (t < 0) continue; const hw = Math.floor(Math.sqrt(t)); c.fillRect(r - hw, r + y, hw * 2 + 1, 1); }
+    // 2026-12-26: 점무늬 광원을 고른 여섯 단으로(가운데로 갈수록 겹쳐 밝아짐)
+    for (let i = 0; i < 6; i++) { const R = r * (1 - i * 0.155); c.globalAlpha = Math.min(1, (0.05 + i * 0.025) * (strength / 0.5) * 1.5); for (let y = -Math.floor(R); y <= R; y++) { const hw = Math.floor(Math.sqrt(R * R - y * y)); c.fillRect(r - hw, r + y, hw * 2 + 1, 1); } }
     glowCache[key] = cv; return cv;
   }
   let beamCache = {};
@@ -465,10 +460,10 @@
   //  W·H = 지금 보이는 장면 창(줌 2배면 기준점 둘레 절반 창) — darkR 은 '보이는 화면' 기준.
   function vignette(W, H, dk, R) {
     const q = Math.round(dk * 20) / 20; const key = [W, H, q, R].join(); if (vigCache[key]) return vigCache[key];
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.fillStyle = '#0B0A12'; c.globalAlpha = 0.7; // 디더 점 0.7 × 밀도 = 덮는 비율(점 대비가 너무 거칠지 않게)
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.fillStyle = '#140F22'; // 디더 점 0.7 × 밀도 = 덮는 비율(점 대비가 너무 거칠지 않게)
     for (let y = 0; y < H; y++) { const dy = (y + 0.5 - H / 2) / (H / 2);
       for (let x = 0; x < W; x++) { const dx = (x + 0.5 - W / 2) / (W / 2) * 0.9; const dd = Math.sqrt(dx * dx + dy * dy);
-        const cov = Math.min(1, q / 0.7 * clamp((dd - R) / 0.42, 0, 1)); if (cov > 0 && bay(x, y) < cov) c.fillRect(x, y, 1, 1); } }
+        const cov = Math.round(clamp((dd - R) / 0.42, 0, 1) * 7 + (bay(x, y) - 0.5) * 0.5) / 7; if (cov > 0) { c.globalAlpha = Math.min(0.85, q * 0.8 * cov); c.fillRect(x, y, 1, 1); } } } // 2026-12-26: 거친 점 대신 일곱 단 투명도
     vigCache[key] = cv; if (Object.keys(vigCache).length > 64) vigCache = { [key]: cv }; return cv;
   }
 
@@ -776,10 +771,8 @@
     } else if (T.type === 'wipe') { // 사선 와이프(진행 방향 → )
       const span = Wn + Hn * 0.6;
       for (let y = 0; y < Hn; y++) { const edge = Math.round(cov * span - y * 0.6); const xx = T.out ? edge : Wn - edge; if (T.out) { if (edge > 0) c.fillRect(x0, y0 + y * s, Math.min(Wn, edge) * s, s); } else { const st = Math.max(0, Math.round((1 - cov) * span - y * 0.6)); if (st < Wn) c.fillRect(x0 + st * s, y0 + y * s, (Wn - st) * s, s); } }
-    } else { // 디더 페이드
-      // 검수 v3: 2칸 굵은 체크 대신 1칸 베이어 16단계(장면 픽셀 1배) — 단계별 그림을 캐시해 한 번에 옮김
-      const q = Math.min(16, Math.round(cov * 16)); if (q <= 0) return; const key = Wn + 'x' + Hn + ':' + q; FADE[key] = FADE[key] || (() => { const cv = document.createElement('canvas'); cv.width = Wn; cv.height = Hn; const g = cv.getContext('2d'); g.fillStyle = COL.dark; for (let y = 0; y < Hn; y++) for (let x = 0; x < Wn; x++) if (BAY[(y & 3) * 4 + (x & 3)] < q) g.fillRect(x, y, 1, 1); return cv; })();
-      c.save(); c.imageSmoothingEnabled = false; c.drawImage(FADE[key], x0, y0, Wn * s, Hn * s); c.restore();
+    } else { // 어두워지기: 여덟 단으로 끊어 내려앉음(점무늬 없이)
+      const q = Math.min(8, Math.ceil(cov * 8 - 0.01)); if (q <= 0) return; c.save(); c.globalAlpha = q / 8; c.fillRect(x0, y0, Wn * s, Hn * s); c.restore();
     }
   }
 
@@ -865,7 +858,8 @@
     c.restore();
     const d = S.dlg; if (d && d.phone && d.shown >= d.chars.length && Math.floor(P.now / 400) % 2 === 0) { const kk = Math.max(1, Math.round(t * 0.6)); P.icon(c, 'tri', x + pw - 10 * kk, y + phh - 7 * kk, kk, COL.gold); }
   }
-  function drawDlg(c, v) {
+  const NAMEINK = { no: '#8C4526', hero: '#2F4C86', me: '#2F4C86', jaemin: '#A4501C', seoyun: '#96405A', mom: '#3F6638', owner: '#7A5A18', soeun: '#934650', granny: '#614682' };
+  const drawDlg = P.onPaper(function (c, v) { // 종이 쪽지(본 게임과 같은 재질)
     const d = S.dlg; if (d.phone) return; if (Math.floor(d.shown) < 1 && d.closeT == null) return; // 검수: 글자가 나오기 전 빈 대화창은 숨김
     const age = P.now - d.t0; const u = P.u, t = P.t, s = P.s;
     const rows = d.lines.length;
@@ -879,22 +873,22 @@
     // 검수 v4: 화면 밖 화자(배우가 없거나 숨었거나 다른 장면 단) = 목소리 — 창 안쪽 하늘색 점선 테 + 이름표 옆 소리 물결(대사 글은 그대로)
     const offA = d.who ? S.actors[d.who] : null; const off = d.off != null ? d.off : !!(d.who && (!offA || !offA.show || offA.stage !== S.stageId));
     if (off) { const ix = x + (P.WB + 2) * u, iy = y + (P.WB + 1) * u, iw = w - 2 * (P.WB + 2) * u, ih = h - 2 * (P.WB + 1) * u;
-      for (let q = 0; q < iw; q += 4 * u) { P.rect(c, ix + q, iy, 2 * u, u, COL.sky); P.rect(c, ix + q, iy + ih - u, 2 * u, u, COL.sky); }
-      for (let q = 0; q < ih; q += 4 * u) { P.rect(c, ix, iy + q, u, 2 * u, COL.sky); P.rect(c, ix + iw - u, iy + q, u, 2 * u, COL.sky); } }
+      for (let q = 0; q < iw; q += 4 * u) { P.raw(c, ix + q, iy, 2 * u, u, '#B08A5C'); P.raw(c, ix + q, iy + ih - u, 2 * u, u, '#B08A5C'); }
+      for (let q = 0; q < ih; q += 4 * u) { P.raw(c, ix, iy + q, u, 2 * u, '#B08A5C'); P.raw(c, ix + iw - u, iy + q, u, 2 * u, '#B08A5C'); } }
     // 이름 탭(창 윗변에 걸침)
     if (d.who) {
       const nm = d.name || NAMES[d.who] || d.who; const wv = off ? 9 * u : 0; const nw = P.measure(nm, true) * t + 10 * u + wv, nh = 12 * t + 4 * u;
-      const nx = x + 6 * u, ny = y - nh + 3 * u;
-      P.rr(c, nx, ny, nw, nh, off ? COL.sky : COL.n2, u); P.rr(c, nx + u, ny + u, nw - 2 * u, nh - 2 * u, off ? '#24304A' : '#3A3150', u);
-      P.text(c, nm, nx + 5 * u, ny + 2 * u, t, NAMECOL[d.who] || COL.gold, true);
+      const nx = x + 6 * u, ny = y - nh + 4 * u;
+      P.raw(c, nx + u, ny, nw - 2 * u, nh, '#7A5A3C'); P.raw(c, nx, ny + u, nw, nh - u, '#7A5A3C'); P.raw(c, nx + u, ny + u, nw - 2 * u, nh - u, '#F7E3AE'); P.raw(c, nx + u, ny + u, nw - 2 * u, u, '#FFF3D0');
+      P.text(c, nm, nx + 5 * u, ny + 2 * u, t, NAMEINK[String(d.who).replace(/_.*/, '')] || '#8C4526', true);
       if (off) { const ax = nx + nw - 5 * u - wv + 2 * u, ay = ny + Math.round(nh / 2); const ph = Math.floor(P.now / 260) % 3; // 소리 물결 세 겹(안쪽부터 차례로 밝아짐)
-        [[0, 1], [2, 2], [4, 3]].forEach(([dx, r], i) => { const col = i === ph ? COL.cream : COL.sky; P.rect(c, ax + dx * u, ay - r * u, u, 2 * r * u, col); }); }
+        [[0, 1], [2, 2], [4, 3]].forEach(([dx, r], i) => { const col = i === ph ? '#7A3420' : '#B08A5C'; P.raw(c, ax + dx * u, ay - r * u, u, 2 * r * u, col); }); }
     }
     let left = Math.floor(d.shown); const tx = x + (P.WB + 7) * u, ty = y + (P.WB + 3) * u;
     d.lines.forEach((l, i) => { const arr = [...l]; const n = Math.min(arr.length, left); left -= arr.length; if (n <= 0) return;
-      let xx = tx; for (let j = 0; j < n; j++) { const jx = d.shake ? Math.round(Math.sin(P.now / 40 + j * 1.7) * u) : 0; xx += P.text(c, arr[j], xx + jx, ty + i * P.LINE * t, t, d.think ? COL.pink : d.who ? COL.cream : COL.sky, true); } });  // 이름 없는 해설 = 옅은 하늘색(본 게임 규칙)
-    if (d.input && d.shown >= d.chars.length && Math.floor(P.now / 400) % 2 === 0) { const k = Math.max(1, Math.round(t * 0.75)); P.icon(c, 'tri', x + w - (P.WB + 6) * u - 7 * k, y + h - (P.WB + 3) * u - 4 * k, k, COL.gold); }
-  }
+      let xx = tx; for (let j = 0; j < n; j++) { const jx = d.shake ? Math.round(Math.sin(P.now / 40 + j * 1.7) * u) : 0; xx += P.text(c, arr[j], xx + jx, ty + i * P.LINE * t, t, d.think ? '#7C3B52' : d.who ? '#2E2637' : '#3B5284', true); } });  // 이름 없는 해설 = 옅은 하늘색(본 게임 규칙)
+    if (d.input && d.shown >= d.chars.length && Math.floor(P.now / 400) % 2 === 0) { const k = Math.max(1, Math.round(t * 0.75)); P.icon(c, 'tri', x + w - (P.WB + 6) * u - 7 * k, y + h - (P.WB + 3) * u - 4 * k, k, '#C0622F'); }
+  });
   // 12/22: 장면 건너뛰는 법을 알려 주는 안내(길게 누르기를 아무 데서도 알려 주지 않던 것). 장면이 열리고 5초 동안만
   let skipHintScene = null, skipHintT = 0;
   function drawSkipHint(c) {
@@ -1200,15 +1194,15 @@
     let tagAt = null;
     ch.items.forEach((it, i) => {
       const x = L ? x0 + i * (bw + gap) : x0, y = L ? y0 : y0 + i * (bh + 3 * s); const on = i === ch.sel;
-      P.win(c, x, y, bw, bh, on ? 'cream' : 'dim');
-      const ls = lines[i], ty = y + P.WB * u + 3 * u + Math.round((rows - ls.length) * lh / 2), tw = Math.max(...ls.map(l => P.measure(l, true))) * t; ls.forEach((l, j) => P.text(c, l, x + Math.round((bw - P.measure(l, true) * t) / 2), ty + j * lh, t, on ? '#3A3150' : COL.sky, true)); // 검수 v4: 고르지 않은 보기도 굵은 픽셀 글꼴(얇은 글꼴이 섞여 보이던 것)
+      P.sheet(c, x, y - (on ? u : 0), bw, bh, on ? 'pick' : 'dim');
+      const ls = lines[i], ty = y + P.WB * u + 3 * u + Math.round((rows - ls.length) * lh / 2), tw = Math.max(...ls.map(l => P.measure(l, true))) * t; ls.forEach((l, j) => P.text(c, l, x + Math.round((bw - P.measure(l, true) * t) / 2), ty + j * lh, t, on ? '#2E2637' : '#5A4636', true)); // 검수 v4: 고르지 않은 보기도 굵은 픽셀 글꼴(얇은 글꼴이 섞여 보이던 것)
       if (on && bw - tw >= (2 * P.WB + 24) * u && Math.floor(P.now / 350) % 2 === 0) { const k = Math.max(1, Math.round(t * 0.7)); P.icon(c, 'right', x + (P.WB + 2) * u, y + Math.round(bh / 2) - 3 * k, k, '#A86B4C'); }
       P.hit(x, y, bw, bh, () => { if (S.choice !== ch) return; P.tap2(ch, i, j => { ch.sel = j; ch.keyMoved = false; SND.sfx('cursor'); }, j => pickChoice(j)); }, 'ch' + i); // 한 번 = 고르기, 같은 칸 한 번 더 = 정하기(15절)
       if (on) tagAt = [x, y];
     });
     if (tagAt && P.tagAgain) P.tagAgain(c, P.againText(ch), tagAt[0], L ? tagAt[1] : y0, bw, L ? bh : totH, null, 'below'); // 꼬리표는 칸을 다 그린 뒤, 단추 줄 바로 아래(글자를 덮지 않게)
   }
-  function drawPrompt(c, pr, o, kind) { // 체험 안내: 본 게임 창틀 + 굵은 글 + 진행 막대(길게) / 칸(연타) + 대상 위 튀는 화살표
+  const drawPrompt = P.onPaper(function (c, pr, o, kind) { // 체험 안내: 본 게임 창틀 + 굵은 글 + 진행 막대(길게) / 칸(연타) + 대상 위 튀는 화살표
     const t = P.t, u = P.u, v = pr.v; const label = o.label || (kind === 'hold' ? '길게 누르기' : '여러 번 누르기');
     // 검수 v4: 연타 창에 입력 키 안내 [Space / 탭] — 키보드 Space·Enter, 터치는 한 번 탭씩(길게 누름은 세지 않음)
     const keys = kind === 'mash' && o.keys !== false ? ['Space', '탭'] : null; const kgap = 7 * u, kpad = 4 * u;
@@ -1223,19 +1217,19 @@
     const pop = EASE.out(clamp((P.now - o.t0) / 200, 0, 1));
     P.win(c, x, y + Math.round((1 - pop) * 8 * u), w, h);
     const ix = x + (P.WB + 6) * u, iy = y + (P.WB + 3) * u + Math.round((1 - pop) * 8 * u);
-    P.text(c, label, ix, iy, t, COL.gold, true);
+    P.text(c, label, ix, iy, t, '#7A3420', true);
     if (keys) { let kx = ix + P.measure(label, true) * t + kgap; const ky = iy - 3 * u, kh = 12 * t + 6 * u; // 키 모양: 짙은 테 + 밝은 윗면 테 + 아래 2칸 두께(누르면 1칸 내려앉음)
-      keys.forEach((k, i) => { const on = o.hitT && P.now - o.hitT < 90, d = on ? u : 0; P.rect(c, kx, ky, kws[i], kh, '#0B0A12'); P.rect(c, kx + u, ky + u + d, kws[i] - 2 * u, kh - 3 * u, on ? COL.gold : COL.sky); P.rect(c, kx + 2 * u, ky + 2 * u + d, kws[i] - 4 * u, kh - 5 * u, on ? '#FBE3A6' : '#24304A');
-        P.text(c, k, kx + kpad, iy + d, t, on ? COL.ink : COL.cream, true); kx += kws[i]; if (i === 0) { P.text(c, '/', kx + 3 * u, iy, t, COL.sky, true); kx += slash; } }); }
+      keys.forEach((k, i) => { const on = o.hitT && P.now - o.hitT < 90, d = on ? u : 0; P.raw(c, kx, ky, kws[i], kh, '#7A5A3C'); P.raw(c, kx + u, ky + u + d, kws[i] - 2 * u, kh - 3 * u, on ? '#F2A65A' : '#FFF9EA'); P.raw(c, kx + 2 * u, ky + 2 * u + d, kws[i] - 4 * u, kh - 5 * u, on ? '#FBE3A6' : '#EBDCB8');
+        P.text(c, k, kx + kpad, iy + d, t, '#2E2637', true); kx += kws[i]; if (i === 0) { P.text(c, '/', kx + 3 * u, iy, t, '#7A5A3C', true); kx += slash; } }); }
     const by = iy + 12 * t + 3 * u, bw = w - 2 * (P.WB + 6) * u, bh = 3 * u;
-    if (kind === 'hold') { P.rect(c, ix, by, bw, bh, '#3A3150'); P.rect(c, ix, by, Math.round(bw * o.k), bh, COL.gold); }
-    else { const n = o.n, pw = Math.floor((bw - (n - 1) * 2 * u) / n); for (let i = 0; i < n; i++) P.rect(c, ix + i * (pw + 2 * u), by, pw, bh, i < o.i ? COL.gold : '#3A3150'); }
+    if (kind === 'hold') { P.raw(c, ix, by, bw, bh, '#C4AA78'); P.raw(c, ix, by, Math.round(bw * o.k), bh, '#C0622F'); }
+    else { const n = o.n, pw = Math.floor((bw - (n - 1) * 2 * u) / n); for (let i = 0; i < n; i++) P.raw(c, ix + i * (pw + 2 * u), by, pw, bh, i < o.i ? '#C0622F' : '#C4AA78'); }
     // 대상 위 화살표: 길게 = 눌린 채 내려앉음, 연타 = 톡톡 튐
     if (keys || S.ins) return; // 검수 v4: 연타는 키 안내가 대신함 — 머리 위 작은 주황 ▼(잡티처럼 보임)는 그리지 않음
     const press = kind === 'hold' ? S.pressed : (o.hitT && P.now - o.hitT < 90);
     const k = Math.max(2, Math.round(P.s * 0.8)); const bob = press ? k : Math.round(Math.abs(Math.sin(P.now / 180)) * 2 * k);
     P.icon(c, 'tri', Math.round(tx - 3.5 * k), Math.round(ty - 8 * k - 6 * k + bob), k, Math.floor(P.now / 250) % 2 ? COL.gold : COL.l2);
-  }
+  });
 
   // ───────── 축척 검사(MDG 식): 사람 키 vs 문 높이, 줌 단계와 무관하게 한 배율 ─────────
   const SCALE = { hero: 29, owner_stand: 34, adult: 36, door: 54 }; // 문 = 어른 36 × 1.5

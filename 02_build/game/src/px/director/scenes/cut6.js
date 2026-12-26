@@ -92,7 +92,7 @@
       rays.forEach(([fx, w], i) => { const j0 = 2.2 * Math.sin(y * 0.09 + i * 1.7) + 1.3 * Math.sin(y * 0.23 + i), j1 = 2.4 * Math.sin(y * 0.07 + i * 2.3 + 1) + 1.1 * Math.sin(y * 0.31 - i);
         const x0 = Math.round(fx * VW + y * 0.45 + j0), x1 = Math.round(fx * VW + y * 0.45 + w + y * 0.12 + j1); const d = 0.15 * fall * tip;
         for (let x = x0; x < x1; x++) { if (x < 0 || x >= VW) continue; const e = Math.min(1, Math.min(x - x0, x1 - x) / 7); const grain = 0.8 + 0.2 * Math.sin(x * 0.5 + y * 0.3);
-          if (bay(x, y) < d * e * e * grain) { g.fillStyle = (i % 2) ^ ((x + y) % 5 === 0) ? '#F8DDB0' : '#FFF6E5'; g.fillRect(x, y, 1, 1); } } });
+          const al = Math.round(Math.min(1, d * e * e * grain) * 7) / 7 * 0.75; if (al > 0) { g.save(); g.globalAlpha *= al; g.fillStyle = i % 2 ? '#F8DDB0' : '#FFF6E5'; g.fillRect(x, y, 1, 1); g.restore(); } } });
     }
     lightCache[key] = cv; return cv;
   }

@@ -90,7 +90,7 @@
   /** 위에 덮기: 열려 있는 동안 아래 화면의 누르는 칸은 모두 지움 */
   function open(draw, key, swipe) {
     const keep = { ui: G.topUi, key: G.topKey, sw: P.onSwipe }; let res; const done = new Promise(r => { res = r; });
-    G.topUi = c => { P.hits = []; draw(c); }; G.topKey = key; P.onSwipe = swipe || null;
+    G.topUi = c => { P.hits = []; try { draw(c); } finally { P.ink = false; } }; G.topKey = key; P.onSwipe = swipe || null;
     return { done, close(v) { G.topUi = keep.ui; G.topKey = keep.key; P.onSwipe = keep.sw; P.a11yButtons([]); res(v); } };
   }
   const veil = (c, col) => P.rect(c, 0, 0, P.cv.width, P.cv.height, col);
@@ -205,7 +205,7 @@
     const to = i => { if (i === sel) return; sel = i; P.sfx && P.sfx('cursor'); say(); };
     ui = open(c => {
       const u = P.u, s = P.s, t = P.t, L = P.layout === 'L', m = 2 * s; veil(c, C.n2);
-      const X = P.ox + m, Y = P.oy + m, W = P.W * s - 2 * m, H = P.H * s - 2 * m; P.win(c, X, Y, W, H);
+      const X = P.ox + m, Y = P.oy + m, W = P.W * s - 2 * m, H = P.H * s - 2 * m; P.ink = true; P.win(c, X, Y, W, H);
       const ix = X + 10 * u, iw = W - 20 * u, top = Y + 9 * u, bot = Y + H - 9 * u; const bh = 12 * t + 8 * u; const cw = P.measure(GT.close, true) * t + 20 * u;
       P.text(c, GT.title, ix, top + 4 * u, t, C.l3, true); const cnt = GT.count(Object.keys(met).length, n); const cx0 = ix + P.measure(GT.title, true) * t + 10 * u; P.text(c, cnt, cx0, top + 4 * u, t, C.pl3);
       button(c, ix + iw - cw, top, cw, bh, GT.close, null, sel === n, () => ui.close(), 'galClose');
@@ -242,7 +242,7 @@
     const mv = d => { const n = Math.max(0, Math.min(maxOff, off + d * Math.max(1, page - 1))); if (n !== off) { off = n; P.sfx && P.sfx('page'); } };
     ui = open(c => {
       const u = P.u, s = P.s, t = P.t, m = 2 * s, lh = P.LINE * t; veil(c, C.n2);
-      const X = P.ox + m, Y = P.oy + m, W = P.W * s - 2 * m, H = P.H * s - 2 * m; P.win(c, X, Y, W, H);
+      const X = P.ox + m, Y = P.oy + m, W = P.W * s - 2 * m, H = P.H * s - 2 * m; P.ink = true; P.win(c, X, Y, W, H);
       const ix = X + 10 * u, iw = W - 20 * u, top = Y + 9 * u, bot = Y + H - 9 * u, bh = 12 * t + 8 * u; const cw = P.measure(GT.close, true) * t + 20 * u;
       P.text(c, GT.log, ix, top + 4 * u, t, C.l3, true); button(c, ix + iw - cw, top, cw, bh, GT.close, null, true, () => ui.close(), 'logClose');
       const y0 = top + bh + 4 * u; P.rect(c, ix, y0, iw, u, C.pl1); const lines = []; let prev = null;

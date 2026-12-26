@@ -111,11 +111,12 @@
     for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
       let v;
       if (f.mode === 'diamond') { const d = Math.abs(x - cx) / W + Math.abs(y - cy) / H; v = f.k * 1.25 - d * 1.2 + P.bay(x >> 1, y >> 1) / 16 * 0.2; v = v > 0.1 ? 1 : 0; }
-      else v = (P.bay(x >> 1, y >> 1) + 0.5) / 16 < f.k ? 1 : 0;
+      else { // 왼쪽에서 오른쪽으로 쓸고 지나가는 막(광차가 가는 쪽). 닫을 때는 왼쪽부터 덮고, 열 때는 왼쪽부터 걷힘. 가장자리만 비스듬한 계단으로
+        const e = (x + (H - y) * 0.35) / (W + H * 0.35), b = P.bay(x >> 1, y >> 1) / 16 * 0.07; v = f.open ? (e > (1 - f.k) * 1.07 - b ? 1 : 0) : (e < f.k * 1.07 - b ? 1 : 0); }
       if (v) o.fillRect(x, y, 2, 2);
     }
   }
-  P.fadeTo = (k1, ms, mode, color) => { const k0 = P.fade ? P.fade.k : 0; P.fade = { k: k0, mode: mode || 'dither', color }; return P.tween(ms, k => { P.fade.k = k0 + (k1 - k0) * k; }).then(() => { if (k1 <= 0) P.fade = null; }); };
+  P.fadeTo = (k1, ms, mode, color) => { const k0 = P.fade ? P.fade.k : 0; P.fade = { k: k0, mode: mode || 'dither', color, open: k1 < k0 }; return P.tween(ms, k => { P.fade.k = k0 + (k1 - k0) * k; }).then(() => { if (k1 <= 0) P.fade = null; }); };
 
   // ───────── 입력 ─────────
   P.hit = (x, y, w, h, fn, id) => { P.hits.push({ x, y, w, h, fn, id }); };
@@ -191,6 +192,7 @@
   /** 화면 픽셀 (x,y)에 글자를 k배로. outline: 둘레 색(제목용) */
   P.text = (c, str, x, y, k, color, bold, opt) => {
     opt = opt || {}; x = Math.round(x); y = Math.round(y);
+    if (P.ink && !opt.outline && !opt.shadow) color = P.INKT[color] || color; // 종이 위 글(kit.js onPaper): 밝은 글자색 → 먹색 계열
     if (opt.outline) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]) P.text(c, str, x + dx * k, y + dy * k, k, opt.outline, bold);
     if (opt.shadow) P.text(c, str, x + k, y + k, k, opt.shadow, bold);
     let cx = x;

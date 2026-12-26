@@ -27,30 +27,35 @@ EX = {  # 골목·가게 바깥
 }
 
 
+def _mix(a, b, k):
+    p = [int(a[i:i + 2], 16) for i in (1, 3, 5)]; q = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(round(x + (y - x) * k) for x, y in zip(p, q))
+
+
 def grad(cv, x0, y0, w, h, cols, stops=None):
-    """세로 그라데이션(베이어 디더). cols 위→아래"""
+    """세로 그라데이션. cols 위→아래. 점무늬(베이어) 대신 색 사이를 네 단으로 나눈 고른 띠(2026-12-26)"""
     n = len(cols) - 1
     for y in range(y0, y0 + h):
         k = (y - y0) / max(1, h - 1) * n
-        i = min(n - 1, int(k)); f = k - i
-        for x in range(x0, x0 + w):
-            cv.put(x, y, cols[i + 1] if f > bay(x, y) else cols[i])
+        i = min(n - 1, int(k)); f = min(4, int((k - i) * 4 + 0.5)) / 4
+        cv.hline(x0, x0 + w - 1, y, _mix(cols[i], cols[i + 1], f))
 
 
 def wood_floor(cv, x0, w, cols, seed=1, top=None):
-    """나무 마루: 아래로 갈수록 넓어지는 가로 판자 + 엇갈린 이음매 + 짧은 나뭇결. cols = [어둠, 중간, 밝음, 하이라이트]"""
-    rnd = random.Random(seed); y = (top or FLOOR) + 1; hgt = 5; row = 0
-    cv.hline(x0, x0 + w - 1, (top or FLOOR), cols[3])
+    """나무 마루: 아래로 갈수록 넓어지는 긴 가로 판자. 판자마다 색이 조금씩 다르고 이음매·나뭇결은 옅게(벽돌처럼 보이지 않게). cols = [어둠, 중간, 밝음, 하이라이트]"""
+    rnd = random.Random(seed); y = (top or FLOOR) + 1; hgt = 4; row = 0
+    gap = _mix(cols[0], cols[1], 0.35); cv.hline(x0, x0 + w - 1, (top or FLOOR), cols[3])
     while y < H:
-        base = cols[1] if row % 2 else cols[2]
-        cv.rect(x0, y, w, hgt, base)
-        cv.hline(x0, x0 + w - 1, y + hgt - 1, cols[0])                 # 판자 사이 틈
-        cv.hline(x0, x0 + w - 1, y, cols[2] if row % 2 else cols[3])   # 윗변 빛
-        off = rnd.randint(0, 40)
-        for sx in range(x0 + off, x0 + w, 38 + rnd.randint(0, 22)): cv.vline(sx, y, y + hgt - 2, cols[0])  # 이음매
-        for _ in range(w // 14):  # 나뭇결
-            gx = x0 + rnd.randint(0, w - 8); gy = y + rnd.randint(1, max(1, hgt - 3)); cv.hline(gx, gx + rnd.randint(3, 8), gy, cols[1] if base == cols[2] else cols[0])
-        y += hgt; hgt += 2; row += 1
+        sx = x0 - rnd.randint(0, 70)
+        while sx < x0 + w:
+            ln = rnd.randint(80, 150); a, b = max(x0, sx), min(x0 + w, sx + ln); base = _mix(cols[1], cols[2], rnd.choice([0.2, 0.4, 0.6, 0.8]))
+            if b > a:
+                cv.rect(a, y, b - a, hgt, base); cv.hline(a, b - 1, y, _mix(base, cols[3], 0.4)); cv.vline(b - 1, y, y + hgt - 1, gap)
+                for _ in range((b - a) // 34):  # 길고 옅은 나뭇결
+                    gx = rnd.randint(a, b - 1); gy = y + rnd.randint(1, max(1, hgt - 2)); cv.hline(gx, min(b - 2, gx + rnd.randint(8, 22)), gy, _mix(base, cols[0], 0.22))
+            sx += ln
+        cv.hline(x0, x0 + w - 1, y + hgt - 1, gap)
+        y += hgt; hgt += 1 + row % 2; row += 1
 
 
 def ring(cv, cx, cy, r, col, fill=None):

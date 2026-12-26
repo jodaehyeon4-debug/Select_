@@ -566,30 +566,7 @@ def prop_laptop():
     save('prop_laptop', fr, fps=4, loop=True)
 
 
-def meet_room():
-    W = 448; cv = Canvas(W, H)
-    grad(cv, 0, 0, W, 150, ['#5E6E8A', '#7A8AA6', '#93A2BC', '#7A8AA6'])
-    cv.rect(0, 0, W, 10, '#3E4A66'); cv.hline(0, W - 1, 10, '#AFA9B2')
-    for (wx0, wx1) in [(70, 210)]:  # 큰 창(뚫어 둠 → 하늘·아파트 겹)
-        cv.rect(wx0 - 3, 30, wx1 - wx0 + 6, 80, '#C3CEDF')
-        for y in range(33, 107):
-            for x in range(wx0, wx1): cv.px.pop((x, y), None)
-        for x in range(wx0 + 35, wx1, 35): cv.rect(x - 1, 33, 2, 74, '#C3CEDF')
-        cv.rect(wx0 - 5, 107, wx1 - wx0 + 10, 3, '#AFA9B2')
-    cv.rect(240, 40, 110, 58, '#AFA9B2'); cv.rect(242, 42, 106, 54, '#FFF6E5')            # 화이트보드
-    for (x, y, w) in [(250, 50, 50), (250, 58, 70), (250, 66, 40), (310, 50, 30)]: cv.hline(x, x + w, y, '#5A86C0')
-    cv.rect(300, 70, 30, 18, '#E9A0A0'); cv.rect(302, 72, 26, 14, '#FFF6E5'); cv.hline(244, 346, 96, '#76717F')
-    cv.rect(370, 92, 34, 58, '#3E4A66'); cv.rect(372, 94, 30, 56, '#5E6E8A'); cv.rect(376, 98, 22, 24, '#9FD0F0'); cv.put(398, 124, '#F7C77E')  # 유리문 54
-    cv.rect(410, 118, 14, 32, '#4E6E52'); [cv.put(408 + i, 112 + (i * 3) % 7, '#7FA67A') for i in range(18)]    # 화분
-    cv.rect(0, 126, W, 24, '#4A5A8A'); cv.hline(0, W - 1, 126, '#5E6E9A')                  # 아래 벽판
-    wood_floor(cv, 0, W, ['#2E3450', '#3E4670', '#4E5A8A', '#6A78A8'], seed=41)
-    # 긴 회의 탁자(윗면 y 125 = 바닥 위 25칸 = 어른 허리) + 출력물
-    cv.rect(150, 125, 160, 3, '#B4865C'); cv.hline(150, 309, 125, '#D2AE7E'); cv.hline(150, 309, 128, '#6A4030')
-    for lx in (156, 300): cv.rect(lx, 129, 3, 21, '#76717F')
-    for (x, w) in [(170, 14), (196, 18), (238, 16), (268, 14)]: cv.rect(x, 123, w, 2, '#FFF6E5'); cv.put(x + 2, 123, '#5A86C0')
-    for cx in (110, 340):  # 뒤쪽 의자
-        cv.rect(cx, 128, 12, 2, '#3A3150'); cv.rect(cx, 116, 2, 12, '#3A3150'); cv.vline(cx + 6, 130, 147, '#3A3150'); cv.hline(cx + 1, cx + 11, 148, '#3A3150')
-    return cv
+from draw_dir_bg3 import meet_room  # 회의실(2026-12-26 새 그림)
 
 
 def studio_kitchen():

@@ -7,6 +7,7 @@
 import os, sys, json, math, random
 sys.path.insert(0, os.path.dirname(__file__))
 from dirpx import Canvas, strip
+from draw_dir_bg import _mix
 from draw_dir_bg import grad, disc, bay, H, FLOOR, OUT
 from draw_dir_bg2 import save as save_bg
 
@@ -152,7 +153,7 @@ def alley_dusk():
     for y in range(150, 172):
         for x in range(lx - 60, lx + 50):
             d = math.hypot((x - (lx - 10)) / 60, (y - 152) / 14)
-            if d < 1 and bay(x, y) > d * 1.05 + 0.1: cv.put(x, y, AL['amb'] if y < 160 else AL['sw0'])
+            if d < 1 and cv.get(x, y): cv.put(x, y, _mix(cv.get(x, y), AL['amb'], round((1 - d) * 5) / 5 * (0.6 if y < 160 else 0.3)))
     return cv
 
 

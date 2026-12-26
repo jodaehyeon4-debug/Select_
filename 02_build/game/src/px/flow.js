@@ -352,13 +352,10 @@
     sc.ui = function (c) { // 승차권: 크림 판지 + 남색 두 줄 테두리 + 절취선 꼬리 + 도장
       const t = P.t, u = P.u, s = P.s;
       const rows = [[T('ticket.train'), st.mode === 'kid' ? T('ticket.kid') : T('ticket.adult')], [T('ticket.time'), st.speed === 'slow' ? T('setup.slow') : T('setup.normal')]];
-      const w = Math.min(P.W * s - 8 * s, 14 * 12 * t + 40 * u), h = rows.length * P.LINE * t + 16 * t + 20 * u;
+      const w = Math.min(P.W * s - 8 * s, 10 * 12 * t + 40 * u), h = rows.length * P.LINE * t + 16 * t + 20 * u;
       const k = Math.min(1, (P.now - t0) / 400); const x = P.ox + Math.floor((P.W * s - w) / 2), y = P.oy + (P.layout === 'L' ? 8 : 30) * s + Math.round((1 - P.ease.out(k)) * P.H * s * 0.5);
-      P.rr(c, x - u, y - u, w + 2 * u, h + 2 * u, C.n2, u); P.rect(c, x, y, w, h, C.cream);
-      P.rect(c, x + 2 * u, y + 2 * u, w - 4 * u, u, C.navy); P.rect(c, x + 2 * u, y + h - 3 * u, w - 4 * u, u, C.navy); P.rect(c, x + 2 * u, y + 2 * u, u, h - 4 * u, C.navy);
-      P.rect(c, x + 4 * u, y + 4 * u, w - 8 * u, u, C.navy); P.rect(c, x + 4 * u, y + h - 5 * u, w - 8 * u, u, C.navy); P.rect(c, x + 4 * u, y + 4 * u, u, h - 8 * u, C.navy);
+      P.ticket(c, x, y, w, h, 'on', '#B8532A');
       const stubX = x + w - 30 * u; for (let yy = y + 3 * u; yy < y + h - 3 * u; yy += 3 * u) P.rect(c, stubX, yy, u, u * 2, C.pl2);
-      P.rect(c, x + w - 3 * u, y + 2 * u, u, h - 4 * u, C.navy);
       P.text(c, T('ticket.title'), x + 8 * u, y + 7 * u, t, C.navy, true);
       rows.forEach(([a, b], i) => { const yy = y + 7 * u + 16 * t + i * P.LINE * t; P.text(c, a, x + 8 * u, yy, t, C.pl2, true); P.text(c, b, x + 8 * u + 4 * 12 * t, yy, t, C.navy); });
       // 도장(쾅, 2프레임)
@@ -559,11 +556,11 @@
     else if (st.runaway || st.kind === 'footbridge' || st.kind === 'fork3') { // 육교·세 갈래: 광차는 뒤에 세워 두고, 고장 난 빈 광차가 달려오는 장면으로
       const park = X0 - 420; frameTo(park, park - 60);
       await P.carGo(car, park, { vmax: 130 }); AU.sfx('brake');
-      await P.fadeTo(1, 260, 'dither', C.p1);
+      await P.fadeTo(1, 260, 'dither', C.n2);
       SV.extraCars = [Object.assign(P.newCar(park), { lamp: false })];
       car.x = st.stopX; car.empty = true; car.v = 0; car.y = P.YM; car.ang = 0;
       SV.frameStop = null; SV.camTarget = X0 - st.frame; SV.cam = SV.camTarget; SV.byCur = SV.byAdj;
-      await P.fadeTo(0, 260, 'dither', C.p1);
+      await P.fadeTo(0, 260, 'dither', C.n2);
     } else {
       frameTo(st.stopX, X0 - st.frame);
       const go = P.carGo(car, st.stopX, { vmax: 130 });
@@ -744,14 +741,14 @@
       else if (nextId) { const st2 = P.buildStage(G.D, E.variant(G.D, nextId, G.rec.mode), st.X0 + 820, G.rec.mode); SV.stages = [st2]; SV.stage = st2; }
       await P.fadeTo(0, P.reduced ? 1 : 380, 'dither', C.n2); P.fast = false; G.scr = sideScr; P.scene = sideScr; return;
     }
-    await P.fadeTo(1, P.reduced ? 1 : 380, 'dither', C.p1);
+    await P.fadeTo(1, P.reduced ? 1 : 380, 'dither', C.n2);
     const car = SV.car;
     SV.fog = 0; SV.patches = []; SV.dalbi = null; SV.extraCars = []; st.leverTilt = 0; st.hesBars = false; st.wobble = 0; SV.noStand = false; st.flicker = 0; SV.noRide = null; SV.ridersStay = false;
     Object.keys(st.groups).forEach(sd => { st.groups[sd].react = null; });
     car.empty = false; car.path = null; car.x = st.end; car.y = P.YM; car.v = 0; car.ang = 0; car.pump = true;
     SV.lead = LEAD(); SV.frameStop = null; SV.camTarget = null; SV.cam = car.x - SV.lead; SV.noBack = true;
     G.scr = Object.assign({}, sideScr, { tap: () => { P.fast = true; }, key: k => { if (k === 'Enter') P.fast = true; } }); P.scene = G.scr;
-    await P.fadeTo(0, P.reduced ? 1 : 380, 'dither', C.p1);
+    await P.fadeTo(0, P.reduced ? 1 : 380, 'dither', C.n2);
     AU.play('field_ch1');
     if (nextId && !E.isTimed(G.D, nextId)) {
       car.vT = 120; car.a = 70; car.stopAt = null;
@@ -901,8 +898,8 @@
     } else if (!ok) { for (const mx of [2, 1]) { list = listOf(colWm, colsM, tT, mx); h = 14 * t + 13 * k2 + 14 * t + 8 * u + 14 * t + list.h + 26 * u; if (h <= avail) break; } } // 세로에서도 넘치면 마지막에만 말줄임
     const kk = Math.min(1, (P.now - t0) / 400);
     const x = P.ox + Math.floor((P.W * s - w) / 2); const y = top + Math.round((1 - P.ease.out(kk)) * P.H * s * 0.4);
-    P.rr(c, x - u, y - u, w + 2 * u, h + 2 * u, C.n2, u); P.rect(c, x, y, w, h, C.cream);
-    [[2, C.navy], [4, C.navy]].forEach(([o, col]) => { P.rect(c, x + o * u, y + o * u, w - 2 * o * u, u, col); P.rect(c, x + o * u, y + h - (o + 1) * u, w - 2 * o * u, u, col); P.rect(c, x + o * u, y + o * u, u, h - 2 * o * u, col); P.rect(c, x + w - (o + 1) * u, y + o * u, u, h - 2 * o * u, col); });
+    P.ticket(c, x, y, w, h, 'on', '#B8532A');
+    [].forEach(([o, col]) => { P.rect(c, x + o * u, y + o * u, w - 2 * o * u, u, col); P.rect(c, x + o * u, y + h - (o + 1) * u, w - 2 * o * u, u, col); P.rect(c, x + o * u, y + o * u, u, h - 2 * o * u, col); P.rect(c, x + w - (o + 1) * u, y + o * u, u, h - 2 * o * u, col); });
     const drawList = (lx, ly) => { let ry = ly; list.L0.forEach((ls, i) => { const col = i % list.cols, row = Math.floor(i / list.cols); if (col === 0 && i > 0) ry += list.rows[row - 1];
       ls.forEach((ln, j) => { const cut = mine[i][0].length; const xx = lx + col * list.colW, yy2 = ry + j * list.lhm; if (j === 0 && ln.length > cut) { const tw = P.measure(ln.slice(0, cut)) * list.tm; P.text(c, ln.slice(0, cut), xx, yy2, list.tm, C.pl1); P.text(c, ln.slice(cut), xx + tw, yy2, list.tm, C.navy, true); } else P.text(c, ln, xx, yy2, list.tm, j === 0 ? C.pl1 : C.navy, j > 0); }); }); };
     const stamp = (cx, cy) => { const sk = P.now - t0 - 450; if (sk <= 0) return; const big = sk < 120 && !P.reduced; const r = (big ? 15 : 13) * u; for (let a = 0; a < 48; a++) { const an = a / 48 * Math.PI * 2; P.rect(c, Math.round(cx + Math.cos(an) * r), Math.round(cy + Math.sin(an) * r), 2 * u, 2 * u, C.l1); } P.text(c, String(G.ch || 1), cx - 3 * t, cy - 6 * t, t, C.l1, true); };
@@ -986,6 +983,7 @@
   }
   G.drawUpper = drawUpper; G.DF = DF; G.portrait = (c, x, y, fk, id) => portrait(c, x, y, fk, id); G.thumb = (c, x, y, sz, id, on) => thumb(c, x, y, sz, id, on);
   function portrait(c, x, y, fk, id) {
+    if (P.ink) return P.offPaper(() => portrait(c, x, y, fk, id));
     const u = P.u, b = 4 * u; const w = PW * fk + 2 * b, h = PH * fk + 2 * b;
     P.board(c, x, y, w, h, u); P.rect(c, x + b - u, y + b - u, PW * fk + 2 * u, PH * fk + 2 * u, C.n2); P.rect(c, x + b, y + b, PW * fk, PH * fk, C.pl0);
     for (let yy = 0; yy < PH * fk; yy += 2 * u) for (let xx = ((yy / u) % 4 ? 0 : u); xx < PW * fk; xx += 4 * u) P.rect(c, x + b + xx, y + b + yy, u, u, C.pl1);
@@ -995,6 +993,7 @@
     return { w, h };
   }
   function thumb(c, x, y, sz, id, on) {
+    if (P.ink) return P.offPaper(() => thumb(c, x, y, sz, id, on));
     const u = P.u; P.rr(c, x, y, sz, sz, on ? C.l2 : C.n2, u); P.rect(c, x + 2 * u, y + 2 * u, sz - 4 * u, sz - 4 * u, on ? C.w1 : C.n3);
     const f = face(id); const inner = sz - 4 * u;
     if (f) drawFaceSq(c, f, id, x + 2 * u, y + 2 * u, inner); // 얼굴 자르기 기준(tools/face_crop.py) — 배율 ≥ u
@@ -1033,13 +1032,16 @@
     for (let r = 0; r < Math.min(2, maxTurn); r++) sidesD.forEach((sd, si) => { const p0 = sd.ph[r]; if (p0) lines.push({ si, id: p0.id, text: firstSent(p0.line), work: /저작|work/.test(p0.basis) }); });
     if (splitPh[0]) lines.push({ si: -1, id: splitPh[0].id, text: firstSent(splitPh[0].line), work: false });
     const argFace = id => P.F['arg_' + id] ? 'arg_' + id : (P.F['phil_' + id] ? 'phil_' + id : (P.F.phil_generic ? 'phil_generic' : null));
-    function faceAt(c, id, x, y, sz, flip, lean) { // 얼굴 자르기 기준(FACE_CROP) 정사각형을 sz칸에 정수 배율로, 마주 보게 좌우 뒤집기
+    const faceAt = (...a) => P.offPaper(() => faceAt0(...a));
+    function faceAt0(c, id, x, y, sz, flip, lean) { // 얼굴 자르기 기준(FACE_CROP) 정사각형을 sz칸에 정수 배율로, 마주 보게 좌우 뒤집기
       const nm = argFace(id); const u = P.u; P.rr(c, x, y, sz, sz, C.n2, u); P.rect(c, x + u, y + u, sz - 2 * u, sz - 2 * u, C.n3);
       if (!nm) { P.text(c, ((G.D.names && G.D.names[id]) || id).slice(0, 1), x + Math.floor(sz / 2) - 6 * P.t, y + Math.floor(sz / 2) - 7 * P.t, P.t, C.cream, true); return; }
       if (flip) { c.save(); c.translate(x + sz, 0); c.scale(-1, 1); drawFaceSq(c, nm, id, u, y + u, sz - 2 * u, false, -lean); c.restore(); } else drawFaceSq(c, nm, id, x + u, y + u, sz - 2 * u, false, lean);
     }
+    const quoteOf = q => ((G.D.names && G.D.names[q.id]) || q.id) + (q.work ? ': ' : ' (' + T('phil.guess') + '): ') + q.text;
+    const quoteRows = (w, t2) => Math.max(2, Math.min(4, ...[Math.max(2, ...lines.map(q => P.wrap(quoteOf(q), Math.floor((w - 8 * P.u) / t2)).length))])); // 말이 중간에 끊기지 않게 가장 긴 말에 맞춘 줄 수
     function bubbleBox(c, x, y, w, txt, t2, work, toLeft) {
-      const u = P.u; const ls = P.wrap(txt, Math.floor((w - 8 * u) / t2)).slice(0, 2); const h = ls.length * P.LINE * t2 + 6 * u;
+      const u = P.u; const ls = P.wrap(txt, Math.floor((w - 8 * u) / t2)).slice(0, 4); const h = ls.length * P.LINE * t2 + 6 * u;
       if (work) { P.rr(c, x, y, w, h, C.n2, u); P.rr(c, x + u, y + u, w - 2 * u, h - 2 * u, C.cream, u); const tx = toLeft ? x + 6 * u : x + w - 9 * u; P.rect(c, tx, y + h - u, 3 * u, 2 * u, C.n2); P.rect(c, tx + u, y + h - u, u, u, C.cream); P.icon(c, 'book', x + w - 9 * u, y + h - 8 * u, 1, C.pl2, C.pl3); }
       else { P.rr(c, x, y, w, h, C.n2, 2 * u); P.rr(c, x + u, y + u, w - 2 * u, h - 2 * u, C.p2, 2 * u); const tx = toLeft ? x + 6 * u : x + w - 10 * u; P.rect(c, tx, y + h + u, 3 * u, 3 * u, C.p2); P.rect(c, tx + (toLeft ? -3 : 4) * u, y + h + 5 * u, 2 * u, 2 * u, C.p2); }
       ls.forEach((ln, j) => P.text(c, ln, x + 4 * u, y + 3 * u + j * P.LINE * t2, t2, C.navy));
@@ -1066,7 +1068,7 @@
       const el = P.now - dT0; const enter = P.reduced ? 1 : Math.min(1, el / 600);
       const step = big && lines.length ? Math.floor(Math.max(0, el - 600) / 1300) : -1; const cur = step >= 0 ? lines[step % lines.length] : null;
       // 말풍선 자리(큰 판: 위 2줄) → 그 아래 편 줄들
-      const bubH = big ? 2 * lh2 + 14 * u : 0; const top = y + lh2 + 2 * u + bubH;
+      const bubH = big ? quoteRows(w - 2 * u, t2) * lh2 + 14 * u : 0; const top = y + lh2 + 2 * u + bubH;
       const rowH = Math.floor((y + h - top) / Math.max(1, rowsD.length));
       const stack = rowH >= lh2 + 28 * u; // 편 이름을 얼굴 줄 위에 한 줄로(긴 이름이 잘리지 않게). 높이가 모자라면 얼굴 옆 칸에
       const sz = Math.max(16 * u, Math.min(rowH - 4 * u - (stack ? lh2 : 0), big ? 40 * u : 22 * u));
@@ -1091,13 +1093,13 @@
       });
       if (big && cur) {
         const by = y + lh2 + 2 * u; const bw2 = w - 2 * u;
-        const bh2 = bubbleBox(c, x, by, bw2, ((G.D.names && G.D.names[cur.id]) || cur.id) + (cur.work ? ': ' : ' (' + T('phil.guess') + '): ') + cur.text, t2, cur.work, true);
+        const bh2 = bubbleBox(c, x, by, bw2, quoteOf(cur), t2, cur.work, true);
         if (speakerPos) { const tx = speakerPos.x + Math.floor(speakerPos.sz / 2); for (let yy = by + bh2 + u; yy < speakerPos.y - 2 * u; yy += 3 * u) P.rect(c, tx, yy, u, u, cur.work ? C.cream : C.p2); }
       }
     }
     await P.fadeTo(1, 300);
     hud.show = false;
-    G.overlayUi = c => {
+    G.overlayUi = P.onPaper(c => { // 펼친 수첩: 왼쪽 = 철학자, 오른쪽 = 조사·논쟁
       const t = P.t, u = P.u, s = P.s, lh = P.LINE * t; const m = 2 * s; const t2 = Math.max(2, t - 1), lh2 = P.LINE * t2;
       const Wp = P.W * s - 2 * m, Hp = P.H * s - 2 * m;
       const drop = Math.round(P.ease.in(st.fold) * (Hp + 2 * m)); // 접혀 내려가기
@@ -1173,7 +1175,8 @@
       // 조사 결과 칸 또는 논쟁판
       const svX = Lw ? ix + colW + 8 * u : ix, svW = Lw ? iw - colW - 8 * u : iw;
       let svY = Lw ? svTop0 : phBottom + 6 * u; const svBottom = bodyBottom;
-      if (Lw) P.rect(c, svX - 5 * u, svY, u, svBottom - svY, C.pl1); else P.rect(c, svX, svY - 3 * u, svW, u, C.pl1);
+      if (Lw) { const gx = svX - 5 * u; [[-6, 0.05], [-4, 0.1], [-2, 0.18], [0, 0.42], [1, 0.16], [3, 0.08]].forEach(([d, a]) => P.raw(c, gx + d * u, y0 + u, (d ? 2 : 1) * u, Hp - 2 * u, 'rgba(92,62,36,' + a + ')')); for (let q = 0; q < 5; q++) { const yy = y0 + Math.round(Hp * (0.12 + q * 0.19)); P.raw(c, gx, yy, u, 7 * u, '#F7EFD8'); } } // 접힌 자리와 실로 꿰맨 땀
+      else if (false) P.rect(c, svX - 5 * u, svY, u, svBottom - svY, C.pl1); else P.rect(c, svX, svY - 3 * u, svW, u, C.pl1);
       if (debateBig) { drawDebate(c, svX, svY, svW, svBottom - svY, true); }
       else {
       P.icon(c, 'people', svX, svY + Math.floor((12 * t - 5 * k) / 2), Math.ceil(k * 0.8), C.l2); P.text(c, T(mode === 'kid' ? 'stat.kidHead' : 'stat.adultHead'), svX + 11 * Math.ceil(k * 0.8), svY, t, C.l2, true);
@@ -1217,7 +1220,7 @@
       const wig = Math.floor(P.now / 300) % 2 ? u : 0; P.icon(c, 'cur', nx + 3 * u + wig, by + Math.floor((bottomH - 6 * k3) / 2), k3, C.l2, C.l4);
       P.text(c, nl, nx + 6 * u + 5 * k3, by + Math.floor((bottomH - 12 * t) / 2), t, C.cream, true);
       P.hit(nx, by, nw2, bottomH, () => resolveNext(), 'nextItem');
-    };
+    });
     // 키보드: ◀ ▶ → 메달 → (조사 넘김) → 다음 갈림길 순서로 커서(←→·↑↓·Tab), Enter 실행. 터치: 첫 탭 실행, 좌우 스와이프로 철학자 넘김
     const focusList = () => ['prev', 'next'].concat(P.hits.some(h => h.id === 'more') ? ['more'] : []).concat(phils.map((_, i) => 'phil' + i)).concat(st.svPages > 1 ? ['svNext'] : []).concat(['nextItem']);
     const label = id => ({ prev: T('dex.prev'), next: T('dex.nextPhil'), svNext: T('dex.svNext'), more: T('dex.more'), nextItem: nextLabel || T('dex.next') }[id]) || ((G.D.names && G.D.names[phils[+id.slice(4)].id]) || phils[+id.slice(4)].id);
@@ -1297,7 +1300,7 @@
     setTimeout(() => { if (!fin) return; window.addEventListener('keydown', kd, true); window.addEventListener('keyup', ku, true); window.addEventListener('pointerdown', pd, true); window.addEventListener('pointerup', pu, true); window.addEventListener('pointercancel', pu, true); }, 120); // 카드를 정한 누름이 바로 잠금으로 이어지지 않게
     P.tasks.push(() => { if (!fin) return false; if (down) { st.keyTurn = Math.min(1, (P.now - t0) / HOLD); if (st.keyTurn >= 1) { st.locked = true; AU.sfx('stamp'); bubble(P.STR45.lockOk, st.box.x, st.box.y - 30, 800); done('ok'); return false; } } return true; });
     timeout.then(() => done('timeout'));
-    G.overlayUi = c => { // 안내 판(창 = 남색 + 등불 주황 테두리): 고른 카드(표지 + 제목) · 꾹 누르기 안내 꼬리표(주황) · 누르는 동안 차오르는 막대 + '다시 고르기'
+    G.overlayUi = P.onPaper(c => { // 안내 판(창 = 남색 + 등불 주황 테두리): 고른 카드(표지 + 제목) · 꾹 누르기 안내 꼬리표(주황) · 누르는 동안 차오르는 막대 + '다시 고르기'
       // 가로 = 카드가 있던 하늘 자리 왼쪽 / 세로 = 카드가 있던 장면 아래 — 무엇을 잠그는지 누르는 동안에도 보임
       const t = P.t, u = P.u, s = P.s, Lw = L(); const t2 = Math.max(2, t - 1), lh = P.LINE * t; const fail = P.now - failT < 1400;
       const hint = fail ? P.STR45.holdMore : G.lastIn === 'touch' ? P.STR45.holdTap : G.lastIn === 'mouse' ? P.STR45.holdMouse : P.STR45.holdKey;
@@ -1312,7 +1315,7 @@
       P.rect(c, x + pad, ty, iw, barH, C.n2); P.rect(c, x + pad + u, ty + u, Math.round((iw - 2 * u) * (st.keyTurn || 0)), barH - 2 * u, C.l3); // 차오르는 막대(다 차면 잠김)
       backBtn = Lw ? { x: x + w + 2 * s, y, w: bw2, h: bh } : { x: x + w - bw2, y: y + h + 2 * s, w: bw2, h: bh };
       P.win(c, backBtn.x, backBtn.y, bw2, bh, 'dim'); P.text(c, bl, backBtn.x + 7 * u, backBtn.y + Math.floor((bh - 12 * t2) / 2), t2, C.cream); P.hit(backBtn.x, backBtn.y, bw2, bh, () => done('back'), 'holdBack');
-    };
+    });
     return res;
   }
 

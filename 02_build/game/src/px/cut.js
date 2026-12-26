@@ -220,7 +220,7 @@
     if (z === 1) c.drawImage(wc, shx, oy + shy); else c.drawImage(wc, Math.round(sx), Math.round(sy), Math.round(sw), Math.round(sh), shx, oy + shy, W, H);
   }
   function gradeTo(c, W, H, col, k) { const r = parseInt(col.slice(1, 3), 16), g = parseInt(col.slice(3, 5), 16), b = parseInt(col.slice(5, 7), 16); const d = c.getImageData(0, 0, W, H), a = d.data; for (let i = 0; i < a.length; i += 4) { a[i] += (r - a[i]) * k; a[i + 1] += (g - a[i + 1]) * k; a[i + 2] += (b - a[i + 2]) * k; } c.putImageData(d, 0, 0); }
-  function dither(c, W, H, col, k) { c.fillStyle = col; if (k >= 1) { c.fillRect(0, 0, W, H); return; } for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if ((P.bay(x, y) + 0.5) / 16 < k) c.fillRect(x, y, 1, 1); }
+  function dither(c, W, H, col, k) { c.fillStyle = col; if (k >= 1) { c.fillRect(0, 0, W, H); return; } if (k > 0) { c.save(); c.globalAlpha *= Math.ceil(k * 8) / 8; c.fillRect(0, 0, W, H); c.restore(); } }
   function ui(c, st) {
     if (st.done) return; // 끝난 뒤에는 자막·건너뛰기 안내를 그리지 않음(다음 화면의 대화창과 겹치지 않게)
     const T = (P.now - st.t0) / 1000; const u = P.u, t = P.t, s = P.s;

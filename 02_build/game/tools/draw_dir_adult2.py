@@ -4,6 +4,7 @@
 import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 from dirpx import Canvas
+from draw_dir_bg import _mix
 from draw_dir_bg import grad, disc, bay, H, OUT
 from draw_dir_bg2 import save as save_bg
 
@@ -50,7 +51,7 @@ def pantry():
     for y in range(78, 150):
         k = (y - 78) / 72; a0 = int(60 + k * 50); a1 = int(120 + k * 70)
         for x in range(a0, a1):
-            if bay(x, y) < 0.18: cv.put(x, y, P['sun'])
+            cv.put(x, y, _mix(cv.get(x, y) or P['sun'], P['sun'], 0.32))
     return cv
 
 

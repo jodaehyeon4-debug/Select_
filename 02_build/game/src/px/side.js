@@ -144,11 +144,12 @@
     if (!tiles) makeTiles();
     const BY = P.BY, cam = SV.cam, gy = BY + GTOP;
     px(c, 0, 0, P.W, gy + 2, P.sideTheme === 'evening' ? '#141A33' : P.sideTheme === 'night' ? '#0C1A22' : (P.THEME_TOP && P.THEME_TOP[P.sideTheme]) || '#1C2543');
-    if (P.backReplace && P.backReplace(c, gy, cam)) { /* 4장: 연출 담당 동촌역 배경(side45.js) */ }
+    const BR = P.backReplace && P.backReplace(c, gy, cam);
+    if (BR) { /* 4장: 연출 담당 동촌역 배경(side45.js) */ }
     else if (tiles.v4) {
       const sky = tiles.sky, hills = tiles.hills, field = tiles.field;
       // v5: 들판 그림의 나무·덤불 밑동·그림자 아래 끝(MFOOT, 207줄)이 땅 윗줄(gy)에 닿게 — 땅 띠가 나무 밑동을 수평으로 자르지 않음. 뒤 겹들도 같이 올림
-      const fi = INFO.v4_meadow || { h: 255 }; const MFOOT = fi.foot || 207; const lift = MFOOT + 2 - Math.round(fi.h * 0.68);
+      const fi = INFO.v4_meadow || { h: 255 }; const MFOOT = fi.foot || 207; const lift = 24, CREST = 118; void MFOOT; // 2026-12-26: 앞줄 나무와 빈 풀밭이 하늘을 다 가리던 것 → 뒤 언덕 마루(그림 140줄)를 땅 윗줄에 맞춰 노을·마을이 보이게. 앞줄 큰 나무는 따로 띄엄띄엄(nearTrees)
       const skyY = gy - sky.height + 14 - lift; rep(c, sky, cam * 0.03, skyY);
       if (skyY > 0) { // 하늘 위 남는 곳: 그림 맨 윗줄 색 + 별
         for (let i = 0; i < 26; i++) { const x = Math.floor(hash(i, 51) * P.W), y = Math.floor(hash(i, 53) * skyY); if (P.reduced || Math.floor(P.now / 900 + hash(i, 5) * 4) % 4) px(c, x, y, 1, 1, i % 5 ? C.sk2 : C.l4); }
@@ -156,14 +157,26 @@
       if (P.backSky) P.backSky(c, gy, cam); // 4·5장: 지평선 분홍 띠 등(side45.js)
       rep(c, hills, cam * 0.12, gy - hills.height + 18 - lift);
       if (P.backFar) P.backFar(c, gy, cam); // 4장 정전 마을 집·창불, 5장 안개 띠
-      rep(c, field, cam * 0.35, gy - MFOOT - 2);
+      { const w = field.width; let x = -(((Math.floor(cam * 0.35) % w) + w) % w); for (; x < P.W; x += w) c.drawImage(field, 0, 0, w, CREST, x, gy - CREST + 2, w, CREST); }
       if (P.backNear) P.backNear(c, gy, cam); // 4장 정전 마을 집·창불(들판 나무 앞, 땅 뒤)
     } else {
       rep(c, tiles.sky, cam * 0.02, gy - 120); rep(c, tiles.hills, cam * 0.12, gy - 50); rep(c, tiles.field, cam * 0.3, gy - 62);
     }
     rep(c, tiles.ground, cam, gy);
+    if (tiles.v4 && !BR) nearTrees(c, tiles.field, gy, cam);
     if (P.lifeGround) P.lifeGround(c, gy, cam);
   };
+  // 앞줄 큰 나무 두 무리(들판 그림에서 오려 씀, 풀밭 바탕색은 투명으로)
+  let clumps = null, clumpSrc = null;
+  function nearTrees(c, field, gy, cam) {
+    if (clumpSrc !== field) { clumpSrc = field; const fx = field.getContext('2d'), bgp = fx.getImageData(170, 215, 1, 1).data;
+      clumps = [[22, 128, 96, 86], [213, 122, 126, 92]].map(([x, y, w, h]) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), d = fx.getImageData(x, y, w, h), a = d.data;
+        const same = i => a[i + 3] < 128 || Math.abs(a[i] - bgp[0]) + Math.abs(a[i + 1] - bgp[1]) + Math.abs(a[i + 2] - bgp[2]) < 14; const seen = new Uint8Array(w * h), st = []; for (let q = 0; q < w; q++) { st.push(q, (h - 1) * w + q); } for (let q = 0; q < h; q++) { st.push(q * w, q * w + w - 1); }
+        const dk = fx.getImageData(170, 112, 1, 1).data; const back = i => same(i) || (Math.abs(a[i] - dk[0]) + Math.abs(a[i + 1] - dk[1]) + Math.abs(a[i + 2] - dk[2]) < 20);
+        while (st.length) { const p = st.pop(); if (seen[p] || !back(p * 4)) continue; seen[p] = 1; a[p * 4 + 3] = 0; const X = p % w, Y = (p / w) | 0; if (X) st.push(p - 1); if (X < w - 1) st.push(p + 1); if (Y) st.push(p - w); if (Y < h - 1) st.push(p + w); }
+        g.putImageData(d, 0, 0); return cv; }); }
+    const L = 760, off = cam * 0.62; for (let j = Math.floor(off / L) - 1; j < Math.floor(off / L) + 3; j++) { const k = ((j % 2) + 2) % 2, im = clumps[k]; const x = Math.round(j * L + 250 + hash(j, 77) * 190 - off); if (x > P.W || x + im.width < 0) continue; c.drawImage(im, x, gy + 20 - im.height); }
+  }
   P.drawFront = function () { };
 
   // ───────── 선로 ─────────
@@ -725,7 +738,7 @@
     P.drawSparks(c); P.drawDust(c);
     const fogStage = sts.find(s => s.fogSide && s.X0 - 100 < cam + P.W && s.end > cam);
     const patches = SV.patches.map(q => ({ x: q.x - cam, y: BY + q.y, rx: q.rx, ry: q.ry }));
-    if (fogStage && fogStage.groups[fogStage.fogSide]) { const g = fogStage.groups[fogStage.fogSide]; patches.push({ x: (g.left + g.right) / 2 - cam, y: BY + g.y - 18, rx: (g.right - g.left) / 2 + 12, ry: 26 }); }
+    if (fogStage && fogStage.groups[fogStage.fogSide]) { const g = fogStage.groups[fogStage.fogSide]; patches.push({ x: (g.left + g.right) / 2 - cam, y: BY + g.y - 18, rx: (g.right - g.left) / 2 + 12, ry: 24 }); }
     P.drawFog(c, SV.fog, patches);
     if (fogStage && fogStage.groups[fogStage.fogSide] && SV.fog < 0.5) drawGroup(c, fogStage.groups[fogStage.fogSide], fogStage === pvSt && pvSide === fogStage.fogSide);
   };

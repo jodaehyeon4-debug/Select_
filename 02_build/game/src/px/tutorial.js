@@ -295,7 +295,7 @@
     lay.draw(c, pics);
   };
   // 판은 대화·선택지 창(kit)보다 먼저 그림 → 아래 단추가 판 위에 보임
-  { const dk = P.drawKit; P.drawKit = function (c) { if (TUT.on) TUT.draw(c); dk(c); }; }
+  { const dk = P.drawKit, paper = P.onPaper(c => TUT.draw(c)); P.drawKit = function (c) { if (TUT.on) paper(c); dk(c); }; }
   /** 판 배치: 글자 단·그림 배율을 큰 것부터 줄여 가며 맞는 첫 배치. 반환 {fits, tk, m, draw} */
   function plan(c, A) {
     const { L, x, y, w, h, tiers, caps, n, X, inMode, u, t } = A; const ns = caps.length;
@@ -338,7 +338,8 @@
         const extra = Math.max(0, Math.floor((h - total) / 3)); // 남는 높이는 칸 사이에 나눔
         yy += Math.min(extra, 24 * u);
         panels.forEach((p, i) => {
-          const py = yy + p.y; P.rect(cc, p.x, py, p.w, p.h, C.n3); P.rect(cc, p.x + u, py + u, p.w - 2 * u, p.h - 2 * u, C.n2);
+          const py = yy + p.y; P.rect(cc, p.x, py, p.w, p.h, C.n2); P.rect(cc, p.x + u, py + u, p.w - 2 * u, p.h - 2 * u, C.navy);
+          P.raw(cc, p.x + 2 * u, py + 2 * u, L ? p.w - 4 * u : p.picX + PW * m, L ? p.picY + PH * m : p.h - 4 * u, '#2A3350'); // 그림 자리 = 칠판색 바탕(밤 그림 색이 살게)
           const g = pcv(i); g.g.clearRect(0, 0, PW, PH); try { (PICS[pics[i]] || (() => { }))(g.g); } catch (e) { /* 그림 하나가 실패해도 판은 그대로 */ }
           cc.drawImage(g.cv, 0, 0, PW, PH, p.x + p.picX, py + p.picY, PW * m, PH * m);
           const bl = String(i + 1), bw = P.measure(bl, true) * tk + 6 * u, bh = 12 * tk + 2 * u; P.rr(cc, p.x + 2 * u, py + 2 * u, bw, bh, C.n2, u); P.rect(cc, p.x + 3 * u, py + 3 * u, bw - 2 * u, bh - 2 * u, C.l2); P.text(cc, bl, p.x + 5 * u, py + 3 * u, tk, C.n2, true);
@@ -346,14 +347,15 @@
         });
         yy += panelsH + gap * 2 + Math.min(extra, 24 * u);
         // 시간 표시
-        const tx = x, ty = yy, tH = L ? Math.max(timeH, inH) : timeH; P.rect(cc, tx, ty, colW, tH, C.n3); P.rect(cc, tx + u, ty + u, colW - 2 * u, tH - 2 * u, C.n2);
+        const tx = x, ty = yy, tH = L ? Math.max(timeH, inH) : timeH; P.rect(cc, tx, ty, colW, tH, C.n2); P.rect(cc, tx + u, ty + u, colW - 2 * u, tH - 2 * u, C.navy);
         const g2 = clockCv(); g2.g.clearRect(0, 0, CW, CH); try { drawClock(g2.g, n); } catch (e) { /* 무시 */ }
+        P.raw(cc, tx + 2 * u, ty + 2 * u, ppad + cw, tH - 4 * u, '#2A3350');
         cc.drawImage(g2.cv, 0, 0, CW, CH, tx + ppad, ty + Math.floor((tH - chh) / 2), cw, chh);
         const t0 = ty + Math.floor((tH - tLines.length * lh) / 2); const nT = wrapB(X.time[n], Math.floor((colW - cw - gap) / tk)).length;
         tLines.forEach((ln, j) => P.text(cc, ln, tx + ppad + cw + gap, t0 + j * lh, tk, j < nT ? C.cream : C.l4));
         // 입력 방식
         const ix2 = L ? x + colW + gap : x, iy2 = L ? yy : yy + timeH + gap; const ih2 = L ? Math.max(timeH, inH) : inH;
-        P.rect(cc, ix2, iy2, colW, ih2, C.n3); P.rect(cc, ix2 + u, iy2 + u, colW - 2 * u, ih2 - 2 * u, C.n2);
+        P.rect(cc, ix2, iy2, colW, ih2, C.n2); P.rect(cc, ix2 + u, iy2 + u, colW - 2 * u, ih2 - 2 * u, C.navy);
         inputPic(cc, inMode, ix2 + ppad, iy2 + Math.floor((ih2 - ip.h) / 2), tk, false);
         const i0 = iy2 + Math.floor((ih2 - iLines.length * lh) / 2); const nI = wrapB(inTxt, Math.floor((colW - ip.w - gap) / tk), true).length;
         iLines.forEach((ln, j) => P.text(cc, ln, ix2 + ppad + ip.w + gap, i0 + j * lh, tk, j < nI ? C.l3 : C.cream, j < nI));

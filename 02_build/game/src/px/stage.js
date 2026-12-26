@@ -116,8 +116,8 @@
   };
   P.iconField = function (c, name, x, y, col) { const fake = { fillStyle: '', fillRect: (a, b, w, h) => px(c, a, b, w, h, col) }; P.icon(fake, name, x, y, 1, col); };
   P.glow = function (c, x, y, r, col, str) { // 등불 빛 웅덩이(디더 원)
-    c.fillStyle = col;
-    for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) { const d = Math.sqrt(xx * xx + yy * yy) / r; if (d <= 1 && P.bay(x + xx, y + yy) < (1 - d) * 16 * (str || 0.5)) c.fillRect(x + xx, y + yy, 1, 1); }
+    c.save(); c.fillStyle = col; const k = (str || 0.5), A = c.globalAlpha; // 네 단으로 겹쳐 가운데가 밝음(점무늬 없음)
+    for (let i = 0; i < 4; i++) { const R = r * (1 - i * 0.23); c.globalAlpha = A * Math.min(1, k * (0.14 + i * 0.07)); for (let yy = -Math.floor(R); yy <= R; yy++) { const w = Math.floor(Math.sqrt(R * R - yy * yy)); c.fillRect(x - w, y + yy, 2 * w + 1, 1); } } c.restore();
   };
   P.dust = [];
   P.puff = (x, y) => { for (let i = 0; i < 4; i++) P.dust.push({ x: x + (i - 1.5) * 5, y: y + (i % 2) * 2, t0: P.now + i * 40 }); };
@@ -129,7 +129,7 @@
   };
   P.drawDust = function (c) {
     P.dust = P.dust.filter(d => P.now - d.t0 < 400);
-    P.dust.forEach(d => { const k = Math.floor((P.now - d.t0) / 100); if (k < 0) return; const r = 1 + k; const col = k < 2 ? C.p2 : C.p1; for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r + 1 && (k < 3 || P.bay(xx, yy) < 8)) px(c, d.x + xx, d.y + yy - k, 1, 1, col); });
+    P.dust.forEach(d => { const k = Math.floor((P.now - d.t0) / 100); if (k < 0) return; const r = 1 + k; const col = FOGC()[k < 2 ? 2 : 1]; for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r + 1 && (k < 3 || P.bay(xx, yy) < 8)) px(c, d.x + xx, d.y + yy - k, 1, 1, col); });
   };
   /** 레버(그림 + 기울임은 줄 밀기). tilt -1/0/1 */
   P.lever = function (c, x, y, tilt, glow) {
@@ -163,13 +163,23 @@
 
   // ───────── 안개(4.5): 디더 덩어리, 팔레트 색만 ─────────
   let fogc = null, fogd = null, fogBuf = null;
+  const FOGC = () => P.sideTheme ? ['#6F7690', '#9AA1B8', '#C6CBDA'] : ['#A99C86', '#CDBFA3', '#ECE1C8']; // 낮 = 흙먼지·햇빛 받은 김, 밤 = 찬 안개
+  /** 뭉게뭉게 이는 먼지·안개 덩이: 둥근 송이를 여러 개 겹치고, 송이마다 왼쪽 위가 밝고 오른쪽 아래가 어둡게(3단). 송이는 천천히 부풂 */
+  function billow(c, p) { // 먼지구름: 땅에 깔린 둥근 뭉치 여럿을 세 톤으로 겹쳐 찍음(가운데가 높고 양옆은 잘게 흩어짐)
+    if (p.rx < 3 || p.ry < 3) return; const cols = FOGC(), shade = P.sideTheme ? '#4C5270' : '#8E7E6A'; const t = P.reduced ? 0 : P.now / 1000; const base = Math.round(p.y + p.ry * 0.9); const L = [];
+    const n = Math.max(5, Math.round(p.rx / 5));
+    for (let i = 0; i < n; i++) { const q = (i + 0.5) / n * 2 - 1, r = Math.max(3, p.ry * (0.42 - 0.24 * q * q + 0.1 * (hash(i, 3) - 0.5))); const top = (1 - q * q * q * q) * p.ry * (0.95 + 0.35 * hash(i, 7)); L.push([p.x + q * p.rx * 0.95, base - r * 0.6 - top + Math.sin(t * 1.3 + i * 1.9) * 1.2, r]); L.push([p.x + q * p.rx * 0.9 + 3, base - r * 0.7 - top * 0.35, r * 1.05]); L.push([p.x + q * p.rx * 0.86 - 2, base - r * 0.7 - top * 0.7, r * 1.02]); }
+    for (let i = 0; i < n; i++) { const q = (i + 0.5) / n * 2 - 1; L.push([p.x + q * p.rx * 1.12, base - 2, Math.max(3, p.ry * 0.2 * (1 + 0.5 * hash(i, 11)))]); }
+    [[shade, 0, 1], [cols[0], -1, 0.92], [cols[1], -2, 0.8], [cols[2] || cols[1], -3, 0.5]].forEach(([col, dy, k], q) => { c.fillStyle = col; L.forEach(([bx, by, r], li) => { if (q === 3 && (li * 7) % 5 > 2) return; const R = r * k, ox = q > 1 ? -r * 0.16 * (q - 1) : 0, oy = dy - (q > 1 ? r * 0.12 * (q - 1) : 0); for (let y = -Math.floor(R); y <= R; y++) { const Y = Math.round(by + oy) + y; if (Y > base) break; const w = Math.round(Math.sqrt(R * R - y * y)); c.fillRect(Math.round(bx + ox) - w, Y, 2 * w + 1, 1); } }); });
+    for (let i = 0; i < 7; i++) { const s = P.reduced ? 0.4 : (t / 1.9 + hash(i, 9)) % 1, sd = i % 2 ? 1 : -1; const x = p.x + sd * p.rx * (0.95 + 0.5 * s), y = base - 3 - p.ry * (0.15 + 0.5 * hash(i, 5)) * (0.4 + s), r = Math.round((1 - s) * 3); if (r > 0) { px(c, Math.round(x) - r, Math.round(y) - r + 1, 2 * r + 1, 2 * r - 1, cols[1]); px(c, Math.round(x) - r + 1, Math.round(y) - r, 2 * r - 1, 2 * r + 1, cols[1]); } } // 옆으로 흩어지는 작은 뭉치
+  }
   P.drawFog = function (c, k, patches) {
-    patches = patches || [];
-    if (k <= 0 && !patches.length) return;
+    (patches || []).forEach(p => billow(c, p)); patches = [];
+    if (k <= 0) return;
     const W = P.W, H = P.H;
     if (!fogc || fogc.width !== W || fogc.height !== H) { fogc = document.createElement('canvas'); fogc.width = W; fogc.height = H; fogd = fogc.getContext('2d').createImageData(W, H); fogBuf = new Uint32Array(fogd.data.buffer); }
     fogBuf.fill(0);
-    const cols = [hex(C.p0), hex(C.p1), hex(C.p2)]; const tt = P.reduced ? 0 : P.now / 1000;
+    const cols = FOGC().map(hex); const tt = P.reduced ? 0 : P.now / 1000;
     const half = Math.min(W, H) / 2;
     // 덮을 영역: 화면 전체 안개가 없으면 덩어리 둘레 네모만 계산
     let rx0 = 0, ry0 = 0, rx1 = W, ry1 = H;

@@ -10,7 +10,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
   const ease = k => k * k * (3 - 2 * k);
   const R = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-  const DITH = (g, x, y, w, h, c, d) => { x = Math.round(x); y = Math.round(y); g.fillStyle = c; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (bay(x + i, y + j) < (typeof d === 'function' ? d(x + i, y + j) : d)) g.fillRect(x + i, y + j, 1, 1); };
+  const DITH = (g, x, y, w, h, c, d) => { x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); g.save(); const A = g.globalAlpha; g.fillStyle = c; if (typeof d !== 'function') { g.globalAlpha = A * Math.max(0, Math.min(1, d)); g.fillRect(x, y, w, h); } else for (let j = 0; j < h; j++) { let i0 = 0, p = -1; for (let i = 0; i <= w; i++) { const q = i < w ? Math.max(0, Math.min(12, Math.round(d(x + i, y + j) * 12 + ((i ^ j) & 1) * 0.3 - 0.15))) : -2; if (q !== p) { if (p > 0) { g.globalAlpha = A * p / 12; g.fillRect(x + i0, y + j, i - i0, 1); } i0 = i; p = q; } } } g.restore(); }; // 2026-12-26: 점무늬 대신 열두 단 투명도
   const LINE = (g, x0, y0, x1, y1, c, w) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) | 0; g.fillStyle = c; for (let i = 0; i <= n; i++) { const k = n ? i / n : 0; g.fillRect(Math.round(x0 + (x1 - x0) * k), Math.round(y0 + (y1 - y0) * k), w || 1, w || 1); } };
   const RND = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -49,7 +49,7 @@
   }
   const nail = (g, x, y, w, h) => { R(g, x, y, w, h, '#F9D9CC'); R(g, x, y, w, 1, '#FFF1E6'); };
   // 바닥에 비치는 그림자(디더)
-  const shadow = (g, x, y, rx, ry, a, col) => { g.fillStyle = col || '#140F1C'; for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) if (i * i / rx / rx + j * j / ry / ry <= 1 && bay(x + i, y + j) < (a || 0.5)) g.fillRect(x + i, y + j, 1, 1); };
+  const shadow = (g, x, y, rx, ry, a, col) => { g.save(); g.fillStyle = col || '#140F1C'; g.globalAlpha *= (a || 0.5); for (let j = -Math.round(ry); j <= ry; j++) { const q = Math.floor(rx * Math.sqrt(Math.max(0, 1 - j * j / ry / ry))); g.fillRect(Math.round(x) - q, Math.round(y) + j, 2 * q + 1, 1); } g.restore(); };
 
   // ───────── 손 네 가지(각각 한 번만 그림) ─────────
   // 연필·펜을 쥔 손: (tip) 이 촉 끝. tool = 'pencil' | 'red' | 'marker' | 'eraser'

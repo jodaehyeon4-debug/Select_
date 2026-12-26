@@ -6,6 +6,7 @@ import os, sys, json, random, math
 sys.path.insert(0, os.path.dirname(__file__))
 from dirpx import Canvas
 from draw_dir_bg import grad, wood_floor, ring, disc, brick, bay, item, IN, EX, SKY, H, FLOOR, OUT
+from draw_dir_bg3 import cls_room, st_main  # 교실·하굣길 거리(2026-12-26 새 그림)
 from PIL import Image
 
 
@@ -82,40 +83,6 @@ def chair(cv, x, dim=False):
     cv.vline(x + 1, 138, FLOOR - 1, C['mt0']); cv.vline(x + 8, 138, FLOOR - 1, C['mt0'])
 
 
-def cls_room():
-    W = 448; cv = Canvas(W, H)
-    # 벽(노을이 비친 크림색) — 창은 뚫어 둠(하늘 겹이 보임)
-    grad(cv, 0, 0, W, 120, [C['w1'], C['w2'], C['w3'], C['w2']])
-    cv.rect(0, 0, W, 10, C['w0']); cv.hline(0, W - 1, 10, C['fr0'])
-    for (wx0, wx1) in [(76, 144), (260, 328)]:
-        cv.rect(wx0 - 3, 37, wx1 - wx0 + 6, 70, C['fr'])
-        for y in range(40, 104):
-            for x in range(wx0, wx1): cv.px.pop((x, y), None)
-        for x in (wx0 + (wx1 - wx0) // 2,): cv.rect(x - 1, 40, 3, 64, C['fr'])
-        cv.rect(wx0, 70, wx1 - wx0, 2, C['fr'])
-        cv.rect(wx0 - 5, 104, wx1 - wx0 + 10, 4, C['fr0']); cv.hline(wx0 - 5, wx1 + 4, 104, C['fr'])  # 창턱
-        for k in range(3): cv.put(wx0 + 6 + k * 14, 106, C['p3'])                                  # 작은 화분
-    # 게시판(코르크) + 학습지·그림
-    cv.rect(160, 46, 84, 46, C['wd1']); cv.rect(162, 48, 80, 42, C['ck1'])
-    rnd = random.Random(5)
-    for (px, py, pw, ph, col) in [(166, 52, 14, 18, C['fr']), (184, 50, 16, 12, C['p2']), (204, 54, 12, 16, C['p3']), (220, 50, 18, 14, C['fr']), (170, 74, 20, 12, C['p4']), (196, 72, 14, 14, C['p1']), (216, 70, 20, 16, C['fr'])]:
-        cv.rect(px, py, pw, ph, col); cv.put(px + pw // 2, py, C['p2'] if col != C['p2'] else C['ch'])
-        for ly in range(py + 3, py + ph - 2, 3): cv.hline(px + 2, px + pw - 3, ly, C['fr0'] if col == C['fr'] else C['w0'])
-    cv.rect(342, 46, 30, 22, C['fr']); cv.rect(344, 48, 26, 18, C['p3'])  # 반 목표 판
-    for ly in range(51, 64, 4): cv.hline(347, 366, ly, C['fr'])
-    # 굽도리 판자(나무) + 바닥 마루
-    cv.rect(0, 120, W, 30, C['wd1']); cv.hline(0, W - 1, 120, C['wd2'])
-    for x in range(0, W, 16): cv.vline(x, 121, FLOOR - 1, C['wd0'])
-    wood_floor(cv, 0, W, ['#4A2E28', '#7A4E3A', '#93603F', '#B47A50'], seed=8)
-    # 문틀 자리(문 54칸 = 소품 prop_cls_door 28×56)
-    for dx in (30, 386): cv.rect(dx, 92, 32, 58, C['wd0']); cv.rect(dx + 2, 94, 28, 56, C['out'])
-    # 뒤쪽 줄 책상·의자(어둡게, 깊이감)
-    for x in (66, 110, 300, 344): desk(cv, x, 132, 30, front=False, dim=True); chair(cv, x + 32, dim=True)
-    # 우리 모둠 책상(가운데): 윗면 y 127 = 바닥 위 23칸
-    desk(cv, 186, 127, 84)
-    return cv
-
-
 def cls_fg():
     W = 600; cv = Canvas(W, H); c0, c1 = '#1E1A2E', '#2E2447'
     for x0 in (20, 330, 520):  # 앞쪽 책상 모서리 실루엣(아래 가장자리만)
@@ -139,47 +106,6 @@ def st_far():
     cv.rect(60, 34, 16, 60, '#3E2E58'); cv.rect(56, 30, 24, 6, '#2F2447'); disc(cv, 68, 44, 4, '#C98A6A'); cv.put(68, 43, '#2F2447')
     for (x0, x1, y0, sag) in [(0, 280, 58, 12), (280, 560, 60, 14)]:
         for xx in range(x0, x1): t = (xx - x0) / (x1 - x0); cv.put(xx, int(y0 + sag * 4 * t * (1 - t)), '#2F2447')
-    return cv
-
-
-def st_main():
-    W = 640; cv = Canvas(W, H); E = EX
-    # 인도: 보도블록 선이 또렷하게(주인공이 이 선만 밟음)
-    cv.rect(0, FLOOR, W, 26, E['gr3']); cv.hline(0, W - 1, FLOOR, E['gr4'])
-    for y in (FLOOR + 8, FLOOR + 17): cv.hline(0, W - 1, y, E['gr0'])
-    for x in range(0, W, 12):
-        cv.vline(x, FLOOR + 1, FLOOR + 7, E['gr0']); cv.vline(x + 6, FLOOR + 9, FLOOR + 16, E['gr0']); cv.vline(x + 3, FLOOR + 18, FLOOR + 25, E['gr0'])
-    for x in range(0, W, 24): cv.rect(x + 2, FLOOR + 2, 3, 2, E['gr4'])  # 반짝이는 블록 모서리
-    cv.rect(0, FLOOR + 26, W, 3, E['cw3']); cv.rect(0, FLOOR + 29, W, H - FLOOR - 29, '#3A2E48')  # 연석 + 차도
-    for x in range(10, W, 40): cv.rect(x, H - 6, 18, 2, '#C9A07E')
-    # 건물들: 문구점 → 셔터 내린 가게 → 담 → 가로등 → 좁은 골목 입구 → 모퉁이 집
-    def bldg(x, w, top, col, trim):
-        cv.rect(x, top, w, FLOOR - top, col); cv.hline(x, x + w - 1, top, trim); cv.rect(x, top + 1, w, 2, E['cw1'])
-    bldg(0, 150, 60, E['cw2'], E['cw4'])
-    cv.rect(10, 74, 130, 14, E['wd0']); cv.rect(12, 76, 126, 10, '#E8B85A')               # 문구점 간판(글자 대신 그림 조각)
-    for i, col in enumerate(['#B84A4A', '#4E6A8A', '#7FA67A', '#FFF6E5', '#E9A0A0']): cv.rect(22 + i * 22, 78, 12, 6, col)
-    cv.rect(14, 96, 70, 40, E['gl0']); cv.rect(16, 98, 66, 36, E['gl1'])                  # 진열창
-    for i in range(6): cv.rect(20 + i * 10, 120 - (i % 3) * 4, 7, 14 + (i % 3) * 4, ['#E8B85A', '#B84A4A', '#9FD0F0', '#7FA67A', '#E9A0A0', '#FFF6E5'][i])
-    cv.rect(96, 96, 26, 54, E['wd1']); cv.rect(98, 98, 22, 52, E['gl0']); cv.put(116, 124, E['gold'])    # 문 54칸
-    cv.rect(126, 128, 20, 22, '#E8B85A'); cv.rect(128, 130, 16, 4, '#B84A4A')              # 바깥 뽑기 기계
-    bldg(150, 120, 70, E['cw1'], E['cw3'])
-    cv.rect(162, 92, 96, 58, E['met0'])
-    for y in range(94, FLOOR, 3): cv.hline(162, 257, y, E['met'])                          # 셔터
-    cv.rect(170, 80, 80, 10, E['cw0'])
-    brick(cv, 270, 104, 120, FLOOR - 104); cv.hline(270, 389, 104, E['br2']); cv.rect(270, 101, 120, 3, E['cw2'])
-    for px in (284, 330, 360): cv.rect(px, FLOOR - 8, 9, 8, E['br0']); [cv.put(px + i, FLOOR - 10 - (i % 3), E['pl1']) for i in range(9)]
-    bldg(390, 140, 50, E['cw2'], E['cw4'])
-    cv.rect(404, 70, 30, 22, E['out']); cv.rect(405, 71, 28, 20, E['gl1']); cv.rect(407, 73, 8, 8, E['in1'])
-    cv.rect(450, 96, 26, 54, E['wd0']); cv.rect(452, 98, 22, 52, E['wd1'])                 # 대문 54칸
-    cv.rect(486, 100, 34, 30, E['gl0']); cv.rect(488, 102, 30, 26, E['gl1'])
-    # 가로등(x 528)
-    cv.rect(526, 40, 4, FLOOR - 40, E['met0']); cv.vline(527, 40, FLOOR - 1, E['met']); cv.rect(522, 40, 12, 4, E['met0']); cv.rect(524, 44, 8, 2, E['in3'])
-    cv.rect(536, 84, 10, 2, E['met0'])  # 매단 간판 팔
-    # 좁은 골목 입구(어둑한 틈 + 멀리 따뜻한 불빛 한 점)
-    cv.rect(548, 40, 40, FLOOR - 40, '#2E2447'); grad(cv, 552, 60, 32, 90, ['#2E2447', '#3E2E58', '#4E3A66'])
-    cv.rect(564, 118, 6, 8, E['in2']); cv.put(566, 116, E['in3'])
-    for y in range(126, FLOOR): cv.hline(552 + (FLOOR - y) // 6, 583 - (FLOOR - y) // 6, y, E['gr1'])
-    bldg(588, 52, 56, E['cw1'], E['cw3']); cv.rect(598, 74, 18, 16, E['gl0']); cv.rect(600, 76, 5, 5, E['in1'])
     return cv
 
 

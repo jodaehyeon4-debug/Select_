@@ -3,7 +3,7 @@
   "w": 400,
   "h": 192,
   "par": 0.12,
-  "colors": 10
+  "colors": 34
  },
  "bg_ex_far": {
   "w": 560,
@@ -15,7 +15,7 @@
   "w": 640,
   "h": 192,
   "par": 1.0,
-  "colors": 44
+  "colors": 58
  },
  "bg_ex_fg": {
   "w": 760,
@@ -27,7 +27,7 @@
   "w": 448,
   "h": 192,
   "par": 1.0,
-  "colors": 27
+  "colors": 49
  },
  "bg_in_fg": {
   "w": 600,
@@ -39,13 +39,13 @@
   "w": 470,
   "h": 192,
   "par": 0.15,
-  "colors": 13
+  "colors": 30
  },
  "bg_cls_room": {
   "w": 448,
   "h": 192,
   "par": 1,
-  "colors": 26
+  "colors": 195
  },
  "bg_cls_fg": {
   "w": 600,
@@ -57,7 +57,7 @@
   "w": 470,
   "h": 192,
   "par": 0.15,
-  "colors": 12
+  "colors": 19
  },
  "bg_st_far": {
   "w": 560,
@@ -69,13 +69,13 @@
   "w": 640,
   "h": 192,
   "par": 1,
-  "colors": 35
+  "colors": 292
  },
  "bg_kit_wall": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 25
+  "colors": 41
  },
  "bg_kit_fg": {
   "w": 520,
@@ -87,7 +87,7 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 43
+  "colors": 59
  },
  "bg_bed_fg": {
   "w": 520,
@@ -99,7 +99,7 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 39
+  "colors": 54
  },
  "bg_room_night_fg": {
   "w": 520,
@@ -111,7 +111,7 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 39
+  "colors": 45
  },
  "bg_cut1_crt": {
   "w": 384,
@@ -123,13 +123,13 @@
   "w": 400,
   "h": 192,
   "par": 1,
-  "colors": 4
+  "colors": 10
  },
  "bg_ms_sky": {
   "w": 420,
   "h": 192,
   "par": 0.12,
-  "colors": 13
+  "colors": 28
  },
  "bg_ms_far": {
   "w": 560,
@@ -141,7 +141,7 @@
   "w": 560,
   "h": 192,
   "par": 1,
-  "colors": 33
+  "colors": 44
  },
  "bg_ms_fg": {
   "w": 760,
@@ -153,7 +153,7 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 24
+  "colors": 40
  },
  "bg_cut2_floor": {
   "w": 384,
@@ -171,37 +171,37 @@
   "w": 448,
   "h": 192,
   "par": 1,
-  "colors": 24
+  "colors": 111
  },
  "bg_studio_kitchen": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 20
+  "colors": 37
  },
  "bg_studio_room": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 20
+  "colors": 36
  },
  "bg_cut3_scale": {
   "w": 448,
   "h": 192,
   "par": 1,
-  "colors": 8
+  "colors": 14
  },
  "bg_snow_far": {
   "w": 512,
   "h": 192,
   "par": 0.2,
-  "colors": 11
+  "colors": 22
  },
  "bg_snow_mid": {
   "w": 192,
   "h": 192,
   "par": 1,
-  "colors": 7
+  "colors": 10
  },
  "bg_snow_fg": {
   "w": 240,
@@ -213,19 +213,19 @@
   "w": 400,
   "h": 192,
   "par": 1,
-  "colors": 22
+  "colors": 50
  },
  "bg_cut4_desk": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 18
+  "colors": 24
  },
  "bg_st4_sky": {
   "w": 420,
   "h": 192,
   "par": 0.2,
-  "colors": 7
+  "colors": 16
  },
  "bg_st4_main": {
   "w": 560,
@@ -237,55 +237,49 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 19
+  "colors": 31
  },
  "bg_cut4_desk_a": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 19
+  "colors": 25
  },
  "bg_pantry_door": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 33
+  "colors": 45
  },
- "bg_sj_sky": {
-  "w": 420,
-  "h": 192,
-  "par": 0.2,
-  "colors": 9
- },
- "bg_sj_main": {
-  "w": 560,
-  "h": 192,
-  "par": 1,
-  "colors": 18
- },
- "bg_jr_sky": {
-  "w": 420,
-  "h": 192,
-  "par": 0.2,
-  "colors": 9
- },
- "bg_jr_main": {
-  "w": 560,
-  "h": 192,
-  "par": 1,
-  "colors": 21
- },
- "bg_pantry": {
+ "bg_cut1_room_a": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 25
+  "colors": 36
+ },
+ "bg_cut2_floor_a": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 36
+ },
+ "bg_cut2_hall_a": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 10
+ },
+ "bg_cut3_scale_a": {
+  "w": 448,
+  "h": 192,
+  "par": 1,
+  "colors": 16
  },
  "bg_room_morning_wall": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 44
+  "colors": 67
  },
  "bg_room_morning_fg": {
   "w": 520,
@@ -297,25 +291,25 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 45
+  "colors": 60
  },
  "bg_studio_morning": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 25
+  "colors": 49
  },
  "bg_thaw_far": {
   "w": 512,
   "h": 192,
   "par": 0.2,
-  "colors": 11
+  "colors": 23
  },
  "bg_thaw_mid": {
   "w": 192,
   "h": 192,
   "par": 1,
-  "colors": 9
+  "colors": 12
  },
  "bg_thaw_fg": {
   "w": 240,
@@ -327,13 +321,13 @@
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 18
+  "colors": 24
  },
  "bg_genkan": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 27
+  "colors": 35
  },
  "bg_paper_top": {
   "w": 400,
@@ -347,40 +341,46 @@
   "par": 1,
   "colors": 19
  },
- "bg_cut1_room_a": {
-  "w": 384,
+ "bg_sj_sky": {
+  "w": 420,
   "h": 192,
-  "par": 1,
-  "colors": 30
+  "par": 0.2,
+  "colors": 21
  },
- "bg_cut2_floor_a": {
-  "w": 384,
+ "bg_sj_main": {
+  "w": 560,
   "h": 192,
   "par": 1,
-  "colors": 6
+  "colors": 18
  },
- "bg_cut2_hall_a": {
-  "w": 384,
+ "bg_jr_sky": {
+  "w": 420,
   "h": 192,
-  "par": 1,
-  "colors": 10
+  "par": 0.2,
+  "colors": 20
  },
- "bg_cut3_scale_a": {
-  "w": 448,
+ "bg_jr_main": {
+  "w": 560,
   "h": 192,
   "par": 1,
-  "colors": 10
+  "colors": 21
  },
  "bg_room_jaemin": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 34
+  "colors": 49
  },
  "bg_room_seoyun": {
   "w": 384,
   "h": 192,
   "par": 1,
-  "colors": 31
+  "colors": 46
+ },
+ "bg_pantry": {
+  "w": 384,
+  "h": 192,
+  "par": 1,
+  "colors": 32
  }
 }
