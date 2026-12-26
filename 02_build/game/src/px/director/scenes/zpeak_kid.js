@@ -188,12 +188,12 @@
     hush(900),
     { actor: { id: 'mom', anim: 'stand', face: -1 }, emote: { who: 'mom', icon: 'dots', ms: 1400 }, tint: { col: '#3A3150', a: 0.3, ms: 500 }, cam: { zoom: { lv: 2, at: 'mom', port: 1 } } },
     N('방문이 쾅 닫히며 벽의 달력이 흔들려요.'),
-    N('문 너머 부엌에 무거운 정적이 내려앉아요.'),
+    N('문 너머 부엌이 갑자기 조용해져요.'),
     // 체험: 닫힌 방문 손잡이를 다시 잡아 보기 — 엄마의 한숨, 끝내 못 엶
     { mark: 'k2.knob' }, ins('knob', { k: 0 }),
     holdIns('길게 눌러 손잡이 다시 잡기', 1800, { x: 220, y: 110 }, (k, S, api) => { if (k > 0.6 && !S.k2s) { S.k2s = 1; api.sfx('sigh'); setTimeout(() => api.sfx('chair'), 600); } }),
     { call: S => { S.insDrop = true; S.insDropT = P.now; }, wait: 900 }, insOff(),
-    N('문틈 너머로 엄마의 긴 한숨 소리가 들려요.'),
+    N('잠시 뒤 엄마의 긴 한숨 소리가 들려요.'),
     Th('(내가 왜 문을 세게 닫았을까…)'),
   ], (def) => { const e = def.beats.find(b => b.end); if (e) e.trans = { type: 'fade', out: true, ms: 900 }; });
 
@@ -333,7 +333,7 @@
     smp('water_spill', 0.6), { cam: { shake: { amp: 1, ms: 200 } } }, insK(2400, 0.5, 1), { wait: 400 }, insOff(),
     N('찌익 소리와 함께 수첩 종이에 구멍이 나요.'),
     N('엎어진 물통의 물이 전지 귀퉁이로 번져 가요.'),
-    N('주인공이 휴지로 꾹 누르지만 선이 더 흐려져요.', { actor: { id: 'hero', anim: 'brush_crumbs' } }),
+    N('주인공이 휴지로 꾹 누르지만 그림이 더 뭉개져요.', { actor: { id: 'hero', anim: 'brush_crumbs' } }),
     Th('(지우려고 할수록 더 망가지잖아…)', { actor: { id: 'hero', anim: 'sit_desk' }, emote: { who: 'hero', icon: 'cloud', ms: 2600 } }),
     { tint: { col: '#141626', a: 0.4, ms: 1200 }, wait: 600 },
   ]);
