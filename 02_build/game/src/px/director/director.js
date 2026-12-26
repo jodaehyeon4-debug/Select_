@@ -561,11 +561,11 @@
 
   // 겹 그리기: tile 이면 가로로 이어 붙여 반복(눈길 같은 끝없는 길)
   function drawLayer(c, l, cam, shx, oy) {
-    const f = fr(l.img); if (!f) return; let x = Math.round(-camEff() * l.par) + shx;
+    const art = D.paintBG && D.paintBG(l.img); const f = art ? [0, 0, art.width, art.height] : fr(l.img), src = art || IMG; if (!f) return; let x = Math.round(-camEff() * l.par) + shx;
     if (l.alpha != null && l.alpha < 1) { if (l.alpha <= 0) return; c.save(); c.globalAlpha = l.alpha; const a = l.alpha; l.alpha = 1; drawLayer(c, l, cam, shx, oy); l.alpha = a; c.restore(); return; } // cut.6: 겹 서서히 바꾸기(눈 → 녹은 눈)
-    if (!l.tile) { c.drawImage(IMG, f[0], f[1], f[2], f[3], x, oy + (l.y || 0), f[2], f[3]); return; }
+    if (!l.tile) { c.drawImage(src, f[0], f[1], f[2], f[3], x, oy + (l.y || 0), f[2], f[3]); return; }
     x = ((x % f[2]) + f[2]) % f[2] - f[2];
-    for (; x < P.W; x += f[2]) c.drawImage(IMG, f[0], f[1], f[2], f[3], x, oy + (l.y || 0), f[2], f[3]);
+    for (; x < P.W; x += f[2]) c.drawImage(src, f[0], f[1], f[2], f[3], x, oy + (l.y || 0), f[2], f[3]);
   }
   // 장면이 직접 그리는 연출(scene.fxBack / fxMid / fxTop)에 넘기는 도구
   let grayIMG = null;
@@ -693,7 +693,7 @@
     // 혼잣말 말풍선(머리 위) · 대화창
     S.bubbles.forEach(b => drawBubble(c, pr, b));
     if (S.phone && S.phone.on) drawPhone(c, v);
-    if (S.dlg) drawDlg(c, v);
+    if (S.dlg && !(S.dlg.closeT != null && (S.choice || S.hold || S.mash))) drawDlg(c, v); // 닫히는 대화창이 체험 안내·보기 단추 뒤에 비치지 않게
     P.hits = [];
     if (S.choice) drawChoice(c, v, pr, lb);
     if (S.hold) drawPrompt(c, pr, S.hold, 'hold');
@@ -983,6 +983,7 @@
   function sayBeat(o) {
     if (S.skip) return Promise.resolve();
     const text = nickify(typeof o === 'string' ? o : o.text); const who = o.who || 'hero';
+    if (!o.who && D.QUIET && D.QUIET.has(typeof o === 'string' ? o : o.text)) { a11y(text); return waitMs(700 + text.length * 30); } // 그림으로 이미 보이는 해설은 글 없이(scenes/zz_quiet.js)
     if ((o.think || o.mono) && S.ctx && S.ctx.seenThink) { if (S.ctx.seenThink.has(text)) return Promise.resolve(); S.ctx.seenThink.add(text); } // 본편 연결 훅(v5.3): 이어 재생한 장면끼리 같은 속마음이 두 번 뜨지 않게(어른판 a_commute → shop_enter)
     const chars = [...text.replace(/\n/g, '')]; if (P.logLine && !(o.auto && !o.think && !o.mono)) P.logLine(o.name || NAMES[who] || '', text, o.think || o.mono); // 지난 대사(book.js)
     if (o.mono || o.think || o.whisper) {
@@ -1173,8 +1174,11 @@
   const hitsBox = (bx, x, y, w, h) => bx.some(b => x < b.x1 && x + w > b.x0 && y < b.y1 && y + h > b.y0);
   function drawChoice(c, v, pr, lb) {
     const ch = S.choice, u = P.u, t = P.t, s = P.s, L = v.L; const age = P.now - ch.t0;
-    const n = ch.items.length; const bh = 12 * t + (2 * P.WB + 6) * u;
+    const n = ch.items.length;
     const bw = L ? Math.min(Math.round((v.dw - 16 * s - (ch.items.length - 1) * 6 * s) / ch.items.length), Math.max(Math.round(v.dw * 0.3), Math.max(...ch.items.map(it => P.measure(it.label, true) * t)) + (2 * P.WB + 18) * u)) : v.dw - 16 * s;
+    // 보기 글이 단추보다 길면 두 줄로 접음(셋·넷일 때 글자가 옆 단추로 넘치던 것)
+    const inW = bw - (2 * P.WB + 6) * u, lines = ch.items.map(it => P.measure(it.label, true) * t <= inW ? [it.label] : P.wrap(it.label, Math.floor(inW / t), true)); const rows = Math.max(...lines.map(l => l.length)), lh = P.LINE * t;
+    const bh = 12 * t + (rows - 1) * lh + (2 * P.WB + 6) * u;
     const gap = 6 * s; const totW = L ? n * bw + (n - 1) * gap : bw; const totH = L ? bh : n * bh + (n - 1) * 3 * s;
     const x0 = v.dx + Math.round((v.dw - totW) / 2);
     const pw = ch.prompt ? P.measure(ch.prompt, true) * t + 12 * u : 0, ph = ch.prompt ? 12 * t + 6 * u : 0;
@@ -1197,8 +1201,8 @@
     ch.items.forEach((it, i) => {
       const x = L ? x0 + i * (bw + gap) : x0, y = L ? y0 : y0 + i * (bh + 3 * s); const on = i === ch.sel;
       P.win(c, x, y, bw, bh, on ? 'cream' : 'dim');
-      const tw = P.measure(it.label, true) * t; P.text(c, it.label, x + Math.round((bw - tw) / 2), y + P.WB * u + 3 * u, t, on ? '#3A3150' : COL.sky, true); // 검수 v4: 고르지 않은 보기도 굵은 픽셀 글꼴(얇은 글꼴이 섞여 보이던 것)
-      if (on && Math.floor(P.now / 350) % 2 === 0) { const k = Math.max(1, Math.round(t * 0.7)); P.icon(c, 'right', x + (P.WB + 2) * u, y + Math.round(bh / 2) - 3 * k, k, '#A86B4C'); }
+      const ls = lines[i], ty = y + P.WB * u + 3 * u + Math.round((rows - ls.length) * lh / 2), tw = Math.max(...ls.map(l => P.measure(l, true))) * t; ls.forEach((l, j) => P.text(c, l, x + Math.round((bw - P.measure(l, true) * t) / 2), ty + j * lh, t, on ? '#3A3150' : COL.sky, true)); // 검수 v4: 고르지 않은 보기도 굵은 픽셀 글꼴(얇은 글꼴이 섞여 보이던 것)
+      if (on && bw - tw >= (2 * P.WB + 24) * u && Math.floor(P.now / 350) % 2 === 0) { const k = Math.max(1, Math.round(t * 0.7)); P.icon(c, 'right', x + (P.WB + 2) * u, y + Math.round(bh / 2) - 3 * k, k, '#A86B4C'); }
       P.hit(x, y, bw, bh, () => { if (S.choice !== ch) return; P.tap2(ch, i, j => { ch.sel = j; ch.keyMoved = false; SND.sfx('cursor'); }, j => pickChoice(j)); }, 'ch' + i); // 한 번 = 고르기, 같은 칸 한 번 더 = 정하기(15절)
       if (on) tagAt = [x, y];
     });
@@ -1213,6 +1217,7 @@
     const tw = P.measure(label, true) * t + kw; const w = tw + (2 * P.WB + 12) * u, h = 12 * t + (2 * P.WB + 12) * u;
     let tx = v.dx + v.dw / 2, ty = v.dy + v.dh * 0.5;
     if (o.at) { const wx = o.at.actor ? S.actors[o.at.actor].x : o.at.x, wy = o.at.actor ? headPos(S.actors[o.at.actor]).y : o.at.y; [tx, ty] = toDev(pr, wx, wy); }
+    if (S.ins) tx = v.dx + v.dw / 2; // 클로즈업이 떠 있을 때는 가운데(화살표도 없음)
     const x = Math.round(clamp(tx - w / 2, v.dx + 4 * u, v.dx + v.dw - w - 4 * u));
     const y = v.L ? Math.round(v.dy + v.dh - h - 4 * P.s) : Math.round(v.dy + v.dh + 8 * P.s);
     const pop = EASE.out(clamp((P.now - o.t0) / 200, 0, 1));
@@ -1226,7 +1231,7 @@
     if (kind === 'hold') { P.rect(c, ix, by, bw, bh, '#3A3150'); P.rect(c, ix, by, Math.round(bw * o.k), bh, COL.gold); }
     else { const n = o.n, pw = Math.floor((bw - (n - 1) * 2 * u) / n); for (let i = 0; i < n; i++) P.rect(c, ix + i * (pw + 2 * u), by, pw, bh, i < o.i ? COL.gold : '#3A3150'); }
     // 대상 위 화살표: 길게 = 눌린 채 내려앉음, 연타 = 톡톡 튐
-    if (keys) return; // 검수 v4: 연타는 키 안내가 대신함 — 머리 위 작은 주황 ▼(잡티처럼 보임)는 그리지 않음
+    if (keys || S.ins) return; // 검수 v4: 연타는 키 안내가 대신함 — 머리 위 작은 주황 ▼(잡티처럼 보임)는 그리지 않음
     const press = kind === 'hold' ? S.pressed : (o.hitT && P.now - o.hitT < 90);
     const k = Math.max(2, Math.round(P.s * 0.8)); const bob = press ? k : Math.round(Math.abs(Math.sin(P.now / 180)) * 2 * k);
     P.icon(c, 'tri', Math.round(tx - 3.5 * k), Math.round(ty - 8 * k - 6 * k + bob), k, Math.floor(P.now / 250) % 2 ? COL.gold : COL.l2);

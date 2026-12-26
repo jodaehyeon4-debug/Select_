@@ -28,7 +28,7 @@
       id: 'dir.ch2_open', next: 'game:ch2', start: 'sj',
       stages: { sj: {
         w: 560, floor: 150, ambient: 'wind', vignette: 0.22, bgColor: '#141A30', camX: 60, motes: { n: 10, col: '#C3CEDF', y0: 20, y1: 120 },
-        layers: [{ img: 'bg_sj_sky', par: 0.2 }, { img: 'bg_sj_main', par: 1 }],
+        layers: [{ img: 'bg_sj_sky', par: 0.2 }, { img: 'bg_sj_mid', par: 0.5 }, { img: 'bg_sj_main', par: 1 }],
         props: { car: { sheet: 'prop_handcar', x: 70, y: 117, z: 8, frame: 0 }, plate: { sheet: 'prop_btnplate', x: 300, y: 122, z: 7 } },
         lights: [{ x: 374, y: 119, r: 20, a: 0.26, col: '#F7C77E', clip: [362, 113, 387, 150], refl: { y: 150, h: 4, a: 0.35 } }, { x: 418, y: 119, r: 20, a: 0.26, col: '#F7C77E', clip: [406, 113, 431, 150], refl: { y: 150, h: 4, a: 0.35 } }],  // 검수 v4: 창 앞 아래로만 + 승강장 반사(광차 위 빈 광원 지움, 승강장 등은 꺼진 등)
       } },
@@ -111,7 +111,7 @@
       id: 'dir.ch3_open', next: 'game:ch3', start: 'jr', fxBack: D.JR_REFL,
       stages: { jr: {
         w: 560, floor: 150, ambient: 'wind', vignette: 0.2, bgColor: '#0A1E24', camX: 0, motes: { n: 12, col: '#BFE3E0', y0: 20, y1: 140 },
-        layers: [{ img: 'bg_jr_sky', par: 0.2 }, { img: 'bg_jr_main', par: 1 }],
+        layers: [{ img: 'bg_jr_sky', par: 0.2 }, { img: 'bg_jr_mid', par: 0.5 }, { img: 'bg_jr_main', par: 1 }],
         props: { car: { sheet: 'prop_handcar', x: -6, y: 117, z: 8, frame: 0 } },
         lights: [{ x: 300, y: 40, r: 40, a: 0.16, col: '#BFE3E0' }, { x: 270, y: 134, r: 14, a: 0.3, col: '#E8B85A', pulse: true }, { x: 418, y: 116, r: 20, a: 0.25, col: '#F7C77E' }],
         beams: [{ x0: 288, x1: 312, x0b: 284, x1b: 316, y0: 60, y1: 190, a: 0.08, dust: 6 }],
@@ -193,7 +193,7 @@
       id: 'dir.ch4_open', next: 'game:ch4', start: 'st4', fxBack: fireflies,
       stages: { st4: {
         w: 560, floor: 150, ambient: 'wind', vignette: 0.3, bgColor: '#0E1222', camX: 80,
-        layers: [{ img: 'bg_st4_sky', par: 0.2 }, { img: 'bg_st4_main', par: 1 }],
+        layers: [{ img: 'bg_st4_sky', par: 0.2 }, { img: 'bg_st4_mid', par: 0.5 }, { img: 'bg_st4_main', par: 1 }],
         scale: { '역 문(54 = 어른×1.5)': [96, 150, 54, 1] },
         props: { car: { sheet: 'prop_handcar', x: 100, y: 117, z: 8, frame: 0 }, sig: { sheet: 'prop_signal3', x: 440, y: 107, z: 6, frame: 0 } },
         lights: [{ x: 160, y: 120, r: 16, a: 0.3, col: '#FBE3A6', pulse: true }, { x: 246, y: 138, r: 40, a: 0.32, k: 0.5, col: '#F2A65A' }, { x: 448, y: 100, r: 30, a: 0, col: '#F7C77E' }],

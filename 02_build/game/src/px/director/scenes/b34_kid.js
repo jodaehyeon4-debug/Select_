@@ -236,7 +236,7 @@
       stages: {
         cls,
         desk: { w: 384, floor: 150, ambient: null, bgColor: '#140F1C', vignette: 0.45, layers: [{ img: 'bg_cut4_desk', par: 1 }] },
-        st4: { w: 560, floor: 150, ambient: 'wind', bgColor: '#0E1222', layers: [{ img: 'bg_st4_sky', par: 0.2 }, { img: 'bg_st4_main', par: 1 }], camX: 100,
+        st4: { w: 560, floor: 150, ambient: 'wind', bgColor: '#0E1222', layers: [{ img: 'bg_st4_sky', par: 0.2 }, { img: 'bg_st4_mid', par: 0.5 }, { img: 'bg_st4_main', par: 1 }], camX: 100,
           scale: { '역 문(54 = 어른×1.5)': [96, 150, 54, 1] },
           lights: [{ x: 246, y: 138, r: 46, a: 0, k: 0.5, col: '#F2A65A' }] },
       },

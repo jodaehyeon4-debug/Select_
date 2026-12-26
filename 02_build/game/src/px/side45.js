@@ -34,7 +34,7 @@
   P.backNear = function (c, gy, cam) { if (P.sideTheme === 'midnight') village(c, gy, cam); else if (P.sideTheme === 'predawn') dawnBand(c, gy); };
   /** 4장 배경: 연출 담당이 그린 동촌역(정전) 하늘 bg_st4_sky(시차 0.2) + 역사·가로등 bg_st4_main 윗부분(승강장 윗줄 112줄까지, 시차 0.5) — 연출의 4장 열기와 이어짐.
    *  연출 세계의 발 줄 y=150 → 우리 땅 윗줄(gy)에 승강장 윗줄(112)을 맞춤. 그림이 없으면 false(기존 들판 배경) */
-  function tileRep(c, name, offX, y, rows) { const f = P.F[name]; if (!f) return false; const w = f[2]; let x = -(((Math.floor(offX) % w) + w) % w); for (; x < P.W; x += w) c.drawImage(P.img, f[0], f[1], w, rows || f[3], x, y, w, rows || f[3]); return true; }
+  function tileRep(c, name, offX, y, rows) { const art = window.Director && Director.paintBG && Director.paintBG('bg_' + name); const f = art ? [0, name === 'st4_main' ? 38 : 0, art.width, art.height] : P.F[name], src = art || P.img; if (!f) return false; const w = f[2]; let x = -(((Math.floor(offX) % w) + w) % w); for (; x < P.W; x += w) c.drawImage(src, f[0], f[1], w, rows || f[3], x, y, w, rows || f[3]); return true; }
   // v5.3: 2장(초저녁 송정 신호소) bg_sj_* · 3장(깊은 밤 저울리역) bg_jr_* 도 연출 장 열기 그림으로 — 발 줄 y=150 을 우리 땅 윗줄(gy)에 맞춤, 시차 하늘 0.2 · 본 겹 0.5
   const BACK23 = { evening: ['sj_sky', 'sj_main', '#141A30'], night: ['jr_sky', 'jr_main', '#0A1E24'] }; // 셋째 값 = 그 하늘 그림 맨 윗줄 색(새 색 아님)
   P.backReplace = function (c, gy, cam) {
@@ -42,6 +42,7 @@
     if (b23 && P.F[b23[0]] && P.F[b23[1]]) {
       const skyY = gy + 26 - 150; if (skyY > 0) px(c, 0, 0, P.W, skyY + 1, b23[2]);
       tileRep(c, b23[0], cam * 0.2, skyY);
+      tileRep(c, b23[1].replace('main', 'mid'), cam * 0.35, gy - 150, 151);
       tileRep(c, b23[1], cam * 0.5, gy - 150, 151);
       return true;
     }

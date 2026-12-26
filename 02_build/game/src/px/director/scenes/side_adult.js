@@ -39,7 +39,7 @@
       id: 'dir.side_yoon_1@adult', next: 'dir.b12_morning', start: 'o', stages: { o: officeN() },
       actors: { yoon: { sheet: 'yoon', stage: 'o', x: 190, dir: 1, anim: 'papers', z: 10 } },
       beats: [
-        S_().open('[윤 팀장의 월요일 밤 · 텅 빈 기획팀 사무실]', { cam: { x: 40, zoom: { lv: 1, at: { x: 210, y: 112 } } }, tint: { col: '#141A34', a: 0.4 }, music: { stop: true, fade: 600 } }),
+        S_().open('[윤 팀장의 월요일 밤 · 텅 빈 기획팀 사무실]', { cam: { x: 40, zoom: { lv: 1, at: { x: 210, y: 112 } } }, tint: { col: '#141A34', a: 0.28 }, music: { stop: true, fade: 600 } }),
         { wait: 900 }, { emote: { who: 'yoon', icon: 'sigh', ms: 1200 }, sfx: 'sigh', wait: 500 },
         N('보고서 여백마다 본부장의 빨간 펜 자국이 빼곡하게 남아 있다.', { cam: { zoom: { lv: 2, at: { x: 204, y: 118 } } } }),
         N('윤 팀장이 식어 버린 종이컵을 밀어 두고 손목을 주무른다.', { actor: { id: 'yoon', anim: 'stand' }, sfx: 'cloth' }),

@@ -59,7 +59,7 @@
       id: 'dir.side_mom_1', next: 'dir.b12_morning', start: 'kit', stages: { kit: kitN(), hall: hallN() },
       actors: { mom: { sheet: 'mom', stage: 'kit', x: 186, dir: 1, anim: 'sit_talk', z: 10 } },
       beats: [
-        S_().open('[엄마의 월요일 밤 · 부엌 식탁]', { cam: { x: 20, zoom: { lv: 1, at: { x: 200, y: 112 } } }, tint: { col: '#141A34', a: 0.58 }, music: { stop: true, fade: 600 } }),
+        S_().open('[엄마의 월요일 밤 · 부엌 식탁]', { cam: { x: 20, zoom: { lv: 1, at: { x: 200, y: 112 } } }, tint: { col: '#141A34', a: 0.3 }, music: { stop: true, fade: 600 } }),
         { wait: 900 }, { emote: { who: 'mom', icon: 'sigh', ms: 1200 }, sfx: 'sigh', wait: 500 },
         N('식탁 위 서류에 빨간 줄이 길게 그여 있어요.', { cam: { zoom: { lv: 2, at: { x: 204, y: 118 } } } }),
         N('엄마가 손목을 천천히 주무르며 한숨을 쉬어요.', { cam: { zoom: { lv: 2, at: { x: 192, y: 122 } } }, sfx: 'cloth' }),

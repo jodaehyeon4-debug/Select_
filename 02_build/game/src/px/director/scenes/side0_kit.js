@@ -31,7 +31,7 @@
       R(g, cx - 36, cy - 26, 58, 44, '#F4D9B8'); R(g, cx - 36, cy - 26, 58, 12, '#4A3438'); R(g, cx - 32, cy - 14, 4, 6, '#4A3438');   // 동생 이마·머리
       R(g, cx - 18, cy + 6, 6, 2, '#1E1A2E'); R(g, cx + 4, cy + 6, 6, 2, '#1E1A2E'); R(g, cx - 22, cy + 10, 8, 3, '#E9A0A0'); R(g, cx + 6, cy + 10, 8, 3, '#E9A0A0');
       const hy = cy - 16 + Math.round((1 - Math.min(1, k * 3)) * -20);
-      R(g, cx - 11, hy - 1, 52, 14, '#B98068'); R(g, cx - 10, hy, 50, 12, '#EFC9A4'); R(g, cx - 10, hy, 50, 2, '#FFF1DE'); R(g, cx - 10, hy + 10, 50, 2, '#E2B48E'); for (let i = 0; i < 4; i++) R(g, cx - 4 + i * 9, hy + 3, 1, 4, '#E2B48E');   // 손등(테 + 마디) R(g, cx + 40, hy - 2, 26, 16, '#F2A65A'); R(g, cx + 40, hy - 2, 2, 16, '#C8743E');   // 손등 + 주황 소매
+      R(g, cx - 11, hy - 1, 52, 14, '#B98068'); R(g, cx - 10, hy, 50, 12, '#EFC9A4'); R(g, cx - 10, hy, 50, 2, '#FFF1DE'); R(g, cx - 10, hy + 10, 50, 2, '#E2B48E'); for (let i = 0; i < 4; i++) R(g, cx - 4 + i * 9, hy + 3, 1, 4, '#E2B48E'); R(g, cx + 40, hy - 2, 26, 16, '#F2A65A'); R(g, cx + 40, hy - 2, 2, 16, '#C8743E');   // 손등 + 주황 소매
       const heat = k < 0.7 ? k / 0.7 : 1 - (k - 0.7) / 0.6;
       for (let i = 0; i < 4; i++) { const xx = cx - 4 + i * 11, ph = (t / 70 + i * 2) % 12; if (heat * 12 > ph) for (let j = 0; j < 6; j++) R(g, xx + Math.round(Math.sin((j + t / 60) * 1.3)), hy - 4 - ph - j, 1, 1, j % 2 ? '#F2A65A' : '#F7C77E'); }
     },
@@ -120,9 +120,11 @@
       const I = S.ins; if (!I) return; const t = P.now - I.t0;
       R(g, 0, 0, W, H, '#140F1C'); DITH(g, 0, 0, W, H, '#1E1A2E', 0.5);
       const cx = Math.round(W / 2), cy = Math.round(H / 2) - 4; const f = KIND[I.kind];
+      if (INS.drawArt && INS.drawArt(g, S, W, H, I.kind, clamp(I.k, 0, 1), t)) { /* zz_closeups.js 의 화면 가득 그림 */ } else {
       const sc = (W >= 280 && H >= 180) ? 2 : 1;   // 갈등 고조 검수: 가로 화면에선 인서트를 2배로(화면 가운데 작게 보이던 문제) — 세로는 1배
       if (f && sc === 1) f(g, cx, cy, clamp(I.k, 0, 1), S, t);
       else if (f) { const oc = INS._oc || (INS._oc = document.createElement('canvas')); oc.width = 136; oc.height = 96; const og = oc.getContext('2d'); og.clearRect(0, 0, 136, 96); f(og, 68, 46, clamp(I.k, 0, 1), S, t); g.imageSmoothingEnabled = false; g.drawImage(oc, cx - 136, cy + 4 - 96, 272, 192); }
+      }
       if (t < 70) { g.globalAlpha = 0.5 * (1 - t / 70); R(g, 0, 0, W, H, '#FFF6E5'); g.globalAlpha = 1; }   // 끊어 붙이는 순간 흰 번쩍 한 칸
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x, y, W - 1 - x, H - 1 - y); if (e < 6 && bay(x, y) < 0.9 - e * 0.15) { g.fillStyle = '#0B0A12'; g.fillRect(x, y, 1, 1); } }   // 인서트 둘레 어둠
     },
